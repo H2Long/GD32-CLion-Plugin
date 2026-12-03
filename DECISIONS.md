@@ -14,8 +14,8 @@
   `CustomStepProjectGenerator`，避免复制整个原生步骤。
 - 生命周期：CLion 先创建/打开目录，再调用 `generateProject`；因此生成器使用
   `hostPreparedTarget=true`，只添加不存在的路径，`.idea` 永不触碰；冲突预检 + 失败回滚。
-- 创建后调用 `CMakeWorkspace.getInstance(project).linkCMakeProjectAsync(file)` 加入 CMake
-  工作区；该方法 deprecated（suspend 版本存在），失败仅记录并保留手工 Reload 路径。
+- 创建后在后台线程用 suspend `CMakeWorkspace.linkCMakeProject(file)` 加入 CMake 工作区
+  （不使用被标记为 internal/deprecated 的 async 重载）；失败仅记录并保留手工 Reload 路径。
 - 详细证据/反编译结论：`docs/v2/native-wizard-api.md`。
 
 ### A2. 唯一项目执行权威

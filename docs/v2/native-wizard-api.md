@@ -89,15 +89,16 @@ CLion 的分组/外观路径（反编译 `CLionNewProjectStep.Customization.getA
 
 ## 4. CMake 加载（实测）
 
-仅写文件不会让已打开的工程自动获得 CMake 工作区。创建完成后调用 CLion 公开入口：
+仅写文件不会让已打开的工程自动获得 CMake 工作区。创建完成后调用 CLion 的 suspend 入口
+（在后台线程 `runBlocking` 中执行）：
 
 ```kotlin
-CMakeWorkspace.getInstance(project).linkCMakeProjectAsync(root.toFile())
+CMakeWorkspace.getInstance(project).linkCMakeProject(root.toFile())
 ```
 
 - 类：`com.jetbrains.cidr.cpp.cmake.workspace.CMakeWorkspace`（`intellij.cmake.core.jar`）。
-- 该方法当前标记为 deprecated（推荐 suspend 版本 `linkCMakeProject(File)`），
-  但仍是平台公开方法；失败仅记录日志并保留手工 `Tools → CMake → Reload CMake Project`。
+- 不用 `linkCMakeProjectAsync(File)`：它被 verifier 标为 internal + deprecated。
+- 失败仅记录日志并保留手工 `Tools → CMake → Reload CMake Project` 回退。
 - 沙箱实测：创建 `/tmp/gd32-evidence/untitled2` 后，CLion 自动出现
   `Debug | GDB`、`firmware` target、`cmake-build-debug` 与 “CMake Presets：Loaded 7 new presets”。
 
@@ -131,8 +132,8 @@ CMakeWorkspace.getInstance(project).linkCMakeProjectAsync(root.toFile())
 
 ## 7. 回归风险
 
-- `CMakeWorkspace.linkCMakeProjectAsync` 为 deprecated：升级平台时优先改用 suspend
-  `linkCMakeProject`；若移除，保留手工 Reload 路径并在插件日志给出提示。
+- `CMakeWorkspace.linkCMakeProject`（suspend）是当前使用的入口；升级平台时重新运行 verifier，
+  若移除则保留手工 Reload 路径并在插件日志给出提示。
 - `CLionProjectGenerator` 属 CLion 产品模块而非 `com.intellij.modules.platform`；
   `plugin.xml` 已依赖 `com.intellij.modules.clion`，并在 Gradle 中显式声明
   `bundledPlugin("com.intellij.clion")`、`bundledPlugin("com.intellij.cmake")`。

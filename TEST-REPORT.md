@@ -13,7 +13,7 @@
 | `./gradlew buildPlugin` | 0 | `build/distributions/gd32-assistant-2.0.0.zip`（含 `lib/jSerialComm-2.11.0.jar`） |
 | `./gradlew verifyPlugin` | — | 见 N7；若网络阻塞则 NOT_RUN，不再用空 failureLevel 掩盖 |
 | 沙箱 GUI | — | Xvfb :99 真实 CLion 262.10315.131；原生向导/四页签/构建/串口/空态/浅色/320 宽已截图 |
-| `verifyPlugin`（muted id rule） | 1（findings） | CL-262.12573.54 报告：见下方 verifier 审阅；不使用空 failureLevel |
+| `verifyPlugin`（muted id rule） | 0 | **Compatible**（CL-262.12573.54）：5 deprecated、8 experimental、0 internal/0 compatibility problems |
 
 V2 新增/修改的测试类：
 
@@ -82,19 +82,20 @@ V2 新增/修改的测试类：
 （Marketplace 风格规则）。插件 ID 必须保持以兼容 1.0.0 升级，故用 `-mute TemplateWordInPluginId` 重跑；
 这不是隐藏问题，ID 规则与兼容取舍已记录。
 
-重跑报告（`build/reports/pluginVerifier/CL-262.12573.54`）：
+最终重跑（2.0.0，CL-262.12573.54）退出码 **0**，verdict：
 
-- **20 compatibility problems**：Kotlin 2.5 对 exhaustive `when` 生成的
-  `kotlin.internal.ThrowNoWhenBranchMatchedExceptionKt` 在 262 平台 stdlib 中不存在。
-  已在 N7 前给相关 `when` 增加显式 `else` 分支，重新编译并重跑 verifier（结果见下条）。
-- **6 deprecated usages**：`ToolWindowFactory.isDoNotActivateOnStart/isApplicable`
-  （Kotlin 桥接/平台默认）、`CMakeWorkspace.linkCMakeProjectAsync`、`ProjectGeneratorPeer.getComponent`。
-- **8 experimental usages**：`WriteIntentReadAction`（Save All 线程修复必需）、
-  `ToolWindowFactory.getAnchor/getIcon/manage`（平台接口默认桥接）。
-- **1 internal usage**：`CMakeWorkspace.linkCMakeProjectAsync`（创建后加入 CMake 工作区）。
-  这是本轮 N1 唯一可用的公开入口；已记录风险与手工 Reload 回退；升级平台时改用 suspend 版本。
+```text
+Compatible. 5 usages of deprecated API. 8 usages of experimental API
+```
 
-第二次重跑（增加 else 后）结果与仍保留的 findings：见 `build/reports/pluginVerifier/` 最新目录。
+- 0 compatibility problems；0 internal API usages。
+- 5 deprecated：`ToolWindowFactory.isDoNotActivateOnStart/isApplicable`（平台接口默认桥接）、
+  `ProjectGeneratorPeer.getComponent()`（保留给通用向导路径）。
+- 8 experimental：`ToolWindowFactory` 的 `manage/getAnchor/getIcon` 默认桥接；
+  `WriteIntentReadAction`（Save All 在 CLion 262 上必需，否则 EDT 保存崩溃）。
+- 报告：`build/reports/pluginVerifier/CL-262.12573.54/`，HTML + plain verdict/usage 文件。
+
+### V2 未完成/待补
 
 ### V2 未完成/待补
 

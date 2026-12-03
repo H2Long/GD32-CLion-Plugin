@@ -22,7 +22,8 @@
 - 测试：`./gradlew test` 151 个测试，0 失败，10 跳过；`-Pgd32Integration=true` 151 个，0 失败，0 跳过
 - 证据：`docs/v2/evidence/INDEX.md`
 - 干净沙箱：最终 ZIP 解压到独立 plugins/config/system，欢迎页 New Project 出现 Embedded→GD32，创建后 CMake Loaded 7 new presets
-- Verifier：CL-262.12573.54 报告已生成；descriptor 的 “id contains clion” 规则被 `-mute TemplateWordInPluginId` 排除（插件 ID 为保持升级兼容而不改），其余 findings 见 TEST-REPORT
+- Verifier：CL-262.12573.54 **Compatible**（0 compatibility problems，0 internal API；5 deprecated + 8 experimental 已审阅）。
+  descriptor 的 “id contains clion” Marketplace 规则被 `-mute TemplateWordInPluginId` 排除（插件 ID 为保持升级兼容而不改）。
 
 ## V2 下一条可执行任务
 
