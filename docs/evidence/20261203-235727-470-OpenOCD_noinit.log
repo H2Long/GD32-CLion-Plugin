@@ -1,0 +1,22 @@
+# task: OpenOCD noinit
+# started: 2026-12-03T15:57:27.471189831Z
+# cwd: /tmp/gd32 集成 测试 10710749085334629122/调试 构建
+# command: /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake
+#   arg: --build
+#   arg: /tmp/gd32 集成 测试 10710749085334629122/调试 构建/build/gd32-assistant/debug
+#   arg: --target
+#   arg: openocd-check
+[OpenOCD noinit] /tmp/gd32 集成 测试 10710749085334629122/调试 构建
+> /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake --build /tmp/gd32 集成 测试 10710749085334629122/调试 构建/build/gd32-assistant/debug --target openocd-check
+[1/1] Parse OpenOCD configuration without initializing a debug probe
+Open On-Chip Debugger 0.12.0
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : The selected transport took over low-level target control. The results might differ compared to plain JTAG/SWD
+none separate
+
+CONFIG_PARSED_WITHOUT_HARDWARE
+gd32f303cc.cpu
+16384
+shutdown command invoked

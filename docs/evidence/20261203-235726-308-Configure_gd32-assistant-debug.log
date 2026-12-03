@@ -1,0 +1,37 @@
+# task: Configure gd32-assistant-debug
+# started: 2026-12-03T15:57:26.309537709Z
+# cwd: /tmp/gd32 集成 测试 10710749085334629122/调试 构建
+# command: /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake
+#   arg: --preset
+#   arg: gd32-assistant-debug
+[Configure gd32-assistant-debug] /tmp/gd32 集成 测试 10710749085334629122/调试 构建
+> /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake --preset gd32-assistant-debug
+Preset CMake variables:
+
+  ARM_GCC_ROOT="/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32"
+  CMAKE_ASM_COMPILER="/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc"
+  CMAKE_BUILD_TYPE="Debug"
+  CMAKE_C_COMPILER="/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc"
+  CMAKE_EXPORT_COMPILE_COMMANDS="ON"
+  CMAKE_MAKE_PROGRAM="/home/hhlong/.espressif/tools/ninja/1.12.1/ninja"
+  CMAKE_TOOLCHAIN_FILE:FILEPATH="/tmp/gd32 集成 测试 10710749085334629122/调试 构建/cmake/arm-none-eabi.cmake"
+  GD32_CLOCK="IRC8M"
+  GD32_PROBE="stlink"
+  OPENOCD_EXECUTABLE="/usr/bin/openocd"
+  OPENOCD_SCRIPTS="/usr/share/openocd/scripts"
+  Python3_EXECUTABLE="/home/hhlong/.pyenv/shims/python3"
+
+-- The C compiler identification is GNU 14.3.1
+-- The ASM compiler identification is GNU
+-- Found assembler: /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found Python3: /home/hhlong/.pyenv/shims/python3 (found version "3.14.4") found components: Interpreter 
+-- OpenOCD: /usr/bin/openocd; probe: stlink
+-- GD32F303CCT6: Cortex-M4F, Flash 256 KiB, SRAM 48 KiB; clock: IRC8M
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/gd32 集成 测试 10710749085334629122/调试 构建/build/gd32-assistant/debug

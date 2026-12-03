@@ -1,0 +1,1 @@
+2026-12-04 00:27:57,540 [    368]   INFO - #c.i.p.i.b.AppStarter - Loaded custom plugins: GD32 Assistant (1.0.0)

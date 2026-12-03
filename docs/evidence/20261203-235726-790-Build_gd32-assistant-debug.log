@@ -1,0 +1,20 @@
+# task: Build gd32-assistant-debug
+# started: 2026-12-03T15:57:26.791090022Z
+# cwd: /tmp/gd32 集成 测试 10710749085334629122/调试 构建
+# command: /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake
+#   arg: --build
+#   arg: --preset
+#   arg: gd32-assistant-debug
+[Build gd32-assistant-debug] /tmp/gd32 集成 测试 10710749085334629122/调试 构建
+> /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake --build --preset gd32-assistant-debug
+[1/6] Building ASM object CMakeFiles/firmware.dir/startup/startup_gd32f30x_hd.S.obj
+[2/6] Building C object CMakeFiles/firmware.dir/src/main.c.obj
+[3/6] Building C object CMakeFiles/firmware.dir/generated/system_gd32f30x.c.obj
+[4/6] Building C object CMakeFiles/firmware.dir/third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_gpio.c.obj
+[5/6] Building C object CMakeFiles/firmware.dir/third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_rcu.c.obj
+[6/6] Linking C executable gd32f303cc.elf
+Memory region         Used Size  Region Size  %age Used
+           FLASH:        1360 B       256 KB      0.52%
+             RAM:        2064 B        48 KB      4.20%
+   text	   data	    bss	    dec	    hex	filename
+   1352	      8	   2056	   3416	    d58	/tmp/gd32 集成 测试 10710749085334629122/调试 构建/build/gd32-assistant/debug/gd32f303cc.elf

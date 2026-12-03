@@ -1,0 +1,8 @@
+build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+src/main/resources/templates/**/manifest.json.tmp
+.intellijPlatform/

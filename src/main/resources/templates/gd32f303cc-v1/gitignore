@@ -1,0 +1,6 @@
+/build/
+/CMakeUserPresets.json
+/.idea/
+/.cache/
+__pycache__/
+.gd32/logs/

@@ -1,0 +1,251 @@
+{
+  "repository": "https://github.com/CommunityGD32Cores/GD32Firmware",
+  "commit": "4ead0d8a549820330ebb5e03907fb8bb2e6ac5b5",
+  "subdirectory": "GD32F30x",
+  "files": [
+    {
+      "path": "CMSIS/GD/GD32F30x/Include/gd32f30x.h",
+      "git_blob_sha1": "b2f8010f4ce180fc336b8e32104d33ca2a21c7d9"
+    },
+    {
+      "path": "CMSIS/GD/GD32F30x/Include/system_gd32f30x.h",
+      "git_blob_sha1": "4bfdc70ce3197fa5de99228b4ac1771b0c2d9c5f"
+    },
+    {
+      "path": "CMSIS/GD/GD32F30x/Source/ARM/startup_gd32f30x_cl.s",
+      "git_blob_sha1": "eceeee2f33c54690b20e523796ea0bf0c0e45ec4"
+    },
+    {
+      "path": "CMSIS/GD/GD32F30x/Source/ARM/startup_gd32f30x_hd.s",
+      "git_blob_sha1": "8b1b0efb1102e67c34aa6c6f3cf3dc0d02de058b"
+    },
+    {
+      "path": "CMSIS/GD/GD32F30x/Source/ARM/startup_gd32f30x_xd.s",
+      "git_blob_sha1": "535729d306ebbc7402991cb3f746c62891d0b531"
+    },
+    {
+      "path": "CMSIS/GD/GD32F30x/Source/IAR/startup_gd32f30x_cl.s",
+      "git_blob_sha1": "dd3504d0b3e32268eb0c4963a8d6f4c1742b3cb0"
+    },
+    {
+      "path": "CMSIS/GD/GD32F30x/Source/IAR/startup_gd32f30x_hd.s",
+      "git_blob_sha1": "0929b7f80ebc0cce4749421ad549a029357e9d2a"
+    },
+    {
+      "path": "CMSIS/GD/GD32F30x/Source/IAR/startup_gd32f30x_xd.s",
+      "git_blob_sha1": "13f8c3d4261d540f5458b61a2664c78b94ad72c0"
+    },
+    {
+      "path": "CMSIS/GD/GD32F30x/Source/system_gd32f30x.c",
+      "git_blob_sha1": "388cea74bf3173587e693fb273b5983f5d760873"
+    },
+    {
+      "path": "CMSIS/core_cm4.h",
+      "git_blob_sha1": "f319458beb0f8ae42d531c7726aae46041e52ace"
+    },
+    {
+      "path": "CMSIS/core_cm4_simd.h",
+      "git_blob_sha1": "bee997ed6b4b1480f0a56e60cf7d47a538fcf2e3"
+    },
+    {
+      "path": "CMSIS/core_cmFunc.h",
+      "git_blob_sha1": "adb07b5d3468e3cd0f1ac1460248684c97c99891"
+    },
+    {
+      "path": "CMSIS/core_cmInstr.h",
+      "git_blob_sha1": "624c175fd5f569e87ae628e22452e851216fdc12"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_adc.h",
+      "git_blob_sha1": "7b0be2e92fd7d6410c656eaddf4e7ae39d7c72dc"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_bkp.h",
+      "git_blob_sha1": "a249c7d27cb41743c6a5698baae028f1a75273aa"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_can.h",
+      "git_blob_sha1": "9f2e82b81b6292d370b0ffdc1512ee06e85d8d8a"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_crc.h",
+      "git_blob_sha1": "a92db6afae7a2d88775fe90349c2e44173763470"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_ctc.h",
+      "git_blob_sha1": "96675b546e7b9d0d378ca506e3d6e41dc524ece7"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_dac.h",
+      "git_blob_sha1": "8563095de011c42a6927a1601f080b8bd7ce86ec"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_dbg.h",
+      "git_blob_sha1": "bd273326002ba5969e227b51ade1bc88079131cc"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_dma.h",
+      "git_blob_sha1": "bda4787509eb36ef4ed6c7a5ac71f91edac7f512"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_enet.h",
+      "git_blob_sha1": "5b050d5e72744d08cd4d2afd8b0e8020129dab77"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_exmc.h",
+      "git_blob_sha1": "fcc55c2aa99018b9170f823288bd1e1459b3fec4"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_exti.h",
+      "git_blob_sha1": "9930f3582d5ef26dde6dc50569c26c8f301cdebe"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_fmc.h",
+      "git_blob_sha1": "e6e97df0cc476c9324ef6e24549826d09f283319"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_fwdgt.h",
+      "git_blob_sha1": "8df53c7ca10ee8dce48ca4a530feaddcd3874924"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_gpio.h",
+      "git_blob_sha1": "b7b46848610eeeff2462cdfb3862a972bbd83c92"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_i2c.h",
+      "git_blob_sha1": "609b740ba08c9eadd9a4651d1de8820bcbfc945c"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_misc.h",
+      "git_blob_sha1": "49099acdd7d6332584c8361d7bdb9a76c3b8acb7"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_pmu.h",
+      "git_blob_sha1": "f2c909afbbdfc9cbd4267703cc9ca367c17c01e0"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_rcu.h",
+      "git_blob_sha1": "24a230f33f02c1b132fbcd0b08384a807bd97084"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_rtc.h",
+      "git_blob_sha1": "68bc90edcd4049ef5156eb4c3125374f0632d904"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_sdio.h",
+      "git_blob_sha1": "acc4e93627924b3b8f184188930bf04ef2a82295"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_spi.h",
+      "git_blob_sha1": "23d24b1abd6835751b2d303cc8c0e588ff02724e"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_timer.h",
+      "git_blob_sha1": "5da3d4551b219bf173c8ff9850081e0d6e0462e5"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_usart.h",
+      "git_blob_sha1": "d9754c67c5343ad3e25134bff8c047da83f27bbf"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Include/gd32f30x_wwdgt.h",
+      "git_blob_sha1": "471970ea73cf462c15871d635fc288b391528e83"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_adc.c",
+      "git_blob_sha1": "f3ac3e521a9d77ef0db73ea14c08cafec9529306"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_bkp.c",
+      "git_blob_sha1": "bb2868181edb86848cc77ad7126b6cb95669d071"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_can.c",
+      "git_blob_sha1": "4fec49143f7332cd052c3e00e630bbb391acb3d4"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_crc.c",
+      "git_blob_sha1": "5aefea52ffdadd35b431c1c2ce94033caf33b12e"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_ctc.c",
+      "git_blob_sha1": "164f906a6bd4fc32cd54b9d94b5b52cdd32d2a91"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_dac.c",
+      "git_blob_sha1": "359e2169e7501907f213a97e31c2675f591047f0"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_dbg.c",
+      "git_blob_sha1": "714b4c68c58da39ff59b11fd7f33a0344925c0f1"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_dma.c",
+      "git_blob_sha1": "e0bb226292155fe3d40133bf7d6d6dfa69a2536a"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_enet.c",
+      "git_blob_sha1": "91169c1ed37c85477c56f4df17cf4181646aca2c"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_exmc.c",
+      "git_blob_sha1": "0915ca6fb112df7612394d927d72bea3cc82c0ea"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_exti.c",
+      "git_blob_sha1": "4581b2b6c894077839477c805e3c7da3becd048f"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_fmc.c",
+      "git_blob_sha1": "706463b2a9d11f05a74535de3a9cf2c28dcf9928"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_fwdgt.c",
+      "git_blob_sha1": "f6f5c824fbcd145cb35bdf43d8357a065f68bb5d"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_gpio.c",
+      "git_blob_sha1": "c0972f1318080f70e379c6b9f6f167c9c65b9a58"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_i2c.c",
+      "git_blob_sha1": "15b8896f895343e0490b2280f0d259a9eb040bba"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_misc.c",
+      "git_blob_sha1": "a31eeaac3c60ea559c02d536317fe90879c2d1be"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_pmu.c",
+      "git_blob_sha1": "e88eff1ec35dfe8c8be34844b034b2bc0c8f8715"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_rcu.c",
+      "git_blob_sha1": "5f5418f98952b5ff86084efa66926869a9125a14"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_rtc.c",
+      "git_blob_sha1": "2d20fc0da5e6c250095cb03925530551786eb145"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_sdio.c",
+      "git_blob_sha1": "f2ef95a84384c2ec3fa528af5570809fab65918c"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_spi.c",
+      "git_blob_sha1": "f0a7abaef387e642d551a8ba6846232905ae5b9e"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_timer.c",
+      "git_blob_sha1": "87ac0bf11e731345951bb8f1a047072d27aecfa3"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_usart.c",
+      "git_blob_sha1": "50387d4738fae8efcb8f194eee67cf45edb60e85"
+    },
+    {
+      "path": "GD32F30x_standard_peripheral/Source/gd32f30x_wwdgt.c",
+      "git_blob_sha1": "5b1e9884d4ebc3047eff1bf838f1633bfcf6f193"
+    }
+  ]
+}

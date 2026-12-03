@@ -1,0 +1,94 @@
+# 实施决策与证据
+
+本文件记录版本选择、API 依据和重要取舍。所有版本均为固定值，不使用动态版本。
+
+## 1. 工具链与 SDK 版本
+
+| 项目 | 选定值 | 依据 |
+| --- | --- | --- |
+| CLion | 2026.2.2，build `CL-262.10315.131` | 本机 `<CLION_HOME>/product-info.json`；`<CLION_HOME>/build.txt` |
+| CLion 运行时 | JBR 25.0.4+1-b508.27 | `<CLION_HOME>/jbr/release` 的 `JAVA_VERSION` / `IMPLEMENTATION_VERSION` |
+| IDE 最低 Java | 25 | `product-info.json` 的 `minRequiredJavaVersion: 25` |
+| 开发用 Gradle | **9.8.1** | Wrapper 固定；`gradle-wrapper.properties` 含 `distributionSha256Sum=dce76f55f8e251a3a1f130eb120f30b3d271de2b76c9b0729d316b5a1b6dc01f`；本地下载后实际 SHA-256 相同 |
+| Kotlin Gradle Plugin | **2.5.0** | Kotlin 官方兼容表（2026-11-16 更新）：KGP 2.5.0 与 Gradle 8.14–9.8.1 完全兼容；未选 Gradle 9.9.3 是因为它超出该范围 |
+| IntelliJ Platform Gradle Plugin | **2.20.1** | Gradle Plugin Portal 当前 release；官方文档要求 Gradle ≥ 9.0、运行 JDK ≥ 17；提供 `local(path)` 与 `clion(version)` 两个入口 |
+| Gson | 平台自带 `intellij.libraries.gson.jar`；测试用 `com.google.code.gson:gson:2.11.0` | CLion 安装目录 `lib/` 中存在该 jar；主代码不额外打包 Gson，避免与平台重复 |
+| JUnit | 4.13.2 | IPGP 文档示例使用的纯 JVM 测试框架 |
+
+Gradle 运行 JDK = JBR 25；`compileJava`/`compileKotlin` 的 JVM target 由 IPGP 依据目标 IDE 推导
+（本机为 25，两个任务一致）。没有额外 provision toolchain，也没有把 Gradle 改到别的 JDK。
+
+### 为什么使用本地 CLion SDK
+
+`GD32_CLION_HOME` 指向已安装的 CLion 时使用 `intellijPlatform { local(path) }`，与目标 IDE 的
+补丁版本完全一致，也避免下载数 GB 的安装包。未设置时回退到 `clion("2026.2.2")`。`gradle.properties`
+不包含任何个人绝对路径；`local.properties` 被 `.gitignore` 忽略。
+
+## 2. plugin.xml 与依赖
+
+- 插件 ID：`io.github.gd32assistant.clion`；名称 `GD32 Assistant`；版本 `1.0.0`。
+- `since-build="262"`、`until-build="262.*"`（只验证了 262.10315.131）。
+- `<depends>com.intellij.modules.platform</depends>`：所有 Action、ToolWindow、Settings、
+  PersistentStateComponent、ConsoleView、GeneralCommandLine 都来自通用平台。
+- `<depends>com.intellij.modules.clion</depends>`：模块 id 取自
+  `<CLION_HOME>/plugins/clion/lib/clion.jar` 的 `META-INF/plugin.xml`（`<module value="com.intellij.modules.clion"/>`）。
+- 没有声明 CMake/CTest 插件依赖：插件不调用 CLion 的 CMake 模型 API，只调用外部
+  `cmake`/`ctest` 程序，由用户或 CLion 自行加载 presets。
+
+## 3. 公开 API 使用与替代方案
+
+| 需求 | 采用 | 备注 |
+| --- | --- | --- |
+| 菜单/工具窗口/设置 | `AnAction`（+`getActionUpdateThread`）、`ToolWindowFactory`、`Configurable`、`applicationConfigurable` | 均通过扩展点注册；沙箱中实际加载 |
+| 持久化 | `PersistentStateComponent` + `@State(storages=[Storage("gd32-assistant.xml")])` 的 `applicationService` | 全局工具路径；工程配置写 `.gd32/project.json` |
+| 外部进程 | `GeneralCommandLine`（argv 列表、工作目录、环境、字符集）+ `createProcess()`，自建 stdout/stderr 读取线程、超时看门狗、`destroy`/`destroyForcibly` | 不使用 shell 拼接；`GeneralCommandLine` 是 IntelliJ 公开进程 API；自建读流是为了有界缓冲与可取消，且纯 JVM 测试可运行 |
+| 控制台 | `TextConsoleBuilderFactory`（`com.intellij.execution.filters`）+ `ConsoleView` | 输出经队列在 EDT 批量刷新，避免阻塞 UI |
+| 后台任务/取消 | `Task.Backgroundable` + `ProgressIndicator` + 自有取消标志 | 取消只终止插件自己启动的进程树 |
+| 文件选择 | `FileChooser.chooseFiles` + `FileChooserDescriptor` | 自行组合 `PathInputField`，不依赖易变的 `TextFieldWithBrowseButton` 辅助方法 |
+| 打开工程 | `ProjectUtil.openOrImport(String, Project?, Boolean)` | 生成后由用户选择是否在当前窗口打开 |
+| 通知 | `NotificationGroupManager` + 插件内 `notificationGroup` | 不使用系统托盘等私有通道 |
+
+明确**没有**使用：反射、`.idea/workspace.xml` 写操作、`pkill`、shell 字符串、CMake 私有 API、
+`Files.readAllBytes` 处理未知大小日志（日志为流式写入 + 2 MiB 内存尾部）。
+
+## 4. 数据与文件格式
+
+- 设备定义：`src/main/resources/devices/gd32f303cct6.json`（schemaVersion 1），加载时逐字段
+  校验并把 03 文档中的事实写成单元测试。
+- 工程标记：`.gd32/project.json`，仅 6 个可移植字段，不含 home、工具路径或 SDK 路径。
+- 预设：`CMakeUserPresets.json`，schema 版本 6（CMake ≥ 3.25），插件条目写在
+  `configurePresets` / `buildPresets` / `testPresets`，并以 `vendor."io.github.gd32assistant/1.0".managed=true`
+  标记所有权。合并规则：
+  1. 保留所有非插件条目、未知字段与其他用户预设；
+  2. 同名且无标记 → 冲突，拒绝写入，原文件字节不变；
+  3. 文件版本不是 6 → 拒绝自动合并并提示手工迁移；
+  4. 内容不变 → 不写文件；变化 → 临时文件 + `ATOMIC_MOVE`，写前保留一次 `.bak`；
+  5. 幂等：第二次合并不产生差异。
+- 工具路径只在 `CMakeUserPresets.json` 的 cacheVariables 中出现；未配置的 OpenOCD 不写入空路径。
+- 模板清单：`templates/gd32f303cc-v1/manifest.json`，逐文件 `size` + `sha256`，生成时校验。
+
+## 5. 模板处理决策
+
+- 生成器只从 JAR 读取模板，运行时不需要参考工程目录。
+- 参考工程的 `CMakePresets.json` 声明 3.24，但使用 presets v6；模板副本改为 3.25（与 03 文档要求一致）。
+- 参考 toolchain 把 `gdb` 放在 `REQUIRED` 列表；模板副本移除它并单独 `find_program`，保证“无 GDB
+  也能构建”。调试辅助单独检查 GDB。
+- `.gitignore` 在构建产物中会被 Gradle 资源处理丢弃（实测 `build/resources/main/templates/.../.gitignore`
+  不存在），因此模板内以 `gitignore` 存储，生成时映射为 `.gitignore`（`ProjectGenerator.outputPathFor`）。
+- 模板 README 与 `debug/gd32f303cc.gdb` 重写为面向生成工程的说明，不再指向原机器的 `build/debug`。
+- 不打包参考工程的 `.git/`、`.idea/`、`build/`、`CMakeUserPresets.json`、`docs/verification.md`。
+
+## 6. 路径策略
+
+支持空格和中文；拒绝 `{`、`}`、`;`、换行、NUL（会破坏 CMake 列表或模板中 Tcl
+`program {ELF}`），并在向导、工程设置、工具设置、模板清单四个入口使用同一套 `PathPolicy`。
+路径用 `Path`/argv 传递，不做任何 shell 转义；也没有 `replace(" ", "\\ ")` 之类全局替换。
+
+## 7. 已知取舍
+
+- 自动创建 CLion run configuration：没有找到可验证的公开 API，按交接包要求降级为
+  “调试配置说明 + 复制参数”，不写 `.idea`。
+- 烧录复用模板 `flash` target（内部 `program {ELF} verify reset exit`），不实现自制算法。
+- Flash 前重新构建并比对用户确认时的 ELF SHA-256；不一致立即中止，不会静默下载别的 ELF。
+- 项目识别只认插件标记 + 关键模板文件，不把任意 CMakeLists 当成 GD32 工程；已有模板工程需要
+  用户点击“采用为 GD32 工程”才会写入标记。

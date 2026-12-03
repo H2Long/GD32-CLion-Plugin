@@ -1,0 +1,18 @@
+# task: CTest gd32-assistant-debug
+# started: 2026-12-03T15:57:27.288491370Z
+# cwd: /tmp/gd32 集成 测试 10710749085334629122/调试 构建
+# command: /opt/st/stm32cubeclt_1.21.0/CMake/bin/ctest
+#   arg: --preset
+#   arg: gd32-assistant-debug
+#   arg: --output-on-failure
+[CTest gd32-assistant-debug] /tmp/gd32 集成 测试 10710749085334629122/调试 构建
+> /opt/st/stm32cubeclt_1.21.0/CMake/bin/ctest --preset gd32-assistant-debug --output-on-failure
+Test project /tmp/gd32 集成 测试 10710749085334629122/调试 构建/build/gd32-assistant/debug
+    Start 1: firmware_layout
+1/2 Test #1: firmware_layout ..................   Passed    0.10 sec
+    Start 2: vendor_integrity
+2/2 Test #2: vendor_integrity .................   Passed    0.08 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.18 sec

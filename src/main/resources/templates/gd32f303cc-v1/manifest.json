@@ -1,0 +1,411 @@
+{
+  "templateId": "gd32f303cc-v1",
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "size": 6235,
+      "sha256": "2dbb76d07094b25839bc71ef46e4d546e33eae0fba60100932b492e0ce581a41"
+    },
+    {
+      "path": "CMakePresets.json",
+      "size": 1043,
+      "sha256": "fd78dabc6d0e0c38966f333527f8ef4fc3991eecbae5d447e3d9c17a022103ff"
+    },
+    {
+      "path": "README.md",
+      "size": 2373,
+      "sha256": "15f0afb54561512421eb965146adc824b3647c2e67e8a11b295415f02da9996e"
+    },
+    {
+      "path": "cmake/arm-none-eabi.cmake",
+      "size": 1176,
+      "sha256": "361f4820cf63430737e3ba530a6ae6db7c927d14d9daaf1359babd15355f23cb"
+    },
+    {
+      "path": "debug/gd32f303cc.gdb",
+      "size": 698,
+      "sha256": "3fe78aef050af125635bf851a7d842719514a71755b401fe81064fa6941f5f34"
+    },
+    {
+      "path": "gitignore",
+      "size": 73,
+      "sha256": "af5159d53f5654bf7a29dce703b017e2db6f650840870a74c54181297835edde"
+    },
+    {
+      "path": "include/board.h",
+      "size": 395,
+      "sha256": "8f1ec5938e2bfe40c5451e6ba24e536cbc6172b7a3ca38a8c7f2f0f8d010ae6a"
+    },
+    {
+      "path": "include/gd32f30x_libopt.h",
+      "size": 140,
+      "sha256": "ec9e6832acf8f64711957e1577f3e9d63d051c1e4e0cdeb5409c85c8294ef6b6"
+    },
+    {
+      "path": "ld/gd32f303cct6.ld",
+      "size": 2234,
+      "sha256": "3e8bf82f4b744ba5ba93e54cc1582691ccab1166467604f6e1c24de48ec6e671"
+    },
+    {
+      "path": "openocd/cmsis-dap.cfg",
+      "size": 139,
+      "sha256": "0a0baa7a6d8ce7b309a9718403ec47e96bf868d97395cea1283372bd0eacb406"
+    },
+    {
+      "path": "openocd/gd32f303cc.cfg",
+      "size": 388,
+      "sha256": "5080a8494cf252205938abaf67501e221a41ad4b28bead7ffe048580cd8f30a5"
+    },
+    {
+      "path": "openocd/stlink.cfg",
+      "size": 140,
+      "sha256": "90a47a5096beb6c9848f732bafec8f3b3f68505df7fe39479373a8ce07101768"
+    },
+    {
+      "path": "scripts/generate_startup.py",
+      "size": 2651,
+      "sha256": "6d830cc276d5ea56adf6cc8be049f81f1af17bc8d32ad51245accf70ce020a08"
+    },
+    {
+      "path": "scripts/verify_firmware.py",
+      "size": 5290,
+      "sha256": "c340c2726e3c3b5738c1f280cadc1e0e2ac916b4587f34c2105f6f429c3942ed"
+    },
+    {
+      "path": "scripts/verify_vendor.py",
+      "size": 657,
+      "sha256": "94f480e95389a010b1029aa7007130e1363e7782d28c2935d689efd39d0708b3"
+    },
+    {
+      "path": "src/main.c",
+      "size": 1142,
+      "sha256": "c938a3a6d333ba27cd574b44aac9b9556a6903d2cd66a2c74d29b1a2859d24ce"
+    },
+    {
+      "path": "startup/startup_gd32f30x_hd.S",
+      "size": 7839,
+      "sha256": "5214a6b0a557ce6c621021684afab6c375e0da9aae64088d2bd54007d265190b"
+    },
+    {
+      "path": "third_party/LICENSE",
+      "size": 2623,
+      "sha256": "989654bafdf2908edf3b7e1eca5e47271591c1e30633e4cdfc907cea49f295fa"
+    },
+    {
+      "path": "third_party/README.md",
+      "size": 1613,
+      "sha256": "3cf75ae9d6817b9cb92597ce11b765d15faa249d062c8c78fe43e411d46d2683"
+    },
+    {
+      "path": "third_party/gigadevice/CMSIS/GD/GD32F30x/Include/gd32f30x.h",
+      "size": 27432,
+      "sha256": "89daa6b20fc26d5910ec6c059b091e79d9b4c6d63fcde0c709e8f0c0d81f0852"
+    },
+    {
+      "path": "third_party/gigadevice/CMSIS/GD/GD32F30x/Include/system_gd32f30x.h",
+      "size": 2428,
+      "sha256": "8663bb4d071effa685be640a5f306dff0eb094da7c2ccd33c1f1885f59366c88"
+    },
+    {
+      "path": "third_party/gigadevice/CMSIS/GD/GD32F30x/Source/ARM/startup_gd32f30x_cl.s",
+      "size": 19241,
+      "sha256": "eaf3d38ef2c6315038c491ecb6913ea097617df12e5bf1dcef2ab0bcd3efbac4"
+    },
+    {
+      "path": "third_party/gigadevice/CMSIS/GD/GD32F30x/Source/ARM/startup_gd32f30x_hd.s",
+      "size": 17872,
+      "sha256": "2d04ac199455cb1ea348cb7a4b5363b624203409474758bf4af634dec723675b"
+    },
+    {
+      "path": "third_party/gigadevice/CMSIS/GD/GD32F30x/Source/ARM/startup_gd32f30x_xd.s",
+      "size": 17963,
+      "sha256": "a55a77c9bd56779199341b5fbf2d9199041e27d781bf7edbfa4af0734ac93b9b"
+    },
+    {
+      "path": "third_party/gigadevice/CMSIS/GD/GD32F30x/Source/IAR/startup_gd32f30x_cl.s",
+      "size": 21345,
+      "sha256": "999794fe7289d0688d9172c31e0afeb5ad6607b887e8f5d7935875be6d4dcf3c"
+    },
+    {
+      "path": "third_party/gigadevice/CMSIS/GD/GD32F30x/Source/IAR/startup_gd32f30x_hd.s",
+      "size": 19527,
+      "sha256": "cc051355a254647d2d466bca93ca86eddae0c3dcb31c03348f20b7eaae5d9c57"
+    },
+    {
+      "path": "third_party/gigadevice/CMSIS/GD/GD32F30x/Source/IAR/startup_gd32f30x_xd.s",
+      "size": 19729,
+      "sha256": "d17ee4d10a529f6afac72a8fb6502a1f3cfbec7cf86134fb8bcad35223ab2d8c"
+    },
+    {
+      "path": "third_party/gigadevice/CMSIS/GD/GD32F30x/Source/system_gd32f30x.c",
+      "size": 31903,
+      "sha256": "81c8e6ee6c93a782f780d85e64719bac1a659dd835ce6c4279cc63246c218fca"
+    },
+    {
+      "path": "third_party/gigadevice/CMSIS/core_cm4.h",
+      "size": 109878,
+      "sha256": "4756546e1449d17b1a7dee2f3307f2c92c9f1d669c3f5dfc3ee1dec8aee9a8f7"
+    },
+    {
+      "path": "third_party/gigadevice/CMSIS/core_cm4_simd.h",
+      "size": 22959,
+      "sha256": "0c2a0c2d66c7791b82ca19d10336c96518830ef359f6bfd9da7477bc2cbccbbb"
+    },
+    {
+      "path": "third_party/gigadevice/CMSIS/core_cmFunc.h",
+      "size": 15828,
+      "sha256": "5075ff67c8e264b83d9b391c07c6512e26abbc189e321de0d8b4375476980e5e"
+    },
+    {
+      "path": "third_party/gigadevice/CMSIS/core_cmInstr.h",
+      "size": 17205,
+      "sha256": "c35ddca16ca04646dc70acf2d592ad9eaeaaecd8125a32abb710069648266eb5"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_adc.h",
+      "size": 30934,
+      "sha256": "b337bdaf313ca6f3ad89fd5222dbecc90f077eba3acdd62543bf0d94c0dccc2e"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_bkp.h",
+      "size": 14403,
+      "sha256": "ba57d5e88fe7034298b7e0c4786e3850187b3d24015249f201a7bfe208efabd7"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_can.h",
+      "size": 54236,
+      "sha256": "2dbe51a1948c9f290d442824193e44c4b1a2e1f876ddda351bb98526304aaa9a"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_crc.h",
+      "size": 3505,
+      "sha256": "c30a89201d1bf0a0f15182e1cd35a6404703b364807c040e7bd1499b84ff0628"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_ctc.h",
+      "size": 11675,
+      "sha256": "0333d310e1f5321a552a652bd9674bb472ba022f368df5e20291012ee2c190d5"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_dac.h",
+      "size": 15409,
+      "sha256": "6fded9440842a6ca52e689985f0a998a92f89b8bf6ba185401ee27e1a071f2d2"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_dbg.h",
+      "size": 9450,
+      "sha256": "8c1611630926b519042a9fdbfeda62f158e3a6cca5166b096ca047efd7216f4c"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_dma.h",
+      "size": 19567,
+      "sha256": "9f4d0e10fb13920fd11bb3444f0fccf591b979b1bdd32aa35853b608bb593da3"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_enet.h",
+      "size": 145183,
+      "sha256": "39148739bf14279aa448f2e7069b3212ca04b4a0e12fc21c9548512c249ffd2c"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_exmc.h",
+      "size": 34497,
+      "sha256": "5f618f41fa2f7b5dc684fe81007f28546435a04d1dc78875febc839e07654d68"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_exti.h",
+      "size": 18541,
+      "sha256": "c8036b7c3f64a15b30fa9334969e9114bdd6e73f9828d81aa391b74739660adb"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_fmc.h",
+      "size": 23805,
+      "sha256": "9f881b23e6b009a174521d453ae74360132343aa0882aab86342a1c7f5e991c3"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_fwdgt.h",
+      "size": 6279,
+      "sha256": "d36e1304722ed16abc872035d9c1d3e8ef6781319db104e96779d588ebb88d6d"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_gpio.h",
+      "size": 41849,
+      "sha256": "cd81e2d3df279c5868bca2a75e4f3e69745c610e46488e0ea01f5746f5bfd887"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_i2c.h",
+      "size": 23496,
+      "sha256": "b90363d7aefe29220b7a123bd6011e5fc753a66f9931b1c7ecb05f9f2ae76860"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_misc.h",
+      "size": 4769,
+      "sha256": "6a9cecb12634a7797138fabebdc5c58c46611d1612d0dac4a11614bf586a46f0"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_pmu.h",
+      "size": 10968,
+      "sha256": "ae89f19936a8102935317c737b8140807b1240e943d572513db69c7103f000b4"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_rcu.h",
+      "size": 83151,
+      "sha256": "290d93413cdd5db06e7d2fb73147657872b7541a9cc41665d91480bf0a79b61e"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_rtc.h",
+      "size": 6757,
+      "sha256": "0b4718a249b436619ba552a143dc4e5e35e1bcf133d4f52eb795e697d99b6a09"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_sdio.h",
+      "size": 30725,
+      "sha256": "7b9f4ce2899066a066081e0033e94a8ea5771cc02dec329dd8d4ed9007ffc84b"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_spi.h",
+      "size": 24686,
+      "sha256": "e6ceef318f06d146acd5464b4d1831181a4da76f129e3b883b797334317fae0b"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_timer.h",
+      "size": 56840,
+      "sha256": "3b0f6235e8475ac56be2831d6846dde7460084819f4bdf7ed0e54d86064ccde4"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_usart.h",
+      "size": 27080,
+      "sha256": "a2cc7c19c7da4e26f6cf5891f07bf5a5af21a9d5bb4d456ec5a3b1015538d6da"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Include/gd32f30x_wwdgt.h",
+      "size": 4877,
+      "sha256": "cc78c58c2c17eb8bdfc9b5eb3d49a1f0c354f3ca4edc9faeb2e474741a8a6e6b"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_adc.c",
+      "size": 37188,
+      "sha256": "f0590db378e145e0b473bf5484a82ea5080f9538ce958af96874c27a471efd03"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_bkp.c",
+      "size": 8997,
+      "sha256": "d7590acbf5e620971f12ae3b6f00f9723bbf8d2ce964869ecb2a15463344c8f4"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_can.c",
+      "size": 42354,
+      "sha256": "bde900440e5c02998720debcf91ed3ccb02eb247d18b6664313ec71a4e6812a7"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_crc.c",
+      "size": 4094,
+      "sha256": "6eb128041a1056c5c1c7b1c976726963a6afc4031fb206611ba1bc3c24b3c78b"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_ctc.c",
+      "size": 13123,
+      "sha256": "b319648efcab4bb679ae0936a1353b2b72d2cef2cab364eb91df48fad4f6a62f"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_dac.c",
+      "size": 16708,
+      "sha256": "e07056ea9c1440d708882e9064373b315df2a63990d4c16d3f5f2b9e868af821"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_dbg.c",
+      "size": 5658,
+      "sha256": "55c2eb8e060cdffe4fc2516e9684413e0d463af9a439e9ac134e7d0f0366f8f8"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_dma.c",
+      "size": 28126,
+      "sha256": "1d5e70a6cc1a1b5471fe7b02f88c27768ad8d70d1a9339582abadd03fc440e04"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_enet.c",
+      "size": 158131,
+      "sha256": "69db89d142daf0ba32916ec75560fdb1f7cdf005adf72375999972045a0cb378"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_exmc.c",
+      "size": 32338,
+      "sha256": "d93f96918022db6a0a96af45b17d00ac695a8bff43ed927ac01ef7f5f8e82738"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_exti.c",
+      "size": 8512,
+      "sha256": "a24199a6d66074cf9668455842a068efc806f9f1858d202f038282280a241aa9"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_fmc.c",
+      "size": 33147,
+      "sha256": "0f1d4a043a13d5a24d2d61289d5fcd81c3f116b4c11696e9b7a63614d3e7f75f"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_fwdgt.c",
+      "size": 7380,
+      "sha256": "5d7038db39c4840697e6e1078cfb170581bb824f7b816be21399f2a11abef2c5"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_gpio.c",
+      "size": 22577,
+      "sha256": "f75c3bb56ba44409bf9aa487840b76f8a0e89c5a20e66c3afb404b52f0c5f730"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_i2c.c",
+      "size": 26787,
+      "sha256": "35963abbbfda150d42cd23086cf745a429275544a73e7043fe4f65ede12d06ff"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_misc.c",
+      "size": 7292,
+      "sha256": "c58791767c7c151cfd7e8bca59abdc50215f6569bddd1e2a56c17539aea387d1"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_pmu.c",
+      "size": 11667,
+      "sha256": "67619a8421ac10245fddb99297d1912a4afbc032992f71b63bfbc716a3266648"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_rcu.c",
+      "size": 49142,
+      "sha256": "87c880a89d4b50021ca4b231b29e48d4d8b1436f2e3409f5d2e0ca7476a88392"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_rtc.c",
+      "size": 6552,
+      "sha256": "037e33984e2557b42b76b9386d3df2de8002960867cd7baa5fced10ce74ef6d7"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_sdio.c",
+      "size": 28835,
+      "sha256": "60830edaedf533ec124ec85b50be7a8e73418298b78b7e3918ea634c5d90e159"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_spi.c",
+      "size": 28667,
+      "sha256": "bffadd26d6c355699b0ad9491b1a66a6818f2e852ec817ff3263237d2b949c2c"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_timer.c",
+      "size": 87600,
+      "sha256": "7b8efd2e1419330b45e2c4e882ea4882a7aaa8ec848c433cbe385d1591e96d1f"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_usart.c",
+      "size": 31425,
+      "sha256": "3378826b195c98b4d815f81b6aa3138cd6582c74c0f7f91188303cd4256856c7"
+    },
+    {
+      "path": "third_party/gigadevice/GD32F30x_standard_peripheral/Source/gd32f30x_wwdgt.c",
+      "size": 4249,
+      "sha256": "a006b81f0bc2d354ae08065a14bcfb7825fc2dde850ee2cabb9899a9293fa763"
+    },
+    {
+      "path": "third_party/manifest.json",
+      "size": 9042,
+      "sha256": "f4773ab70b6c43f92346820fa9d72e275ff8f01b65eeb23a2bf7770b3d4961c4"
+    }
+  ]
+}

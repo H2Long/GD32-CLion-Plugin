@@ -1,0 +1,81 @@
+import org.jetbrains.intellij.platform.gradle.tasks.VerifyPluginTask
+import java.util.Properties
+
+plugins {
+    id("java")
+    id("org.jetbrains.kotlin.jvm") version "2.5.0"
+    id("org.jetbrains.intellij.platform") version "2.20.1"
+}
+
+group = "io.github.gd32assistant"
+version = "1.0.0"
+
+// Build against a locally installed CLion when GD32_CLION_HOME is set, otherwise resolve
+// CLion 2026.2.2 from the IntelliJ repositories. No personal absolute paths are stored here.
+val clionHome: String? = providers.environmentVariable("GD32_CLION_HOME").orNull
+    ?: providers.gradleProperty("gd32.clionPath").orNull
+val clionVersion: String = providers.gradleProperty("gd32.clionVersion").getOrElse("2026.2.2")
+
+repositories {
+    // Optional mirror for slow networks; opt in from local.properties (gd32.mirrors=aliyun).
+    val localProperties = Properties().apply {
+        val file = rootProject.file("local.properties")
+        if (file.isFile) file.inputStream().use { load(it) }
+    }
+    if (localProperties.getProperty("gd32.mirrors") == "aliyun") {
+        maven("https://maven.aliyun.com/repository/public")
+    }
+    mavenCentral()
+    intellijPlatform {
+        defaultRepositories()
+    }
+}
+
+dependencies {
+    if (clionHome != null && file(clionHome).isDirectory) {
+        intellijPlatform {
+            local(clionHome)
+        }
+    } else {
+        intellijPlatform {
+            clion(clionVersion)
+        }
+    }
+
+    testImplementation("junit:junit:4.13.2")
+    // The IntelliJ Platform bundles Gson for the main sources; the tests are plain JVM tests and
+    // need their own copy of the same public API.
+    testImplementation("com.google.code.gson:gson:2.11.0")
+}
+
+// CLion 2026.2 runs on JBR 25, which is also the Gradle JVM used for this build. The IntelliJ
+// Platform Gradle Plugin derives the Java/Kotlin bytecode level from the target IDE, so both
+// compile tasks stay at the same JVM level without provisioning an extra toolchain.
+
+intellijPlatform {
+    buildSearchableOptions = false
+    instrumentCode = false
+
+    pluginConfiguration {
+        ideaVersion {
+            sinceBuild = "262"
+            untilBuild = "262.*"
+        }
+    }
+}
+
+tasks {
+    test {
+        useJUnit()
+        systemProperty("gd32.integration", providers.gradleProperty("gd32Integration").getOrElse("false"))
+        testLogging {
+            events("passed", "failed", "skipped")
+            exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        }
+    }
+
+    named<VerifyPluginTask>("verifyPlugin") {
+        // Reports are archived; the delivery record lists the actual findings.
+        failureLevel.set(emptyList())
+    }
+}

@@ -1,0 +1,118 @@
+# 测试报告
+
+日期：2026-12-03 ~ 2026-12-04（Asia/Shanghai）。状态取值：PASS / FAIL / NOT_RUN / SKIPPED。
+本机没有开发板与调试探针，因此所有硬件项目均为 NOT_RUN，不用 Mock 结果替代。
+
+## 0. 实际执行的命令
+
+| 命令 | 退出码 | 结果 |
+| --- | --- | --- |
+| `./gradlew test` | 0 | BUILD SUCCESSFUL；94 个测试，0 失败，7 个集成测试被跳过（默认关闭） |
+| `./gradlew test -Pgd32Integration=true` | 0 | BUILD SUCCESSFUL；94 个测试，0 失败，0 跳过 |
+| `./gradlew buildPlugin` | 0 | 生成 `build/distributions/gd32-assistant-1.0.0.zip` |
+| `./gradlew verifyPlugin` | — | **NOT_RUN**：verifier 下载多 GB IDE 归档（观察到 1.3 GB + 0.8 GB 临时文件），网络过慢，约 30 分钟后中止 |
+| 干净沙箱安装最终 ZIP 并启动 CLion（2026-12-04 00:27:57） | 0 | 日志 `Loaded custom plugins: GD32 Assistant (1.0.0)`，`SEVERE` 计数 0（`docs/evidence/idea-log-excerpt.txt`） |
+| 普通 CMake 配置（不启用 presets）`/usr/bin/cmake -S . -B cmake-build-debug -G Ninja` | 0 | 配置并构建成功，产物 `gd32f303cc.elf`（2080 text / 8 data / 2056 bss） |
+| 运行时链接冒烟：用 CLion 自带 stdlib(`util-8.jar`)+`gson` 加载插件 JAR 并调用设备库/模板/预设/识别器 | 0 | `device=GD32F303CCT6 … template files=81 preset merge=Content`（`docs/evidence/runtime-smoke.txt`） |
+
+测试执行环境：CLion 2026.2.2 / JBR 25.0.4 / Gradle 9.8.1 / CMake 3.28.1（STM32CubeCLT）与
+4.2.3（`/usr/bin/cmake`）/ Ninja 1.12.1 / Arm GNU Toolchain 14.3.1 / OpenOCD 0.12.0 /
+Python 3.14.4。
+
+## 1. 单元与 SDK 适配层（U01–U25）
+
+| ID | 场景 | 状态 | 测试/证据 |
+| --- | --- | --- | --- |
+| U01 | 读取设备数据 | PASS | `DeviceRepositoryTest.bundled device matches the contract facts`（256 KiB/48 KiB/GD32F30X_HD/76 words/0x2ba01477） |
+| U02 | 未知设备/非法容量/未知 schema | PASS | DeviceRepositoryTest：unknown chip、schemaVersion、flashBytes=0、stackBytes 未对齐、defaultClock、OpenOCD 容量不一致、缺 provenance、坏 JSON |
+| U03 | 新目录生成 | PASS | `ProjectGeneratorTest.generates a complete project from packaged resources`（81 模板文件 + marker + presets + LICENSE） |
+| U04 | 非空目录已有用户文件 | PASS | `ProjectGeneratorTest.non empty target is never touched`（原文件字节不变、无新文件） |
+| U05 | 模板绝对路径/../越界/重复路径/符号链接 | PASS | `PathPolicyTest.template relative paths…` + 生成器清单校验；重复路径在模板清单解析时拒绝 |
+| U06 | 生成中缺资源/IO 失败/取消 | PASS | `ProjectGeneratorTest.cancellation leaves no staging or partial project` |
+| U07 | 空格和中文路径 | PASS | ProjectGeneratorTest（CJK+空格工程名）、DefaultProcessRunnerTest（cwd/环境变量含中文）、CommandPlannerTest（argv/cwd 含中文） |
+| U08 | Tcl/CMake 不支持路径字符 | PASS | PathPolicyTest：`{ } ; 换行` 在工程名、目标目录、工具路径一致拒绝 |
+| U09 | 工程配置可移植 | PASS | `ProjectConfigStoreTest.round trip keeps only portable values`（无 `/home`、无工具路径） |
+| U10 | 预设合并 | PASS | PresetManagerTest：保留用户条目/未知字段、幂等、owner 标记 |
+| U11 | 同名非插件预设/坏 JSON/schema 非 6 | PASS | PresetManagerTest 四个用例；冲突时原文件字节不变 |
+| U12 | 工具检测用 Mock | PASS（超时为进程级测试） | ToolDetectorTest：缺失、非 ARM triple、CMake 3.24、缺 newlib、缺 scripts、ESP32 OpenOCD；超时/取消由 DefaultProcessRunnerTest 覆盖 |
+| U13 | 设置 Apply/Cancel/Reset | **NOT_RUN** | 需要 GUI 操作；`reset/apply/isModified` 已实现，未自动化点击 |
+| U14 | 命令计划 Debug/Release × 三时钟 × 两探针 | PASS | CommandPlannerTest（预设/构建目录/argv）+ PresetManagerTest（GD32_CLOCK/PROBE 投影） |
+| U15 | CMake configure 失败 | PASS | `TaskCoordinatorTest.configure failure stops the build step` |
+| U16 | 编译失败但有旧 ELF | PASS | `TaskCoordinatorTest.stale elf is not presented as a new build result` |
+| U17 | 大量 stdout/stderr | PASS | DefaultProcessRunnerTest：40 万行、尾部 ≤ 2 MiB、无死锁 |
+| U18 | 取消/超时 | PASS | DefaultProcessRunnerTest.cancellation / timeout；TaskCoordinatorTest 取消只结束本任务 |
+| U19 | 同工程任务防重入 | PASS | `TaskCoordinatorTest.a second mutating task is rejected while one is running` |
+| U20 | 工程 dispose | **NOT_RUN** | 面板 `dispose()` 取消任务并释放 console，未在 GUI 中自动化验证 |
+| U21 | 无板检查命令追踪 | PASS | CommandPlannerTest（无 init/load/flash、HardwareEffect.NONE）+ 集成测试真实 noinit |
+| U22 | Flash 确认取消 | **NOT_RUN** | 取消分支在 UI 面板中（`FlashConfirmDialog` 返回 false 时不调用 `runFlash`），未自动化 GUI；有代码路径审查 |
+| U23 | Flash 确认后配置或固件变化 | PASS | `TaskCoordinatorTest.flash aborts when the elf changed after confirmation` |
+| U24 | Debug Guide 路径 | PASS | DebugGuideServiceTest：profile/probe/工具缺失/不启动 server |
+| U25 | 无 OpenOCD/无 GDB | PASS | ToolDetectorTest（canBuild 仍为 true）+ TaskCoordinatorTest（跳过项）+ DebugGuideServiceTest（限制说明） |
+
+## 2. 真实工具链集成（I01–I12，`-Pgd32Integration=true`）
+
+所有集成测试都先用插件资源生成临时工程（不直接构建参考工程），临时目录名含空格与中文。
+
+| ID | 场景 | 状态 | 证据 |
+| --- | --- | --- | --- |
+| I01 | 默认 IRC8M Debug | PASS | `RealToolchainIntegrationTest.debug build then board-less check…`；ELF/HEX/BIN/MAP 均存在 |
+| I02 | 默认 IRC8M Release | PASS | `release build uses its own directory` |
+| I03 | IRC8M_PLL120M | PASS | `all three clock selections build and pass firmware layout` |
+| I04 | HXTAL_8M_PLL120M | PASS | 同上；界面/README 提示外部晶振要求 |
+| I05 | ST-Link noinit | PASS | `both probes parse their OpenOCD configuration without hardware` |
+| I06 | CMSIS-DAP noinit | PASS | 同上 |
+| I07 | 路径含空格与中文 | PASS | 所有集成测试的 workRoot 与工程名均含中文/空格 |
+| I08 | 语法错误→修复 | PASS | `a syntax error fails the build and a fix succeeds` |
+| I09 | 真工具错误路径 | PASS（检测层） | ToolDetectorTest 缺失路径不启动进程、规划器拒绝缺工具；未伪造真机错误 |
+| I10 | vendor 完整性 | PASS | 集成测试运行 `scripts/verify_vendor.py`，输出 `PASS: 61 vendor files match …` |
+| I11 | 产物独立性 | PASS | 生成工程中没有任何 `/home/hhlong/code/gd32` 引用；模板从 JAR 读取 |
+| I12 | 运行时无网络 | **NOT_RUN** | 未在断网环境执行；代码静态检查无网络调用（无 HTTP 客户端依赖） |
+
+证据日志（一次完整 Debug 流程）位于 `docs/evidence/`：
+
+- `…Configure_gd32-assistant-debug.log`（CMake 配置）
+- `…Build_gd32-assistant-debug.log`（Ninja 构建）
+- `…CTest_gd32-assistant-debug.log`（`2/2 Test … Passed`）
+- `…OpenOCD_noinit.log`（`CONFIG_PARSED_WITHOUT_HARDWARE`，`gd32f303cc.cpu`）
+
+## 3. CLion / 插件集成（P01–P14）
+
+| ID | 场景 | 状态 | 证据 |
+| --- | --- | --- | --- |
+| P01 | Gradle 与 SDK 构建 | PASS | `buildPlugin` 成功；Wrapper 9.8.1 + SHA-256；无动态版本 |
+| P02 | 最终 ZIP 安装 | PASS | 干净 config/plugins 目录解压 ZIP 启动 CLion 2026.2.2，`Loaded custom plugins: GD32 Assistant (1.0.0)` |
+| P03 | 菜单/工具窗口/设置 | PASS（加载）/ NOT_RUN（交互） | plugin.xml 注册无 SEVERE；Action 执行、ToolWindow 打开、设置页交互未自动点击 |
+| P04 | 向导创建工程 | PASS（生成器）/ NOT_RUN（GUI） | 生成器由 U03 覆盖；对话框点击流程未自动化 |
+| P05 | CLion 加载 managed presets | **NOT_RUN** | CLion 不会自动启用 presets；已让未启用 presets 的普通配置也能成功（模板 CMakeLists 兜底，命令行验证通过），但 GUI 里选择预设未自动验证 |
+| P06 | 编辑能力 | **NOT_RUN** | 需要 GUI |
+| P07 | 构建/检查/失败恢复 | PASS（核心）/ NOT_RUN（GUI） | TaskCoordinator 与真实工具链测试覆盖；面板按钮未自动点击 |
+| P08 | 任务进行中的 UI | **NOT_RUN** | 需要 GUI |
+| P09 | 关闭/重开工程 | **NOT_RUN** | 需要 GUI |
+| P10 | 深浅主题/缩放 | **NOT_RUN** | 需要 GUI |
+| P11 | 无硬件场景 | PASS | 检查只执行 noinit；Flash 需显式确认；测试未触发任何真实烧录 |
+| P12 | IDE 日志 | PASS | 沙箱 idea.log：0 SEVERE、无插件异常 |
+| P13 | SDK 验证器 | **NOT_RUN** | 网络原因中止；未伪造报告 |
+| P14 | 发布 ZIP 内容 | PASS | 包含 plugin.xml、类、模板 81 文件、设备 JSON、third_party/LICENSE、manifest |
+
+## 4. 真机（H01–H07）
+
+全部 **NOT_RUN：没有开发板和探针**。不用 QEMU、Mock 或其他 MCU 结果替代。
+
+| ID | 场景 | 状态 |
+| --- | --- | --- |
+| H01 | ST-Link 连接 | NOT_RUN |
+| H02 | ST-Link Flash | NOT_RUN |
+| H03 | CMSIS-DAP Flash | NOT_RUN |
+| H04 | CLion 图形调试 | NOT_RUN |
+| H05 | SysTick/LED | NOT_RUN |
+| H06 | 三种时钟实频 | NOT_RUN |
+| H07 | 异常与恢复 | NOT_RUN |
+
+## 5. 汇总
+
+- 单元/SDK 适配：PASS 22，NOT_RUN 3（U13、U20、U22 均为需要真实 GUI 点击的项，已在表中说明）。
+- 真实工具链集成：PASS 11，NOT_RUN 1（I12 断网环境未执行）。
+- CLion 集成：完整 PASS 5（P01、P02、P11、P12、P14）；部分 PASS 3（P03 加载、P04 生成器、P07 核心，
+  交互部分 NOT_RUN）；NOT_RUN 6（P05、P06、P08、P09、P10、P13）。
+- 真机：NOT_RUN 7。
+- 结论：无硬件 MUST 项已实现并有可复现证据；GUI 自动化与 verifier 未完成，已在交付说明中明确，不声称“完整验证”。

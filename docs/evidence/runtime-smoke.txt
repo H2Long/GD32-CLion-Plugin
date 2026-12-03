@@ -1,0 +1,6 @@
+Runtime smoke test (platform stdlib + gson from CLion installation, plugin JAR /tmp/final.jar):
+
+device=GD32F303CCT6 flash=262144 ram=49152
+template files=81
+preset merge=Content
+detector ready=ProjectDetector

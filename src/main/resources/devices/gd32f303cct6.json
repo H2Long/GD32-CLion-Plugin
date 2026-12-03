@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "gd32f303cct6",
+  "displayName": "GD32F303CCT6",
+  "family": "GD32F30x",
+  "package": "LQFP48",
+  "core": "cortex-m4",
+  "fpu": "fpv4-sp-d16",
+  "floatAbi": "hard",
+  "cpuFlags": ["-mcpu=cortex-m4", "-mthumb", "-mfpu=fpv4-sp-d16", "-mfloat-abi=hard"],
+  "flashOrigin": 134217728,
+  "flashBytes": 262144,
+  "ramOrigin": 536870912,
+  "ramBytes": 49152,
+  "stackBytes": 2048,
+  "vectorWords": 76,
+  "vendorDefine": "GD32F30X_HD",
+  "templateId": "gd32f303cc-v1",
+  "supportedClocks": ["IRC8M", "IRC8M_PLL120M", "HXTAL_8M_PLL120M"],
+  "defaultClock": "IRC8M",
+  "supportedProbes": ["stlink", "cmsis-dap"],
+  "defaultProbe": "stlink",
+  "openocdMetadata": {
+    "targetScript": "target/stm32f1x.cfg",
+    "swdDpId": "0x2ba01477",
+    "flashSizeBytes": 262144,
+    "workAreaBytes": 16384,
+    "adapterSpeedKHz": 1000,
+    "hardwareVerified": false
+  },
+  "provenance": [
+    {
+      "kind": "manufacturer-product",
+      "url": "https://www.gigadevice.com/product/mcu/mcus-product-selector/gd32f303cct6/",
+      "supports": "Cortex-M4, LQFP48, 120 MHz maximum, 256K Flash, 48K SRAM"
+    },
+    {
+      "kind": "pinned-vendor-source-mirror",
+      "url": "https://github.com/CommunityGD32Cores/GD32Firmware/tree/4ead0d8a549820330ebb5e03907fb8bb2e6ac5b5/GD32F30x",
+      "supports": "device header, FPU presence, HD startup and peripheral source"
+    },
+    {
+      "kind": "pinned-community-board-configuration",
+      "url": "https://github.com/CommunityGD32Cores/platform-gd32/blob/b80521168db1afc6e59cab59ce0685014e0a8111/boards/genericGD32F303CC.json",
+      "supports": "HD define, memory and OpenOCD target/DP-ID combination"
+    }
+  ]
+}

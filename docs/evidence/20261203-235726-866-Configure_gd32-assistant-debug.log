@@ -1,0 +1,28 @@
+# task: Configure gd32-assistant-debug
+# started: 2026-12-03T15:57:26.866552245Z
+# cwd: /tmp/gd32 集成 测试 10710749085334629122/调试 构建
+# command: /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake
+#   arg: --preset
+#   arg: gd32-assistant-debug
+[Configure gd32-assistant-debug] /tmp/gd32 集成 测试 10710749085334629122/调试 构建
+> /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake --preset gd32-assistant-debug
+Preset CMake variables:
+
+  ARM_GCC_ROOT="/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32"
+  CMAKE_ASM_COMPILER="/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc"
+  CMAKE_BUILD_TYPE="Debug"
+  CMAKE_C_COMPILER="/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc"
+  CMAKE_EXPORT_COMPILE_COMMANDS="ON"
+  CMAKE_MAKE_PROGRAM="/home/hhlong/.espressif/tools/ninja/1.12.1/ninja"
+  CMAKE_TOOLCHAIN_FILE:FILEPATH="/tmp/gd32 集成 测试 10710749085334629122/调试 构建/cmake/arm-none-eabi.cmake"
+  GD32_CLOCK="IRC8M"
+  GD32_PROBE="stlink"
+  OPENOCD_EXECUTABLE="/usr/bin/openocd"
+  OPENOCD_SCRIPTS="/usr/share/openocd/scripts"
+  Python3_EXECUTABLE="/home/hhlong/.pyenv/shims/python3"
+
+-- OpenOCD: /usr/bin/openocd; probe: stlink
+-- GD32F303CCT6: Cortex-M4F, Flash 256 KiB, SRAM 48 KiB; clock: IRC8M
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/gd32 集成 测试 10710749085334629122/调试 构建/build/gd32-assistant/debug
