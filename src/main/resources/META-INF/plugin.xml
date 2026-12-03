@@ -28,6 +28,8 @@
         id="io.github.gd32assistant.nativeProject"
         order="after jetbrains.cidr.stm32cubemx"/>
     <applicationService serviceImplementation="io.github.gd32assistant.tools.ToolchainSettings"/>
+    <projectService serviceImplementation="io.github.gd32assistant.state.Gd32LocalSettings"/>
+    <projectService serviceImplementation="io.github.gd32assistant.state.Gd32ProjectService"/>
     <notificationGroup id="GD32 Assistant" displayType="BALLOON"/>
     <applicationConfigurable id="io.github.gd32assistant.settings"
                              parentId="tools"
@@ -54,6 +56,35 @@
             description="打开 Settings → Tools → GD32 Assistant">
       <add-to-group group-id="ToolsMenu" anchor="after" relative-to-action="io.github.gd32assistant.OpenPanel"/>
     </action>
+
+    <action id="io.github.gd32assistant.Task.Build" class="io.github.gd32assistant.ide.actions.Gd32BuildTaskAction"/>
+    <action id="io.github.gd32assistant.Task.Check" class="io.github.gd32assistant.ide.actions.Gd32CheckTaskAction"/>
+    <action id="io.github.gd32assistant.Task.Flash" class="io.github.gd32assistant.ide.actions.Gd32FlashTaskAction"/>
+    <action id="io.github.gd32assistant.Task.Configure" class="io.github.gd32assistant.ide.actions.Gd32ConfigureTaskAction"/>
+    <action id="io.github.gd32assistant.Task.Rebuild" class="io.github.gd32assistant.ide.actions.Gd32RebuildTaskAction"/>
+    <action id="io.github.gd32assistant.Task.Clean" class="io.github.gd32assistant.ide.actions.Gd32CleanTaskAction"/>
+    <action id="io.github.gd32assistant.Task.FullClean" class="io.github.gd32assistant.ide.actions.Gd32FullCleanTaskAction"/>
+    <action id="io.github.gd32assistant.Task.Size" class="io.github.gd32assistant.ide.actions.Gd32SizeTaskAction"/>
+    <action id="io.github.gd32assistant.Task.MonitorOpen" class="io.github.gd32assistant.ide.actions.Gd32MonitorOpenTaskAction"/>
+    <action id="io.github.gd32assistant.Task.MonitorStop" class="io.github.gd32assistant.ide.actions.Gd32MonitorStopTaskAction"/>
+    <action id="io.github.gd32assistant.Task.ExportDiagnostics" class="io.github.gd32assistant.ide.actions.Gd32ExportDiagnosticsTaskAction"/>
+
+    <group id="io.github.gd32assistant.TaskMenu" class="com.intellij.openapi.actionSystem.DefaultActionGroup"
+           text="GD32 任务" popup="true">
+      <reference ref="io.github.gd32assistant.Task.Build"/>
+      <reference ref="io.github.gd32assistant.Task.Configure"/>
+      <reference ref="io.github.gd32assistant.Task.Rebuild"/>
+      <reference ref="io.github.gd32assistant.Task.Clean"/>
+      <reference ref="io.github.gd32assistant.Task.FullClean"/>
+      <separator/>
+      <reference ref="io.github.gd32assistant.Task.Check"/>
+      <reference ref="io.github.gd32assistant.Task.Flash"/>
+      <reference ref="io.github.gd32assistant.Task.Size"/>
+      <reference ref="io.github.gd32assistant.Task.MonitorOpen"/>
+      <reference ref="io.github.gd32assistant.Task.MonitorStop"/>
+      <reference ref="io.github.gd32assistant.Task.ExportDiagnostics"/>
+      <add-to-group group-id="ToolsMenu" anchor="after" relative-to-action="io.github.gd32assistant.Settings"/>
+    </group>
     <group id="io.github.gd32assistant.MainMenu"
            class="com.intellij.openapi.actionSystem.DefaultActionGroup"
            text="GD32 Assistant"
@@ -62,6 +93,8 @@
       <reference ref="io.github.gd32assistant.NewProject"/>
       <reference ref="io.github.gd32assistant.OpenPanel"/>
       <reference ref="io.github.gd32assistant.Settings"/>
+      <separator/>
+      <reference ref="io.github.gd32assistant.TaskMenu"/>
     </group>
   </actions>
 </idea-plugin>

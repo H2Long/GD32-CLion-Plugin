@@ -3,6 +3,11 @@ package io.github.gd32assistant.integration
 import io.github.gd32assistant.domain.ClockId
 import io.github.gd32assistant.domain.Profile
 import io.github.gd32assistant.domain.ProbeId
+import io.github.gd32assistant.domain.ProjectConfigStore
+import io.github.gd32assistant.Fixtures
+import io.github.gd32assistant.analysis.FirmwareSizeAnalyzer
+import io.github.gd32assistant.execution.TaskOperation
+import io.github.gd32assistant.tasks.TaskRegistry
 import io.github.gd32assistant.domain.Outcome
 import io.github.gd32assistant.execution.CommandPlanner
 import io.github.gd32assistant.execution.DefaultProcessRunner
@@ -174,6 +179,68 @@ class RealToolchainIntegrationTest {
         val fixed = coordinator.runBuild(projectRoot, Profile.DEBUG, tools)
         assertEquals(fixed.message, Outcome.SUCCESS, fixed.finalOutcome)
         assertArtifacts(projectRoot, Profile.DEBUG)
+    }
+
+    private fun operation(taskId: String, projectRoot: Path, tools: ToolchainSnapshot): TaskOperation {
+        val config = (ProjectConfigStore().load(projectRoot) as ProjectConfigStore.LoadResult.Success).config
+        return TaskOperation(
+            definition = TaskRegistry.require(taskId),
+            projectRoot = projectRoot,
+            config = config,
+            device = io.github.gd32assistant.domain.DeviceRepository.fromResources().get(config.deviceId),
+            profile = Profile.DEBUG,
+            tools = tools,
+        )
+    }
+
+    @Test
+    fun `size analysis matches real elf sections`() {
+        val projectRoot = generate("大小 分析")
+        val coordinator = coordinatorFor(projectRoot)
+        val build = coordinator.runBuild(projectRoot, Profile.DEBUG, tools)
+        assertEquals(build.message, Outcome.SUCCESS, build.finalOutcome)
+        val result = FirmwareSizeAnalyzer().analyze(
+            Path.of(planner.artifacts(projectRoot, Profile.DEBUG).elf),
+            tools,
+        )
+        val report = result.report ?: error(result.error ?: "no report")
+        assertEquals(report.textBytes + report.dataBytes, report.flashUsed)
+        assertTrue(report.flashUsed > 0)
+        assertTrue(report.ramStatic + report.stackReservation <= report.ramTotal)
+        assertTrue(report.elfSha256.length == 64)
+        assertTrue(report.sections.any { it.name == ".isr_vector" })
+        assertTrue(report.format().contains("Flash"))
+    }
+
+    @Test
+    fun `configure only succeeds without an elf and clean keeps the other profile`() {
+        val projectRoot = generate("清理 边界")
+        val coordinator = coordinatorFor(projectRoot)
+        assertTrue(coordinator.run(operation("configure", projectRoot, tools)).finalOutcome == Outcome.SUCCESS)
+        assertFalse(Files.exists(Path.of(planner.artifacts(projectRoot, Profile.DEBUG).elf)))
+        assertTrue(coordinator.runBuild(projectRoot, Profile.DEBUG, tools).finalOutcome == Outcome.SUCCESS)
+        assertTrue(coordinator.runBuild(projectRoot, Profile.RELEASE, tools).finalOutcome == Outcome.SUCCESS)
+        Fixtures.createFile(projectRoot.resolve("sentinel.txt"), "keep")
+        val clean = coordinator.run(operation("clean", projectRoot, tools))
+        assertEquals(clean.message, Outcome.SUCCESS, clean.finalOutcome)
+        assertTrue(Files.isRegularFile(projectRoot.resolve("sentinel.txt")))
+        assertTrue(Files.isRegularFile(Path.of(planner.artifacts(projectRoot, Profile.RELEASE).elf)))
+        assertTrue(Files.isDirectory(Path.of(planner.buildDirectory(projectRoot, Profile.DEBUG).toString())))
+    }
+
+    @Test
+    fun `full clean removes only the selected managed directory and reconfigures`() {
+        val projectRoot = generate("全清理")
+        val coordinator = coordinatorFor(projectRoot)
+        assertTrue(coordinator.runBuild(projectRoot, Profile.DEBUG, tools).finalOutcome == Outcome.SUCCESS)
+        assertTrue(coordinator.runBuild(projectRoot, Profile.RELEASE, tools).finalOutcome == Outcome.SUCCESS)
+        val configBefore = Files.readString(projectRoot.resolve(ProjectConfigStore.MARKER_RELATIVE_PATH))
+        val full = coordinator.run(operation("fullClean", projectRoot, tools), confirmDelete = { true })
+        assertEquals(full.message, Outcome.SUCCESS, full.finalOutcome)
+        assertTrue(Files.isDirectory(planner.buildDirectory(projectRoot, Profile.DEBUG)))
+        assertTrue(Files.isRegularFile(Path.of(planner.artifacts(projectRoot, Profile.RELEASE).elf)))
+        assertEquals(configBefore, Files.readString(projectRoot.resolve(ProjectConfigStore.MARKER_RELATIVE_PATH)))
+        assertTrue(Files.isRegularFile(projectRoot.resolve("src/main.c")))
     }
 
     @Test

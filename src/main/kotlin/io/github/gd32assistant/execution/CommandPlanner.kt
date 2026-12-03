@@ -46,6 +46,55 @@ class CommandPlanner {
         )
     }
 
+    /** Configure only: generates the build system and does not require a newly produced ELF. */
+    fun planConfigure(projectRoot: Path, profile: Profile, tools: ToolchainSnapshot): List<PlannedStep> {
+        requireBuildTools(tools)
+        return listOf(
+            PlannedStep("配置 CMake（${profile.displayName}）", configureSpec(projectRoot, profile, tools), required = true),
+        )
+    }
+
+    /**
+     * Clean only. When the managed build directory has no CMakeCache the task is a normal
+     * SKIPPED result ("无需清理"), not a tool error and not a reason to build first.
+     */
+    fun planClean(projectRoot: Path, profile: Profile, tools: ToolchainSnapshot): List<PlannedStep> {
+        requireCmake(tools)
+        val buildDir = buildDirectory(projectRoot, profile)
+        if (!java.nio.file.Files.isRegularFile(buildDir.resolve("CMakeCache.txt"))) {
+            return listOf(
+                PlannedStep(
+                    "清理构建产物（${profile.displayName}）",
+                    null,
+                    required = false,
+                    skipReason = "构建目录没有 CMakeCache，无需清理",
+                ),
+            )
+        }
+        return listOf(
+            PlannedStep(
+                "清理构建产物（${profile.displayName}）",
+                CommandSpec(
+                    name = "Clean ${presetName(profile)}",
+                    executable = tools.cmakeExecutable,
+                    args = listOf("--build", buildDir.toString(), "--target", "clean"),
+                    workingDirectory = projectRoot.toString(),
+                    timeoutMillis = 10 * 60 * 1000,
+                ),
+                required = true,
+            ),
+        )
+    }
+
+    /** Rebuild in one session: configure, clean when possible, then build. */
+    fun planRebuild(projectRoot: Path, profile: Profile, tools: ToolchainSnapshot): List<PlannedStep> {
+        val steps = mutableListOf<PlannedStep>()
+        steps += planConfigure(projectRoot, profile, tools)
+        steps += planClean(projectRoot, profile, tools).filterNot { it.spec == null }
+        steps += PlannedStep("构建固件（${profile.displayName}）", buildSpec(projectRoot, profile, tools), required = true)
+        return steps
+    }
+
     /** Board-less check: configure, build, CTest, then an OpenOCD configuration parse. */
     fun planCheck(projectRoot: Path, profile: Profile, tools: ToolchainSnapshot): List<PlannedStep> {
         requireBuildTools(tools)
@@ -134,6 +183,12 @@ class CommandPlanner {
         workingDirectory = projectRoot.toString(),
         timeoutMillis = 30 * 60 * 1000,
     )
+
+    private fun requireCmake(tools: ToolchainSnapshot) {
+        if (!tools.hasCmake) {
+            throw ValidationException(listOf(ValidationIssue("CMake", "未配置 CMake 可执行文件")))
+        }
+    }
 
     private fun requireBuildTools(tools: ToolchainSnapshot) {
         val issues = mutableListOf<ValidationIssue>()
