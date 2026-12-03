@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "io.github.gd32assistant"
-version = "1.0.0"
+version = "2.0.0"
 
 // Build against a locally installed CLion when GD32_CLION_HOME is set, otherwise resolve
 // CLion 2026.2.2 from the IntelliJ repositories. No personal absolute paths are stored here.
@@ -46,6 +46,10 @@ dependencies {
             bundledPlugin("com.intellij.cmake")
         }
     }
+
+    // Apache-2.0 dual-licensed serial library (also available under LGPL-3). It ships the
+    // Linux x86_64 native library inside the JAR; see THIRD-PARTY-NOTICES in the plugin docs.
+    implementation("com.fazecast:jSerialComm:2.11.0")
 
     testImplementation("junit:junit:4.13.2")
     // The IntelliJ Platform bundles Gson for the main sources; the tests are plain JVM tests and
@@ -89,8 +93,11 @@ tasks {
         }
     }
 
+    // VerifyPlugin uses the platform's default failure level. The plugin id intentionally keeps
+    // its already-installed name (io.github.gd32assistant.clion); JetBrains' Marketplace-only
+    // "plugin id must not contain clion" style rule is muted so the remaining structural/API
+    // findings are still reviewed instead of aborting at the descriptor check.
     named<VerifyPluginTask>("verifyPlugin") {
-        // Reports are archived; the delivery record lists the actual findings.
-        failureLevel.set(emptyList())
+        freeArgs.addAll("-mute", "TemplateWordInPluginId")
     }
 }

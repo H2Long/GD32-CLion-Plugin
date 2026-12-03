@@ -39,6 +39,8 @@ data class TaskOperation(
     val device: DeviceDefinition?,
     val profile: Profile,
     val tools: ToolchainSnapshot,
+    val serialPort: String? = null,
+    val serialBaud: Int? = null,
     val startedAtMillis: Long = System.currentTimeMillis(),
 ) {
     val taskId: String get() = definition.id

@@ -35,6 +35,7 @@ object TaskAvailability {
 
                 is ProjectDetector.Detection.Corrupt ->
                     return Availability.Disabled("工程配置损坏：${detection.reason}")
+                else -> return Availability.Disabled("未知的工程状态")
             }
         }
 

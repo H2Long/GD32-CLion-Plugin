@@ -278,6 +278,10 @@ class ProjectConfigPage(
                 Messages.showErrorDialog(project, result.message, "应用工程配置失败")
                 false
             }
+            else -> {
+                Messages.showErrorDialog(project, "未知的配置事务结果", "应用工程配置失败")
+                false
+            }
         }
     }
 

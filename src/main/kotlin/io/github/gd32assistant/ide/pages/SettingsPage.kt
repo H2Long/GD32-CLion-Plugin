@@ -228,6 +228,9 @@ class SettingsPage(
             Messages.showErrorDialog(project, "波特率必须是正整数", "本机设置")
             return false
         }
+        val serialWasOpen = service.serialSnapshot().open
+        val oldPort = service.serialSnapshot().settings.port
+        val oldBaud = service.serialSnapshot().settings.baud
         service.applyLocalSettings(
             profile = draft.profile,
             port = draft.port,
@@ -240,7 +243,11 @@ class SettingsPage(
         dirty = false
         applyButton.isEnabled = false
         resetButton.isEnabled = false
-        checkStatus.text = "设置已应用到本机；未自动重连已打开的串口"
+        checkStatus.text = if (serialWasOpen && (oldPort != draft.port || oldBaud != draft.baud)) {
+            "已应用本机设置；已打开的串口不会静默改参数，请停止后重新打开"
+        } else {
+            "设置已应用到本机"
+        }
         return true
     }
 

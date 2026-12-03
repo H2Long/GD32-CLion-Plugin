@@ -29,6 +29,11 @@ import io.github.gd32assistant.execution.TaskOperation
 import io.github.gd32assistant.execution.TaskState
 import io.github.gd32assistant.ide.Gd32Notifications
 import io.github.gd32assistant.ide.TextDialog
+import io.github.gd32assistant.serial.JSerialCommTransport
+import io.github.gd32assistant.serial.LineEnding
+import io.github.gd32assistant.serial.SerialMonitor
+import io.github.gd32assistant.serial.SerialSettings
+import io.github.gd32assistant.serial.SerialState
 import io.github.gd32assistant.tasks.Availability
 import io.github.gd32assistant.tasks.ExecutorKey
 import io.github.gd32assistant.tasks.TaskAvailability
@@ -80,6 +85,13 @@ class Gd32ProjectService(private val project: Project) : Disposable {
     )
 
     val outputStore = OutputStore()
+
+    val serialMonitor = SerialMonitor(JSerialCommTransport(), logDirectory).also { monitor ->
+        monitor.addSnapshotListener(this) { serial ->
+            serialOpen = serial.state == SerialState.OPEN
+            publish()
+        }
+    }
 
     /** Registered by SettingsPage/ProjectConfigPage while they hold unapplied edits. */
     private val draftGuards = CopyOnWriteArrayList<DraftGuard>()
@@ -250,6 +262,28 @@ class Gd32ProjectService(private val project: Project) : Disposable {
             Gd32Notifications.warn(project, "GD32 Assistant", "当前项目不是 GD32 工程")
             return false
         }
+        if (definition.executorKey == ExecutorKey.FLASH || definition.executorKey == ExecutorKey.FLASH_MONITOR) {
+            if (serialMonitor.snapshot().open) {
+                val stop = ApplicationManager.getApplication().let { app ->
+                    var answer = false
+                    val runnable = Runnable {
+                        answer = Messages.showYesNoDialog(
+                            project,
+                            "串口监视正在运行（${serialMonitor.snapshot().settings.port}）。\n\n" +
+                                "烧录需要独占设备，必须先停止监视。确认停止监视并继续烧录？",
+                            "烧录前停止串口监视",
+                            "停止监视并烧录",
+                            "取消",
+                            Messages.getWarningIcon(),
+                        ) == Messages.YES
+                    }
+                    if (app.isDispatchThread) runnable.run() else app.invokeAndWait(runnable)
+                    answer
+                }
+                if (!stop) return false
+                stopSerial()
+            }
+        }
         val operation = TaskOperation(
             definition = definition,
             projectRoot = supported.projectRoot,
@@ -257,6 +291,8 @@ class Gd32ProjectService(private val project: Project) : Disposable {
             device = supported.device,
             profile = localSettings.profile(),
             tools = tools,
+            serialPort = if (definition.executorKey == ExecutorKey.FLASH_MONITOR) localSettings.serialPort() else null,
+            serialBaud = if (definition.executorKey == ExecutorKey.FLASH_MONITOR) localSettings.baudRate() else null,
         )
         runtime = TaskRuntime(
             busy = true,
@@ -334,7 +370,13 @@ class Gd32ProjectService(private val project: Project) : Disposable {
         }
 
         override fun onFinished(report: TaskReport) {
-            lastReport = report
+            var finalReport = report
+            if (definition.executorKey == ExecutorKey.FLASH_MONITOR) {
+                finalReport = FlashMonitorOutcome.combine(report, localSerialSettings()) { settings ->
+                    startSerial(settings)
+                }
+            }
+            lastReport = finalReport
             lastLogPath = report.steps.firstOrNull()?.result?.logPath?.takeIf { it.isNotBlank() }
             runtime = TaskRuntime(
                 busy = false,
@@ -346,6 +388,7 @@ class Gd32ProjectService(private val project: Project) : Disposable {
                     Outcome.TIMED_OUT -> TaskState.TIMED_OUT
                     Outcome.SKIPPED -> TaskState.SKIPPED
                     Outcome.FAILED -> TaskState.FAILED
+                    else -> TaskState.FAILED
                 },
                 detail = report.message.ifBlank { definition.label },
                 canCancel = false,
@@ -384,7 +427,7 @@ class Gd32ProjectService(private val project: Project) : Disposable {
                 null
             }
             publish()
-            notifyFinished(definition, report)
+            notifyFinished(definition, finalReport)
             if (report.finalOutcome == Outcome.SUCCESS &&
                 (definition.executorKey == ExecutorKey.SIZE || definition.executorKey == ExecutorKey.SIZE_BUILD)
             ) {
@@ -399,7 +442,16 @@ class Gd32ProjectService(private val project: Project) : Disposable {
 
     private fun notifyFinished(definition: TaskDefinition, report: TaskReport) {
         when (report.finalOutcome) {
-            Outcome.SUCCESS -> Gd32Notifications.info(project, "GD32 Assistant", "${definition.label}：${report.message}")
+            Outcome.SUCCESS -> if (report.warnings.isEmpty()) {
+                Gd32Notifications.info(project, "GD32 Assistant", "${definition.label}：${report.message}")
+            } else {
+                Gd32Notifications.warn(
+                    project,
+                    "GD32 Assistant",
+                    "${definition.label}：${report.message}\n" + report.warnings.joinToString("\n"),
+                )
+            }
+
             Outcome.CANCELLED -> Gd32Notifications.warn(project, "GD32 Assistant", "${definition.label}：${report.message}")
             Outcome.SKIPPED -> Gd32Notifications.info(project, "GD32 Assistant", "${definition.label}：${report.message}")
             else -> Gd32Notifications.error(project, "GD32 Assistant", "${definition.label}：${report.message}")
@@ -429,6 +481,7 @@ class Gd32ProjectService(private val project: Project) : Disposable {
         return when (val result = preservePresets(operation)) {
             is PresetPreparation.Ready -> PresetPreparation.Ready
             is PresetPreparation.Failed -> result
+            else -> PresetPreparation.Failed("未知的预设准备结果")
         }
     }
 
@@ -439,6 +492,7 @@ class Gd32ProjectService(private val project: Project) : Disposable {
             -> PresetPreparation.Ready
 
             is PresetManager.WriteResult.Rejected -> PresetPreparation.Failed(result.message)
+            else -> PresetPreparation.Failed("未知的预设写入结果")
         }
     }
 
@@ -498,10 +552,40 @@ class Gd32ProjectService(private val project: Project) : Disposable {
 
     fun lastLogPath(): String? = lastLogPath
 
+    fun localSerialSettings(): SerialSettings = SerialSettings(
+        port = localSettings.serialPort(),
+        baud = localSettings.baudRate(),
+    )
+
+    /** Opens the serial monitor. Returns null on success, or a user-facing error message. */
+    fun startSerial(settings: SerialSettings = localSerialSettings()): String? {
+        if (runtime.busy && definitionEffectsBlockSerial()) {
+            return "烧录或清理任务正在运行，暂不能打开串口监视"
+        }
+        val error = serialMonitor.open(settings)
+        serialOpen = serialMonitor.snapshot().open
+        publish()
+        return error
+    }
+
+    fun stopSerial() {
+        serialMonitor.close()
+        serialOpen = false
+        publish()
+    }
+
+    fun sendSerial(text: String, lineEnding: LineEnding): String? = serialMonitor.send(text, lineEnding)
+
+    private fun definitionEffectsBlockSerial(): Boolean =
+        runtime.effects.any { it == io.github.gd32assistant.tasks.TaskEffect.WRITE_FLASH || it == io.github.gd32assistant.tasks.TaskEffect.DELETE_MANAGED_BUILD }
+
+    fun serialSnapshot() = serialMonitor.snapshot()
+
     fun lastSizeReport(): SizeReport? = lastSizeReport
 
     override fun dispose() {
         coordinator.cancel()
+        serialMonitor.dispose()
         outputStore.dispose()
         listeners.clear()
     }

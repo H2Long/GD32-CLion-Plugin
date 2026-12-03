@@ -2,6 +2,87 @@
 
 本文件记录版本选择、API 依据和重要取舍。所有版本均为固定值，不使用动态版本。
 
+## V2 增量决策（2026-12-04）
+
+### A1. 原生 New Project 的真实扩展点
+
+- EP：`com.intellij.directoryProjectGenerator`；接口
+  `com.intellij.platform.DirectoryProjectGenerator<T>`。
+- 继承 CLion 的 `CLionProjectGenerator<T>`，返回 `getGroupName()="Embedded"`、
+  `GroupOrders.EMBEDDED`，因此与 STM32CubeMX/PlatformIO 同组。
+- 产品路径只调用 `getSettingsPanel()`/`getSettings()`/`validate()`；不实现
+  `CustomStepProjectGenerator`，避免复制整个原生步骤。
+- 生命周期：CLion 先创建/打开目录，再调用 `generateProject`；因此生成器使用
+  `hostPreparedTarget=true`，只添加不存在的路径，`.idea` 永不触碰；冲突预检 + 失败回滚。
+- 创建后调用 `CMakeWorkspace.getInstance(project).linkCMakeProjectAsync(file)` 加入 CMake
+  工作区；该方法 deprecated（suspend 版本存在），失败仅记录并保留手工 Reload 路径。
+- 详细证据/反编译结论：`docs/v2/native-wizard-api.md`。
+
+### A2. 唯一项目执行权威
+
+- `Gd32ProjectService` 为 projectService；持有唯一 `TaskCoordinator`、不可变 `ProjectSnapshot`、
+  `OutputStore`、`SerialMonitor`、本机设置。
+- 页面只 subscribe/unsubscribe；切换页签/关闭页面不取消正在运行的任务。
+- `TaskRegistry` 固定顺序；`TaskAvailability` 由 snapshot 纯函数计算；树/菜单/快捷键/
+  工具栏都经 `Gd32TaskDispatcher`，不能绕过禁用原因。
+
+### A3. 终态与门禁
+
+- `TaskCoordinator.run()` 在 finally 中恰好一次 `onFinished`；子步骤不产生终态。
+- Flash 确认在 coordinator 线程内通过回调请求，确认期间 `busy=true`；取消确认 => CANCELLED。
+- 确认后再比对 ELF SHA-256；变化则中止，不写入。
+- 配置/清理/分析可成功而没有 ELF；只有 `producesFirmware` 任务验证产物。
+
+### A4. 受管构建删除
+
+- 路径只由 `CommandPlanner` 推导；只允许精确的
+  `<root>/build/gd32-assistant/{debug|release}`。
+- 检查工程内边界、路径组件无 symlink、目录非 root/projectRoot/home。
+- 优先读取 `.gd32-build-owner.json`；v1 无标记时仅当 `CMakeCache.txt` 的
+  `CMAKE_HOME_DIRECTORY` 等于工程根且用户确认绝对路径才删除。
+- 删除不跟随 symlink，不触碰另一个 profile、源码或 sentinel。
+
+### A5. 大小分析口径
+
+- 使用配置工具链的 `arm-none-eabi-size`/`readelf`/`nm`，不把 ELF 磁盘大小当 Flash。
+- Flash 已分配 = text + data（data 初值在 Flash）；RAM 静态 = data + (bss - stack_reservation)；
+  栈 2 KiB 单列；堆/动态栈未测。
+- `.stack_reservation` 从 bss 静态中扣除，避免重复计数；Top 符号按地址归段，未知保留。
+
+### A6. 两文件配置事务
+
+- 先重读并比较 hash，外部修改 => Conflict，草稿保留。
+- 预检 preset 冲突/版本/JSON，再写 journal + 两个 backup + 临时文件 + rename。
+- 第二个 rename 失败会恢复第一个文件；启动/刷新时 `recoverIfNeeded` 处理中断事务。
+- 不宣称跨文件原子；文档明确 POSIX 限制。
+
+### A7. 串口后端与许可
+
+- `SerialTransport` 抽象；生产用 jSerialComm **2.11.0**（Apache-2.0 双许可选项），
+  Linux x86_64 native 随 JAR 打包（ZIP `lib/jSerialComm-2.11.0.jar`）。
+- 不依赖 CLion Serial Port Monitor 插件内部类，不依赖用户安装的 ESP 插件。
+- `IncrementalTextDecoder` 跨 chunk 解码 UTF-8；显示/日志/队列有界；暂停显示仍读取。
+- 全局 `SerialPortRegistry` 防止两个窗口抢同一端口；dispose 关闭端口/线程/日志。
+- PTY 测试仅证明主机软件路径；真实 USB-UART 标 NOT_RUN。
+
+### A8. UI 与线程
+
+- 四个标准 Content，不嵌套同名大页签；页面用 Swing/IntelliJ 原生组件与主题色。
+- 输出页用原生 `ConsoleView` + 60ms 批量 drain；串口在独立 `SerialPanel`，不混入构建 stdout。
+- Save All 在 EDT + `WriteIntentReadAction` 中执行；CLion 262 上从后台直接调用会死锁/抛
+  write-intent 异常（已用沙箱线程 dump 定位并修复）。
+
+### A9. 版本
+
+- 插件版本 2.0.0；插件 ID/工程 schema/预设 owner/全局设置名保持不变。
+- 本轮不新增 MCU/内核支持；仍为 GD32F303CCT6 + 内置模板。
+
+---
+
+# 实施决策与证据
+
+本文件记录版本选择、API 依据和重要取舍。所有版本均为固定值，不使用动态版本。
+
 ## 1. 工具链与 SDK 版本
 
 | 项目 | 选定值 | 依据 |

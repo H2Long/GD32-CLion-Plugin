@@ -132,6 +132,7 @@ class ProjectGenerator(
             PresetManager.WriteResult.Unchanged -> false
             is PresetManager.WriteResult.Rejected ->
                 throw GenerationException("生成 CMakeUserPresets.json 被拒绝：${result.message}")
+            else -> throw GenerationException("未知的预设写入结果")
         }
     }
 

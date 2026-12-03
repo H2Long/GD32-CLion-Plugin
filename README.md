@@ -1,9 +1,21 @@
-# GD32 Assistant — CLion 插件
+# GD32 Assistant 2.0 — CLion 插件
 
-GD32 开发助手：在 CLion 内创建 GD32F303CCT6 的 CMake 工程、检查工具链、构建 Debug/Release
-固件、做无板检查、显式烧录，并生成 CLion 调试配置说明。
+GD32 开发助手：在 CLion 原生 New Project 中创建 GD32F303CCT6 的 CMake 工程，以
+“任务 / 设置 / 工程配置 / 输出”四个页签完成工具检查、构建/检查、配置/清理/重建、
+大小分析、显式烧录与主机串口监视，并生成 CLion 调试配置说明。
 
-首版范围（严格按交接包 `01-REQUIREMENTS.md`）：
+V2 的关键变化：
+
+- 欢迎页 `New Project` 与 `File → New → Project` 的 **Embedded → GD32** 原生类型；
+  创建后自动加入 CLion CMake 工作区。
+- 每个工程唯一的 `Gd32ProjectService` + 单一 `TaskCoordinator`；任务树、菜单、工具栏、
+  快捷键共用同一 availability/门禁。
+- 任务分类树、搜索、禁用原因、空态、键盘操作；本机设置/工程配置使用草稿 + Apply/Reset。
+- 新任务：Configure、Reconfigure、Rebuild、Clean、受控 Full Clean、真实 ELF 大小分析。
+- Flash 确认在任务门禁内；取消是 CANCELLED；一次流水线只发一次完成通知。
+- Flash 后可打开串口监视；串口与构建输出分离，PTY 软件测试通过。
+
+V2 范围（在 V1 基础上）：
 
 - 宿主：Linux x86_64 本地 CLion 2026.2（实测 CLion 2026.2.2，build `CL-262.10315.131`）。
 - 芯片：仅 GD32F303CCT6（Cortex-M4F，256 KiB Flash / 48 KiB SRAM，LQFP48）。
@@ -14,7 +26,7 @@ GD32 开发助手：在 CLion 内创建 GD32F303CCT6 的 CMake 工程、检查�
 
 ## 安装
 
-1. 构建产物：`build/distributions/gd32-assistant-1.0.0.zip`（也可以通过
+1. 构建产物：`build/distributions/gd32-assistant-2.0.0.zip`（也可以通过
    `./gradlew buildPlugin` 重新生成）。
 2. CLion → `Settings` → `Plugins` → 齿轮 → `Install Plugin from Disk…` → 选择该 ZIP → 重启。
 3. 打开 `Settings` → `Tools` → `GD32 Assistant` 配置工具路径（可用“自动检测建议”填入空字段，
@@ -46,9 +58,9 @@ GD32 开发助手：在 CLion 内创建 GD32F303CCT6 的 CMake 工程、检查�
 ```bash
 export GD32_CLION_HOME="$HOME/.local/share/JetBrains/Toolbox/apps/clion"
 export JAVA_HOME="$GD32_CLION_HOME/jbr"
-./gradlew buildPlugin          # -> build/distributions/gd32-assistant-1.0.0.zip
-./gradlew test                 # 87 个纯 JVM 测试（7 个集成测试默认跳过）
-./gradlew test -Pgd32Integration=true   # 额外 7 个真实工具链集成测试
+./gradlew buildPlugin          # -> build/distributions/gd32-assistant-2.0.0.zip
+./gradlew test                 # 纯 JVM + INT 测试（真实工具链集成默认跳过）
+./gradlew test -Pgd32Integration=true   # 额外真实工具链/ELF/PTY 集成测试
 ./gradlew runIde               # 启动隔离沙箱 CLion 验证插件加载
 ./gradlew verifyPlugin         # IntelliJ Plugin Verifier（需要网络下载 verifier）
 ```
@@ -72,8 +84,13 @@ clion-plugin/
     domain/      设备库、工程配置、路径策略、工程识别（无 IDE UI 依赖）
     template/    模板资源、预设合并、staging 生成器
     tools/       工具设置、自动检测、环境检查
-    execution/   命令计划、进程运行、任务协调
-    ide/         Action、ToolWindow、设置页、对话框、调试说明
+    execution/   命令计划、进程运行、任务协调、受管构建删除
+    tasks/       任务注册表、可用性（树/菜单/快捷键共用）
+    state/       项目级服务、快照、输出缓冲、本机设置、Flash+Monitor 结果
+    analysis/    ELF size/readelf/nm 解析与口径
+    serial/      SerialTransport、jSerialComm 后端、增量 UTF-8、会话循环
+    configuration/ 两文件配置事务、冲突检测、回滚
+    ide/         Action、ToolWindow、四个页面、对话框、调试说明
   src/main/resources/META-INF/plugin.xml
   src/main/resources/devices/gd32f303cct6.json
   src/main/resources/templates/gd32f303cc-v1/   （81 个文件 + manifest.json）
@@ -96,11 +113,12 @@ clion-plugin/
 
 ## 已知限制
 
-见 [docs/known-limitations.md](docs/known-limitations.md)。要点：
+见 [docs/v2/known-limitations.md](docs/v2/known-limitations.md)（V2）与 [docs/known-limitations.md](docs/known-limitations.md)（V1）。要点：
 
 - 没有开发板和探针，所有硬件步骤（H01–H07）标为 **未执行**；烧录功能已实现并用 Mock 验证门禁。
 - 仅验证 CLion 2026.2.2 / Linux x86_64；其他补丁版本未验证。
 - 只有 GD32F303CCT6 一个设备；`verify_firmware.py` 也是该型号专用。
 - 打开的工程必须带 `.gd32/project.json` 标记；已有模板工程需通过“采用为 GD32 工程”按钮显式标记。
+- 2.0.0 新增 jSerialComm（Apache-2.0）用于串口；依赖与许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 - 图形调试配置需要用户按“调试配置说明”手工创建（公开 API 无可验证的自动创建方案）。
 - 路径不支持 `{ } ; 换行`（会破坏模板中的 Tcl `program {ELF}` 与 CMake 列表），其余空格/中文均支持。

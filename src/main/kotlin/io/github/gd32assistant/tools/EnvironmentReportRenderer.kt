@@ -24,5 +24,6 @@ object EnvironmentReportRenderer {
         CheckStatus.MISSING -> "缺失"
         CheckStatus.INCOMPATIBLE -> "不兼容"
         CheckStatus.SKIPPED -> "跳过"
+        else -> "未知"
     }
 }

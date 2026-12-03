@@ -140,6 +140,7 @@ class PresetManager {
                 }
                 WriteResult.Written(target, backup)
             }
+            else -> WriteResult.Rejected("未知的预设合并结果")
         }
     }
 

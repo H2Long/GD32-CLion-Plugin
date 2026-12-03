@@ -15,6 +15,7 @@ import io.github.gd32assistant.domain.PathPolicy
 import io.github.gd32assistant.domain.ProjectConfig
 import io.github.gd32assistant.ide.Gd32Icons
 import io.github.gd32assistant.tools.ToolchainSettings
+import kotlinx.coroutines.runBlocking
 import java.nio.file.Path
 import javax.swing.Icon
 import javax.swing.JComponent
@@ -102,10 +103,14 @@ class Gd32ProjectGenerator : CLionProjectGenerator<ProjectConfig>() {
      * leave the user with the manual "Tools → CMake → Reload CMake Project" path.
      */
     private fun linkCmakeProject(project: Project, root: Path) {
-        ApplicationManager.getApplication().invokeLater {
-            if (project.isDisposed) return@invokeLater
+        ApplicationManager.getApplication().executeOnPooledThread {
+            if (project.isDisposed) return@executeOnPooledThread
             try {
-                CMakeWorkspace.getInstance(project).linkCMakeProjectAsync(root.toFile())
+                // The suspend overload is the non-deprecated, non-internal CMake workspace entry
+                // point. The async overload is marked @ApiStatus.Internal by the verifier.
+                runBlocking {
+                    CMakeWorkspace.getInstance(project).linkCMakeProject(root.toFile())
+                }
                 LOG.info("Requested CMake link for $root")
             } catch (t: Throwable) {
                 LOG.warn("Could not link CMake workspace for $root", t)

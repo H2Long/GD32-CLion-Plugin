@@ -100,5 +100,6 @@ object Gd32Ui {
         io.github.gd32assistant.execution.TaskState.CANCELLED -> "已取消"
         io.github.gd32assistant.execution.TaskState.TIMED_OUT -> "超时"
         io.github.gd32assistant.execution.TaskState.SKIPPED -> "已跳过"
+        else -> "未知状态"
     }
 }

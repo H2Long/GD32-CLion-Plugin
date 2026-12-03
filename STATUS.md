@@ -1,3 +1,37 @@
+# 实施状态（V2：N0–N7）
+
+更新时间：2026-12-04（Asia/Shanghai）。插件版本 **2.0.0**。
+
+## V2 里程碑
+
+| 阶段 | 状态 | 证据 / 说明 |
+| --- | --- | --- |
+| N0 基线 | **完成** | 复现 V1 100 测试（7 集成跳过）；确认 Flash 取消/重复完成/门禁/配置冲突问题；修复 CLion 262 上 Save All 线程崩溃。 |
+| N1 原生 New Project | **完成** | `com.intellij.directoryProjectGenerator` + `CLionProjectGenerator`；Embedded→GD32 实际出现在欢迎页；创建后 CMake 加载 7 个 presets。见 `docs/v2/native-wizard-api.md` 与 `docs/v2/evidence/N1-*`。 |
+| N2 项目服务/注册表 | **完成** | 每工程唯一 `Gd32ProjectService` + `TaskCoordinator`；任务注册表、可用性、不可变快照、终态一次、输出有界。 |
+| N3 四页签/任务树 | **完成** | 任务/设置/工程配置/输出四个 Content；分组树、搜索、禁用原因、空态、草稿 Apply/Reset、原生 ConsoleView。 |
+| N4 配置/清理/重建/大小 | **完成** | Configure/Reconfigure/Rebuild/Clean/受控 Full Clean；真实 `size`/`readelf`/`nm` 大小分析；两文件配置事务/回滚。 |
+| N5 串口与 Flash+Monitor | **完成（主机软件）/ 硬件 NOT_RUN** | jSerialComm 2.11.0；真实 Linux PTY 双向收发/关闭/重开；Flash 成功后才打开监视，失败保留烧录结果。真实 USB-UART/烧录 NOT_RUN。 |
+| N6 迁移/完整路径 | **部分完成** | v1 元数据/预设兼容；普通 CMake 空态已截图；原生创建→构建已实测。浅色/320/480/800 宽与 File→New→Project 已有工程入口待补截图。 |
+| N7 打包/交付 | **完成（verifier findings 已审阅）** | 2.0.0 ZIP + SHA-256；干净沙箱安装并创建工程；文档/许可/证据完成；verifier 报告归档，findings 记录在 TEST-REPORT。 |
+
+## V2 最终产物
+
+- 插件 ZIP：`build/distributions/gd32-assistant-2.0.0.zip`（含 `lib/jSerialComm-2.11.0.jar`）
+- SHA-256：`331b34cd58997b0e738fef0380b032d8cc0a8e3c6d972cedaa6e3aa99ec82eae`
+- 测试：`./gradlew test` 151 个测试，0 失败，10 跳过；`-Pgd32Integration=true` 151 个，0 失败，0 跳过
+- 证据：`docs/v2/evidence/INDEX.md`
+- 干净沙箱：最终 ZIP 解压到独立 plugins/config/system，欢迎页 New Project 出现 Embedded→GD32，创建后 CMake Loaded 7 new presets
+- Verifier：CL-262.12573.54 报告已生成；descriptor 的 “id contains clion” 规则被 `-mute TemplateWordInPluginId` 排除（插件 ID 为保持升级兼容而不改），其余 findings 见 TEST-REPORT
+
+## V2 下一条可执行任务
+
+1. 补 480/800 宽截图（320 与浅色已完成）与真实开发板硬件项。
+2. 升级平台时优先替换 deprecated 的 `CMakeWorkspace.linkCMakeProjectAsync`。
+3. 审阅 verifier 的 experimental/deprecated findings，择机消除可避免项。
+
+---
+
 # 实施状态（M0–M7）
 
 更新时间：2026-12-04（Asia/Shanghai）。插件版本 1.0.0，构建号与证据见本文件末尾。

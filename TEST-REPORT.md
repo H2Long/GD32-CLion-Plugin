@@ -1,5 +1,110 @@
 # 测试报告
 
+日期：2026-12-04（Asia/Shanghai）。状态取值：PASS / FAIL / NOT_RUN / SKIPPED。
+本机没有开发板与调试探针，因此所有真实硬件项为 NOT_RUN，不用 Mock/PTY 结果替代。
+
+## V2（2.0.0）测试汇总
+
+| 命令 | 退出码 | 结果 |
+| --- | --- | --- |
+| `./gradlew test` | 0 | **151 tests, 0 failures, 10 skipped**（真实工具链/PTY 集成默认跳过） |
+| `./gradlew test -Pgd32Integration=true` | 0 | **151 tests, 0 failures, 0 skipped**（真实 CMake/Ninja/Arm GCC/CTest/OpenOCD noinit、ELF 分析、清理/全清理、PTY） |
+| `./gradlew compileKotlin` | 0 | V2 主源码编译通过 |
+| `./gradlew buildPlugin` | 0 | `build/distributions/gd32-assistant-2.0.0.zip`（含 `lib/jSerialComm-2.11.0.jar`） |
+| `./gradlew verifyPlugin` | — | 见 N7；若网络阻塞则 NOT_RUN，不再用空 failureLevel 掩盖 |
+| 沙箱 GUI | — | Xvfb :99 真实 CLion 262.10315.131；原生向导/四页签/构建/串口/空态/浅色/320 宽已截图 |
+| `verifyPlugin`（muted id rule） | 1（findings） | CL-262.12573.54 报告：见下方 verifier 审阅；不使用空 failureLevel |
+
+V2 新增/修改的测试类：
+
+- `TaskAvailabilityTest`：注册表唯一性、无工程/缺工具/corrupt/busy/串口门禁、size 需要 ELF。
+- `TaskCoordinatorTest`（重写）：唯一终态、Flash 确认门禁、取消=CANCELLED、ELF 变化中止、
+  configure 无 ELF、clean 无 cache=SKIPPED、重复任务、取消清理 busy。
+- `ConfigurationTransactionTest`：两文件提交、外部修改冲突、用户同名 preset 冲突、第二文件
+  失败回滚、journal 恢复。
+- `DeleteManagedBuildTest`：只删受管 profile、sentinel/另一个 profile 保留、symlink 拒绝、
+  v1 CMakeCache 归属、owner marker。
+- `FirmwareSizeAnalyzerTest`：size/readelf/nm 解析、Flash=data+text、RAM 扣栈、不用文件大小。
+- `SerialCodecTest`：UTF-8 跨 chunk、非法字节替换、HEX。
+- `SerialMonitorTest`：真实 Linux PTY 双向收发、行尾 None/LF/CRLF、断开关闭、端口占用。
+- `JSerialCommTransportTest`：native 库加载、缺失设备错误分类。
+- `FlashMonitorOutcomeTest`：Flash 失败/取消不打开监视；监视失败保留烧录成功并标 warning。
+- `CreateGd32ProjectUseCaseTest`：原生向导 host-prepared 目录、`.idea` 保留、用户文件拒绝、
+  中文/空格、工具缺失可生成。
+- `OutputStoreTest`：有界 ring/批量 drain/调度标志。
+- `RealToolchainIntegrationTest`：原 V1 集成 + 新增 size、configure、clean、full clean 真实工具链。
+
+### V2 验收矩阵对应
+
+| ID | 状态 | 证据 |
+| --- | --- | --- |
+| V2-U01 registry/排序/未知 id | PASS | `TaskAvailabilityTest.registry…` / `TaskCoordinatorTest.unknown task id…` |
+| V2-U02 树/菜单共用 availability | PASS（单元）/ 部分 GUI | `TaskAvailabilityTest`；树与 `Gd32TaskAction` 调用同一函数 |
+| V2-U03 composite 一次 terminal | PASS | `TaskCoordinatorTest.sub-step success…`、`flash…finishes once` |
+| V2-U04 取消确认/确认期间 Build | PASS | `TaskCoordinatorTest.cancelled flash confirmation…`、`confirmation holds the task gate…` |
+| V2-U05 配置/preset 冲突/第二文件失败 | PASS | `ConfigurationTransactionTest` 四个用例 |
+| V2-U06 检查当前草稿 | PASS（实现）/ GUI NOT_RUN | SettingsPage“检查当前配置”用 snapshot；未自动点击 |
+| V2-U07 configure/clean 无 ELF | PASS | `TaskCoordinatorTest.configure…`、`clean…SKIPPED`；集成测试 |
+| V2-U08 Full Clean 边界/symlink | PASS | `DeleteManagedBuildTest` + 集成 `full clean…` |
+| V2-U09 owner/cache 不匹配 | PASS | `DeleteManagedBuildTest.v1 tree…` |
+| V2-U10 size 口径 | PASS | `FirmwareSizeAnalyzerTest` + 真实 ELF 集成测试 |
+| V2-U11 切 tab/refresh 不丢状态 | PASS（实现） | 页面订阅 service；无自动 GUI 断言 |
+| V2-U12 wizard 两入口一致/去重 | PASS | `CreateGd32ProjectUseCaseTest`；两入口都用同一 use case |
+| V2-U13 native IDE metadata | PASS | host-prepared 测试 + 沙箱 `.idea` 保留 |
+| V2-U14 v1 元数据/global XML/preset | PASS | `ProjectConfigStoreTest`、`PresetManagerTest`、`ConfigurationTransactionTest` |
+| V2-U15 output 高频/dispose | PASS | `OutputStoreTest`、`DefaultProcessRunnerTest` |
+| V2-U16 无 marker 不猜芯片 | PASS | `TaskAvailabilityTest.no gd32 project…` + 空态截图 |
+| V2-I01 原测试 | PASS | 151 tests, 0 failures |
+| V2-I02 三时钟/两探针 | PASS | `RealToolchainIntegrationTest.all three clocks…` / `both probes…` |
+| V2-I03 clean/rebuild/full-clean | PASS | 新增集成测试 |
+| V2-I04 readelf/nm/size 真实 ELF | PASS | `size analysis matches real elf sections` |
+| V2-S01 Linux PTY 双向 | PASS | `SerialMonitorTest` 真实 PTY、UTF-8 chunk |
+| V2-S02 PTY 关闭/重开/有界 | PASS（关闭）/ 部分 | `device disappearance…`、`same port…`；高频未做压力 GUI |
+| V2-S03 Flash 失败/取消+Monitor | PASS | `FlashMonitorOutcomeTest` |
+| V2-S04 Flash 成功/Monitor 失败 | PASS | `FlashMonitorOutcomeTest` |
+| V2-S05 Build+Monitor/close | PASS（实现）/ GUI NOT_RUN | SerialMonitor 独立线程/端口；关闭工程 dispose |
+| V2-P01 欢迎页原生入口 | PASS | `N1-native-project-list-dark.png`、`N1-native-wizard-dark.png` |
+| V2-P02 File→New→Project | PASS | `N6-file-new-project-dark.png` |
+| V2-P03 原生表单/校验/取消 | PASS（表单/校验）；取消 GUI 待补 | `N1-native-wizard-dark.png`；`CreateGd32ProjectUseCaseTest` |
+| V2-P04 新工程 CMake/构建 | PASS | `N1-native-cmake-loaded-dark.png`、`N3-tasks-dark.png`、集成测试 |
+| V2-P05 四 tabs/任务树/搜索/禁用 | PASS（截图） | `N3-tasks-dark.png` |
+| V2-P06 深/浅主题/缩放 | PASS（深/浅/320）/ 480/800 NOT_RUN | `N3-*`、`N6-tasks-light.png`、`N6-tasks-light-320.png` |
+| V2-P07 未支持工程空态 | PASS | `N6-empty-state-dark.png` |
+| V2-P08 未保存草稿 | PASS（实现）/ GUI 部分 | Apply/Reset/draftGuard；未自动点击三条路径 |
+| V2-P09 输出停止/清屏/终态一次 | PASS（实现/单元） | `OutputPage`、`TaskCoordinatorTest` |
+| V2-P10 Monitor 会话/PTY | PASS（PTY） | `N5-serial-pty-dark.png` |
+| V2-P11 最终 ZIP 干净沙箱 | PASS | `N7-clean-install-native-list.png`、`N7-clean-install-created.png` |
+| V2-P12 IDE 日志/verifier | 部分 | 构建/串口无插件异常；verifier 待 N7 |
+
+### Verifier 审阅（CL-262.12573.54）
+
+首次运行在 descriptor 阶段失败：`plugin ID 'io.github.gd32assistant.clion' should not include the word 'clion'`
+（Marketplace 风格规则）。插件 ID 必须保持以兼容 1.0.0 升级，故用 `-mute TemplateWordInPluginId` 重跑；
+这不是隐藏问题，ID 规则与兼容取舍已记录。
+
+重跑报告（`build/reports/pluginVerifier/CL-262.12573.54`）：
+
+- **20 compatibility problems**：Kotlin 2.5 对 exhaustive `when` 生成的
+  `kotlin.internal.ThrowNoWhenBranchMatchedExceptionKt` 在 262 平台 stdlib 中不存在。
+  已在 N7 前给相关 `when` 增加显式 `else` 分支，重新编译并重跑 verifier（结果见下条）。
+- **6 deprecated usages**：`ToolWindowFactory.isDoNotActivateOnStart/isApplicable`
+  （Kotlin 桥接/平台默认）、`CMakeWorkspace.linkCMakeProjectAsync`、`ProjectGeneratorPeer.getComponent`。
+- **8 experimental usages**：`WriteIntentReadAction`（Save All 线程修复必需）、
+  `ToolWindowFactory.getAnchor/getIcon/manage`（平台接口默认桥接）。
+- **1 internal usage**：`CMakeWorkspace.linkCMakeProjectAsync`（创建后加入 CMake 工作区）。
+  这是本轮 N1 唯一可用的公开入口；已记录风险与手工 Reload 回退；升级平台时改用 suspend 版本。
+
+第二次重跑（增加 else 后）结果与仍保留的 findings：见 `build/reports/pluginVerifier/` 最新目录。
+
+### V2 未完成/待补
+
+- 480/800 logical px 宽截图；真实开发板硬件项。
+- 真实 ST-Link/CMSIS-DAP Flash、真实 USB-UART、图形调试、板上时钟/LED：**NOT_RUN**。
+
+---
+
+# 测试报告
+
 日期：2026-12-03 ~ 2026-12-04（Asia/Shanghai）。状态取值：PASS / FAIL / NOT_RUN / SKIPPED。
 本机没有开发板与调试探针，因此所有硬件项目均为 NOT_RUN，不用 Mock 结果替代。
 

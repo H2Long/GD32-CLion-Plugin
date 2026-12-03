@@ -142,6 +142,7 @@ class Gd32TaskDispatcher(private val project: Project) {
 
             is io.github.gd32assistant.configuration.ProjectConfigurationTransaction.Result.Failed ->
                 Gd32Notifications.error(project, "GD32 Assistant", result.message)
+            else -> Gd32Notifications.error(project, "GD32 Assistant", "未知的配置事务结果")
         }
     }
 
@@ -262,10 +263,25 @@ class Gd32TaskDispatcher(private val project: Project) {
     }
 
     private fun openMonitor() {
-        Gd32Notifications.warn(project, "GD32 Assistant", "串口监视将在下一个阶段接入；当前不会启动伪监视器。")
+        val settings = service.localSerialSettings()
+        if (settings.port.isBlank()) {
+            Gd32Ui.showDisabled(project, "请先在“设置”页选择监视串口（本机设置，不会写入工程）。")
+            return
+        }
+        val error = service.startSerial(settings)
+        if (error != null) {
+            Gd32Notifications.error(project, "GD32 Assistant", error)
+        } else {
+            Gd32Notifications.info(project, "GD32 Assistant", "已打开串口 ${settings.port} @ ${settings.baud}")
+        }
     }
 
     private fun stopMonitor() {
-        Gd32Notifications.warn(project, "GD32 Assistant", "当前没有由本插件打开的串口监视。")
+        if (!service.serialSnapshot().open) {
+            Gd32Ui.showDisabled(project, "当前没有打开的串口监视")
+            return
+        }
+        service.stopSerial()
+        Gd32Notifications.info(project, "GD32 Assistant", "串口监视已停止")
     }
 }

@@ -311,6 +311,7 @@ class TasksPage(
             is ProjectDetector.Detection.Supported -> "supported:${d.projectRoot}"
             is ProjectDetector.Detection.Unsupported -> "unsupported:${d.reason}"
             is ProjectDetector.Detection.Corrupt -> "corrupt:${d.reason}"
+            else -> "unknown"
         }
         return "$detection|${searchField.text}"
     }
@@ -389,6 +390,7 @@ class TasksPage(
             is ProjectDetector.Detection.Supported -> "工程已识别。"
             is ProjectDetector.Detection.Unsupported -> detection.reason
             is ProjectDetector.Detection.Corrupt -> detection.reason
+            else -> "工程状态未知"
         }
         panel.add(Gd32Ui.sectionTitle(
             if (next.isCorrupt) "GD32 工程配置损坏" else "当前项目尚未配置为 GD32 工程",
@@ -402,7 +404,11 @@ class TasksPage(
             buttons.add(button("打开 project.json") { openProjectJson() })
             buttons.add(button("重新检测") { service.refresh() })
         } else {
-            buttons.add(button("采用此工程…") { dispatcher.execute("adoptProject") })
+            val root = project.basePath?.let { Path.of(it) }
+            val hasTemplate = root != null && ProjectDetector.REQUIRED_FILES.all { java.nio.file.Files.isRegularFile(root.resolve(it)) }
+            if (hasTemplate) {
+                buttons.add(button("采用此工程…") { dispatcher.execute("adoptProject") })
+            }
             buttons.add(button("工具设置") {
                 ShowSettingsUtil.getInstance().showSettingsDialog(project, Gd32SettingsConfigurable::class.java)
             })

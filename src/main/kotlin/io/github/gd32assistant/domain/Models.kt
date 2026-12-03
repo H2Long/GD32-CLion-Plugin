@@ -162,6 +162,7 @@ data class TaskReport(
     val finalOutcome: Outcome,
     val artifacts: FirmwareArtifacts? = null,
     val skippedChecks: List<String> = emptyList(),
+    val warnings: List<String> = emptyList(),
     val message: String = "",
 ) {
     val allStepsSucceeded: Boolean

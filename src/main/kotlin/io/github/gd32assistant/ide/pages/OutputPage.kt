@@ -38,6 +38,7 @@ class OutputPage(
 
     private val dispatcher = Gd32TaskDispatcher(project)
     private val console: ConsoleView = TextConsoleBuilderFactory.getInstance().createBuilder(project).getConsole()
+    private val serialPanel = SerialPanel(project, service)
     private val header = JBLabel("当前没有任务输出")
     private val result = Gd32Ui.mutedLabel(" ")
     private var follow = true
@@ -71,10 +72,20 @@ class OutputPage(
             add(header, BorderLayout.NORTH)
             add(result, BorderLayout.CENTER)
         }
+        val split = javax.swing.JSplitPane(
+            javax.swing.JSplitPane.VERTICAL_SPLIT,
+            console.component,
+            serialPanel,
+        ).apply {
+            border = JBUI.Borders.empty()
+            resizeWeight = 0.62
+            dividerSize = JBUI.scale(4)
+        }
         add(top, BorderLayout.NORTH)
-        add(console.component, BorderLayout.CENTER)
+        add(split, BorderLayout.CENTER)
         add(toolbar.component, BorderLayout.SOUTH)
         Disposer.register(this, console)
+        Disposer.register(this, serialPanel)
         Disposer.register(this) { flushTimer.stop() }
         service.addListener(this) { onSnapshot(it) }
         flushTimer.start()
@@ -105,6 +116,7 @@ class OutputPage(
     private fun flush() {
         if (project.isDisposed) return
         if (!project.isOpen) return
+        serialPanel.drainChunks()
         val chunks = service.outputStore.drain()
         if (chunks.isEmpty()) return
         val builder = StringBuilder()
@@ -126,6 +138,8 @@ class OutputPage(
                     }
                     console.print(chunk.text, ConsoleViewContentType.LOG_DEBUG_OUTPUT)
                 }
+
+                else -> builder.append(chunk.text)
             }
         }
         if (builder.isNotEmpty()) console.print(builder.toString(), ConsoleViewContentType.NORMAL_OUTPUT)

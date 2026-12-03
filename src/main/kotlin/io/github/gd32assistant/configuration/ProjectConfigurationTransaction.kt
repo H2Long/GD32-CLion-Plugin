@@ -81,6 +81,7 @@ class ProjectConfigurationTransaction(
             is PresetManager.MergeResult.Invalid -> return Result.Failed(merged.message)
             is PresetManager.MergeResult.Content -> merged.text
             is PresetManager.MergeResult.Unchanged -> existingPresets
+            else -> return Result.Failed("未知的预设合并结果")
         }
 
         val txnDir = projectRoot.resolve(".gd32/txn")

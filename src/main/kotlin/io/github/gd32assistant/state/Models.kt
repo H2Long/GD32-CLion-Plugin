@@ -40,7 +40,7 @@ data class ArtifactState(
 object Features {
     /** Flipped in N5 when the real serial transport and PTY tests land. */
     @Volatile
-    var serialMonitorAvailable: Boolean = false
+    var serialMonitorAvailable: Boolean = true
 }
 
 /** Immutable UI/service snapshot. Pages re-render from this; they never mutate it. */
@@ -66,6 +66,7 @@ data class ProjectSnapshot(
             is ProjectDetector.Detection.Supported -> null
             is ProjectDetector.Detection.Unsupported -> d.reason
             is ProjectDetector.Detection.Corrupt -> d.reason
+            else -> "未知的工程状态"
         }
 }
 

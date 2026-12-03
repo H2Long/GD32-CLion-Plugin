@@ -38,6 +38,7 @@ class ProjectDetector(
             is ProjectConfigStore.LoadResult.Success -> loaded.config
             ProjectConfigStore.LoadResult.Missing -> return Detection.Unsupported("缺少 .gd32/project.json")
             is ProjectConfigStore.LoadResult.Invalid -> return Detection.Corrupt(loaded.reason)
+            else -> return Detection.Corrupt("未知的工程配置状态")
         }
         val device = deviceRepository.get(config.deviceId)
             ?: return Detection.Corrupt("工程使用的芯片不受支持：${config.deviceId}")

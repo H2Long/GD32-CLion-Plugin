@@ -145,6 +145,7 @@ class TaskCoordinator(
                         }
                         report
                     }
+                    else -> failedReport(operation, IllegalStateException("未知的预设准备结果"))
                 }
             }
 
@@ -289,6 +290,7 @@ class TaskCoordinator(
 
             DeleteOutcome.Cancelled -> cancelledReport(operation, "已取消")
             is DeleteOutcome.Failed -> failedReport(operation, IllegalStateException(outcome.message))
+            else -> failedReport(operation, IllegalStateException("未知的删除结果"))
         }
     }
 
@@ -332,8 +334,8 @@ class TaskCoordinator(
             commandPreview = "${flashStep.spec?.executable.orEmpty()} --build ${planner.buildDirectory(
                 operation.projectRoot, operation.profile,
             )} --target flash",
-            monitorPort = if (includeMonitor) "<在设置页选择>" else null,
-            monitorBaud = if (includeMonitor) 115200 else null,
+            monitorPort = if (includeMonitor) operation.serialPort else null,
+            monitorBaud = if (includeMonitor) operation.serialBaud else null,
         )
         listener.onFlashSummary(summary)
         listener.onState(TaskState.WAITING_FOR_FLASH_CONFIRM, "等待烧录确认（任务门禁保持占用）")
@@ -592,6 +594,7 @@ class TaskCoordinator(
         Outcome.TIMED_OUT -> TaskState.TIMED_OUT
         Outcome.SKIPPED -> TaskState.SKIPPED
         Outcome.FAILED -> TaskState.FAILED
+        else -> TaskState.FAILED
     }
 
     companion object {
