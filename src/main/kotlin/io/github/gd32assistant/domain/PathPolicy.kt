@@ -111,6 +111,83 @@ object PathPolicy {
         }
     }
 
+    /**
+     * Entries the IDE itself may have created in the project directory before the native
+     * "New Project" wizard hands the directory to a generator. They are host-owned: the plugin
+     * must never touch them, and they do not make the directory "non-empty" for the wizard.
+     */
+    val HOST_OWNED_ENTRIES: Set<String> = setOf(".idea")
+
+    /**
+     * Validates a target directory for the native wizard. Unlike [validateTargetDirectory], the
+     * directory may already exist when the IDE created it, as long as it is empty or contains only
+     * host-owned metadata. The plugin still refuses to overwrite any user file.
+     */
+    fun validateHostPreparedTargetDirectory(target: Path): List<ValidationIssue> {
+        val issues = validateParentForTarget(target).toMutableList()
+        if (issues.isNotEmpty()) return issues
+        if (!Files.exists(target, LinkOption.NOFOLLOW_LINKS)) return issues
+        if (Files.isSymbolicLink(target)) {
+            issues += ValidationIssue("目标目录", "目标目录不能是符号链接：$target")
+            return issues
+        }
+        if (!Files.isDirectory(target, LinkOption.NOFOLLOW_LINKS)) {
+            issues += ValidationIssue("目标目录", "目标已存在且不是目录：$target")
+            return issues
+        }
+        val foreign = existingForeignEntries(target)
+        if (foreign.isNotEmpty()) {
+            issues += ValidationIssue(
+                "目标目录",
+                "目标目录已包含文件，原生向导只能写入空目录或仅含 IDE 元数据的目录。" +
+                    "请选择新目录，或先移走：${foreign.take(5).joinToString(", ")}",
+            )
+        }
+        return issues
+    }
+
+    /** Top-level entries that are neither host-owned nor safely replaceable by the plugin. */
+    fun existingForeignEntries(target: Path): List<String> {
+        if (!Files.isDirectory(target, LinkOption.NOFOLLOW_LINKS)) return emptyList()
+        val entries = try {
+            Files.newDirectoryStream(target).use { stream ->
+                stream.map { it.fileName.toString() }.toList()
+            }
+        } catch (e: IOException) {
+            return listOf("<无法读取目录>")
+        }
+        return entries.filterNot { it in HOST_OWNED_ENTRIES }.sorted()
+    }
+
+    /** Shared parent/root checks so every entry point rejects the same dangerous locations. */
+    fun validateParentForTarget(target: Path): List<ValidationIssue> {
+        val issues = mutableListOf<ValidationIssue>()
+        if (!target.isAbsolute) {
+            return listOf(ValidationIssue("目标目录", "目标目录必须是绝对路径：$target"))
+        }
+        val forbidden = forbiddenChars(target.toString())
+        if (forbidden.isNotEmpty()) {
+            issues += ValidationIssue("目标目录", "路径包含不支持的字符：$FORBIDDEN_DESCRIPTION")
+        }
+        val parent = target.parent
+        if (parent == null) {
+            issues += ValidationIssue("目标目录", "目标目录不能是文件系统根目录")
+            return issues
+        }
+        if (target.fileName == null || target.toAbsolutePath().normalize() == target.root) {
+            issues += ValidationIssue("目标目录", "目标目录不能是文件系统根目录")
+            return issues
+        }
+        if (!Files.isDirectory(parent)) {
+            issues += ValidationIssue("目标目录", "父目录不存在：$parent")
+            return issues
+        }
+        if (!Files.isWritable(parent)) {
+            issues += ValidationIssue("目标目录", "父目录不可写：$parent")
+        }
+        return issues
+    }
+
     /** Validates a template-relative resource path (no absolute paths, no traversal, no symlinks). */
     fun validateTemplateRelativePath(relative: String): String? {
         if (relative.isEmpty()) return "模板路径为空"

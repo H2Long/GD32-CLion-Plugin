@@ -35,10 +35,15 @@ dependencies {
     if (clionHome != null && file(clionHome).isDirectory) {
         intellijPlatform {
             local(clionHome)
+            // CLion's native project-wizard base class lives in the "Native Build Tools" plugin.
+            bundledPlugin("com.intellij.clion")
+            bundledPlugin("com.intellij.cmake")
         }
     } else {
         intellijPlatform {
             clion(clionVersion)
+            bundledPlugin("com.intellij.clion")
+            bundledPlugin("com.intellij.cmake")
         }
     }
 
@@ -71,6 +76,16 @@ tasks {
         testLogging {
             events("passed", "failed", "skipped")
             exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        }
+    }
+
+    // Evidence runs may execute in a nested X server (Xvfb) so screenshots are real and
+    // reproducible even on a Wayland desktop: ./gradlew runIde -Pgd32.evidenceX11=true
+    if (providers.gradleProperty("gd32.evidenceX11").orNull == "true") {
+        matching { it.name == "runIde" }.configureEach {
+            if (this is JavaExec) {
+                jvmArgs("-Dawt.toolkit.name=XToolkit")
+            }
         }
     }
 

@@ -32,7 +32,15 @@ class ProjectGenerator(
         val parentDirectory: Path,
         val config: ProjectConfig,
         val tools: ToolchainSnapshot,
-    )
+        /**
+         * Set by the native CLion wizard: the IDE creates and opens the project directory before
+         * the generator runs, and may have written `.idea`. In that mode generation is additive
+         * and only ever adds paths that do not exist yet.
+         */
+        val hostPreparedTarget: Boolean = false,
+    ) {
+        val targetDirectory: Path get() = parentDirectory.resolve(projectName)
+    }
 
     data class Result(
         val projectRoot: Path,
@@ -47,13 +55,16 @@ class ProjectGenerator(
 
     fun generate(request: Request, isCancelled: () -> Boolean = { false }): Result {
         val name = request.projectName.trim()
-        val issues = PathPolicy.validateProjectName(name) + PathPolicy.validateTargetDirectory(
-            request.parentDirectory.resolve(name),
-        )
-        if (issues.isNotEmpty()) throw ValidationException(issues)
-
         val parent = request.parentDirectory.toAbsolutePath().normalize()
         val target = parent.resolve(name)
+        val issues = PathPolicy.validateProjectName(name) +
+            if (request.hostPreparedTarget) {
+                PathPolicy.validateHostPreparedTargetDirectory(target)
+            } else {
+                PathPolicy.validateTargetDirectory(target)
+            }
+        if (issues.isNotEmpty()) throw ValidationException(issues)
+
         val template = templateSource.manifest()
         if (template.templateId != request.config.templateId) {
             throw ValidationException(
@@ -96,7 +107,7 @@ class ProjectGenerator(
             if (isCancelled()) throw CancelledException()
 
             verifyStaging(staging)
-            commit(staging, target)
+            commit(staging, target, request.hostPreparedTarget)
             return Result(target, written + 2, presets, buildWarnings(request))
         } catch (e: Throwable) {
             deleteRecursively(staging)
@@ -139,7 +150,11 @@ class ProjectGenerator(
     }
 
     /** Re-checks the target immediately before the rename and preserves an existing empty dir. */
-    private fun commit(staging: Path, target: Path) {
+    private fun commit(staging: Path, target: Path, hostPreparedTarget: Boolean) {
+        if (hostPreparedTarget && Files.exists(target, LinkOption.NOFOLLOW_LINKS)) {
+            commitIntoExisting(staging, target)
+            return
+        }
         var removedEmptyTarget = false
         if (Files.exists(target, LinkOption.NOFOLLOW_LINKS)) {
             if (!Files.isDirectory(target, LinkOption.NOFOLLOW_LINKS) || !PathPolicy.isEmptyDirectory(target)) {
@@ -159,6 +174,50 @@ class ProjectGenerator(
                 runCatching { Files.createDirectories(target) }
             }
             throw GenerationException("无法把生成的工程移动到 ${target}：${e.message}", e)
+        }
+    }
+
+    /**
+     * Adds the staged files to a directory the IDE already created. All destination paths are
+     * preflighted; any collision with an existing path aborts before a single file is moved.
+     * On failure every top-level entry written by this session is removed again. Host-owned
+     * metadata such as `.idea` is never touched.
+     */
+    private fun commitIntoExisting(staging: Path, target: Path) {
+        if (!Files.isDirectory(target, LinkOption.NOFOLLOW_LINKS) || Files.isSymbolicLink(target)) {
+            throw GenerationException("目标目录不可写：$target")
+        }
+        val foreign = PathPolicy.existingForeignEntries(target)
+        if (foreign.isNotEmpty()) {
+            throw GenerationException(
+                "IDE 准备的目标目录中出现了非插件文件，已取消：${foreign.take(5).joinToString(", ")}",
+            )
+        }
+        val entries = try {
+            Files.newDirectoryStream(staging).use { stream -> stream.map { it.fileName.toString() }.sorted() }
+        } catch (e: IOException) {
+            throw GenerationException("无法读取临时生成目录：${e.message}", e)
+        }
+        val collisions = entries.filter { Files.exists(target.resolve(it), LinkOption.NOFOLLOW_LINKS) }
+        if (collisions.isNotEmpty()) {
+            throw GenerationException(
+                "目标目录已存在同名文件，已取消且未覆盖：${collisions.joinToString(", ")}",
+            )
+        }
+        val created = mutableListOf<Path>()
+        try {
+            for (entry in entries) {
+                val destination = target.resolve(entry)
+                Files.move(staging.resolve(entry), destination, StandardCopyOption.ATOMIC_MOVE)
+                created.add(destination)
+            }
+        } catch (e: IOException) {
+            for (path in created.asReversed()) {
+                runCatching { deleteRecursively(path) }
+            }
+            throw GenerationException("提交工程文件失败，已回滚本次写入：${e.message}", e)
+        } finally {
+            runCatching { deleteRecursively(staging) }
         }
     }
 

@@ -18,8 +18,15 @@
     <toolWindow id="GD32 Assistant"
                 anchor="right"
                 secondary="true"
+                icon="/icons/gd32.svg"
                 canCloseContents="false"
                 factoryClass="io.github.gd32assistant.ide.Gd32ToolWindowFactory"/>
+    <!-- Native Welcome screen / File → New → Project entry. CLion groups generators that extend
+         CLionProjectGenerator under the "Embedded" category. -->
+    <directoryProjectGenerator
+        implementation="io.github.gd32assistant.wizard.Gd32ProjectGenerator"
+        id="io.github.gd32assistant.nativeProject"
+        order="after jetbrains.cidr.stm32cubemx"/>
     <applicationService serviceImplementation="io.github.gd32assistant.tools.ToolchainSettings"/>
     <notificationGroup id="GD32 Assistant" displayType="BALLOON"/>
     <applicationConfigurable id="io.github.gd32assistant.settings"

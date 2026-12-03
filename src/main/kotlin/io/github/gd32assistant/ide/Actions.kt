@@ -14,7 +14,7 @@ import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.openapi.wm.ToolWindowManager
 import io.github.gd32assistant.domain.ValidationException
 import io.github.gd32assistant.template.ProjectGenerator
-import io.github.gd32assistant.template.ResourceTemplateSource
+import io.github.gd32assistant.wizard.CreateGd32ProjectUseCase
 import java.nio.file.Path
 
 /** Tools → GD32 Assistant → 新建工程。Works with or without an open project. */
@@ -32,12 +32,16 @@ class Gd32NewProjectAction : AnAction() {
             val request = Gd32NewProjectDialog(project).showRequest() ?: return
             var created: Path? = null
             var failure: Throwable? = null
+            val useCase = CreateGd32ProjectUseCase()
             ProgressManager.getInstance().run(object : Task.Modal(project, "创建 GD32 工程", true) {
                 override fun run(indicator: ProgressIndicator) {
                     try {
-                        created = ProjectGenerator(ResourceTemplateSource(request.config.templateId))
-                            .generate(request) { indicator.isCanceled }
-                            .projectRoot
+                        created = useCase.create(
+                            projectRoot = request.targetDirectory,
+                            config = request.config,
+                            tools = request.tools,
+                            hostPreparedTarget = false,
+                        ) { indicator.isCanceled }.projectRoot
                     } catch (e: ProjectGenerator.CancelledException) {
                         // Reported by onCancel; nothing was committed.
                     } catch (e: Throwable) {
