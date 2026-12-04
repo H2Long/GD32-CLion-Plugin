@@ -1,0 +1,5 @@
+Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isDoNotActivateOnStart() : boolean is overridden in class io.github.gd32assistant.ide.Gd32ToolWindowFactory
+Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isDoNotActivateOnStart() : boolean is invoked in io.github.gd32assistant.ide.Gd32ToolWindowFactory.isDoNotActivateOnStart() : boolean
+Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isApplicable(com.intellij.openapi.project.Project arg0) : boolean is overridden in class io.github.gd32assistant.ide.Gd32ToolWindowFactory
+Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isApplicable(com.intellij.openapi.project.Project arg0) : boolean is invoked in io.github.gd32assistant.ide.Gd32ToolWindowFactory.isApplicable(Project) : boolean
+Deprecated method com.intellij.platform.ProjectGeneratorPeer.getComponent() : javax.swing.JComponent is overridden in class io.github.gd32assistant.wizard.Gd32WizardPeer

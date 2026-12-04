@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.ProjectWizardModelTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T05:09:53.712Z" hostname="Hua" time="0.003">
+  <properties/>
+  <testcase name="history is unique bounded and ignores unavailable devices" classname="io.github.gd32assistant.ProjectWizardModelTest" time="0.0"/>
+  <testcase name="search is case insensitive and matches multiple terms without guessing" classname="io.github.gd32assistant.ProjectWizardModelTest" time="0.001"/>
+  <testcase name="target preview and missing tools remain actionable" classname="io.github.gd32assistant.ProjectWizardModelTest" time="0.0"/>
+  <testcase name="persistent history loads defensively and uses snapshots" classname="io.github.gd32assistant.ProjectWizardModelTest" time="0.002"/>
+  <testcase name="summary updates target model crystal and probe" classname="io.github.gd32assistant.ProjectWizardModelTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.SerialMonitorTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T05:09:55.372Z" hostname="Hua" time="2.142">
+  <properties/>
+  <testcase name="opens pty, receives bytes, sends line endings and closes cleanly" classname="io.github.gd32assistant.SerialMonitorTest" time="0.072"/>
+  <testcase name="line endings are exact bytes on the transport" classname="io.github.gd32assistant.SerialMonitorTest" time="0.004"/>
+  <testcase name="device disappearance closes the session" classname="io.github.gd32assistant.SerialMonitorTest" time="2.062"/>
+  <testcase name="same port cannot be opened twice" classname="io.github.gd32assistant.SerialMonitorTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,6 @@
+Installation home directory: file:////home/hhlong/.local/share/JetBrains/Toolbox/apps/clion
+System directory: file:////tmp/gd32-wizard-204/system
+Config directory: file:////tmp/gd32-wizard-204/config
+Log directory: file:////tmp/gd32-wizard-204/log
+Debug | ByteBufferAsyncProcessor  | 23:DefaultDispatcher-worker-4 | PAUSE ('Socket not connected') :: {id = FrontendToBackend/Sender, state = 'Initialized'}
+Debug | Server                    | 88:FrontendToBackend | FrontendToBackend: listening /127.0.0.1:46711

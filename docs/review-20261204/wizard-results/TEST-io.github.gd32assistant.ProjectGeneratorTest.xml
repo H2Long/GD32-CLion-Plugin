@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.ProjectGeneratorTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-04T05:09:53.110Z" hostname="Hua" time="0.074">
+  <properties/>
+  <testcase name="project name with spaces and CJK works" classname="io.github.gd32assistant.ProjectGeneratorTest" time="0.01"/>
+  <testcase name="generates a complete project from packaged resources" classname="io.github.gd32assistant.ProjectGeneratorTest" time="0.01"/>
+  <testcase name="non empty target is never touched" classname="io.github.gd32assistant.ProjectGeneratorTest" time="0.0"/>
+  <testcase name="template hardware config is preserved" classname="io.github.gd32assistant.ProjectGeneratorTest" time="0.01"/>
+  <testcase name="unknown chip cannot produce a default chip project" classname="io.github.gd32assistant.ProjectGeneratorTest" time="0.011"/>
+  <testcase name="adoption recognises CCT6 but rejects a variant memory map" classname="io.github.gd32assistant.ProjectGeneratorTest" time="0.024"/>
+  <testcase name="generation is refused for an unsupported template id" classname="io.github.gd32assistant.ProjectGeneratorTest" time="0.0"/>
+  <testcase name="existing empty target is replaced atomically" classname="io.github.gd32assistant.ProjectGeneratorTest" time="0.008"/>
+  <testcase name="cancellation leaves no staging or partial project" classname="io.github.gd32assistant.ProjectGeneratorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

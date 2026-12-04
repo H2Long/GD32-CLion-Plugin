@@ -51,6 +51,8 @@ class Gd32ProjectGenerator : CLionProjectGenerator<ProjectConfig>() {
     override fun getSettingsPanel(): JComponent = peer.component()
 
     override fun validate(baseDirPath: String): ValidationResult {
+        peer.updateLocation(baseDirPath)
+        peer.validate()?.let { return ValidationResult(it.message) }
         val path = try {
             Path.of(baseDirPath).toAbsolutePath().normalize()
         } catch (e: Exception) {
@@ -79,6 +81,7 @@ class Gd32ProjectGenerator : CLionProjectGenerator<ProjectConfig>() {
                 tools = ToolchainSettings.getInstance().snapshot(),
                 hostPreparedTarget = true,
             )
+            RecentDeviceSettings.getInstance().remember(settings.deviceId)
             VfsUtil.markDirtyAndRefresh(true, true, true, baseDir)
             LocalFileSystemHolder.refresh(target)
             linkCmakeProject(project, target)

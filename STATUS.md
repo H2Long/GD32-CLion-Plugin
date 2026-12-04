@@ -1,3 +1,11 @@
+# 2.0.4 新建页面（2026-12-04）
+
+型号搜索/最近使用、参数分栏、分组/折叠、实时创建摘要与工具设置入口已统一到两个新建入口。175 项测试全通过，Verifier Compatible；实际 IDE 点击、深色主题和硬件项 NOT_RUN。详见 [本轮报告](docs/review-20261204/WIZARD.md)。
+
+交付：`/home/hhlong/code/gd32/deliverables/gd32-assistant-2.0.4.zip`；SHA-256 `a275f2f80a0f713ba9e5670b7bd12e525cd2d68c49d498664c427a94337b49c2`。
+
+---
+
 # 2.0.3 芯片选择（2026-12-04）
 
 支持六种 F303 型号，修复两个创建入口与容量/布局投影，整理新建页面；完整集成 169 项全部通过，Verifier Compatible，最终 ZIP 沙箱加载成功。真实 GUI 点击和硬件项 NOT_RUN。见 [本轮报告](docs/review-20261204/CHIPS.md)。

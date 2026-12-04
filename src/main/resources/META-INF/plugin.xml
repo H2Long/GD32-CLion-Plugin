@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>io.github.gd32assistant.clion</id>
   <name>GD32 Assistant</name>
-  <version>2.0.3</version>
+  <version>2.0.4</version>
   <vendor>GD32 Assistant (community project, not affiliated with GigaDevice or JetBrains)</vendor>
   <description><![CDATA[
     <p>GD32 development helper for CLion: create a GD32F303 CMake project from a bundled
@@ -31,6 +31,7 @@
         id="io.github.gd32assistant.nativeProject"
         order="after jetbrains.cidr.stm32cubemx"/>
     <applicationService serviceImplementation="io.github.gd32assistant.tools.ToolchainSettings"/>
+    <applicationService serviceImplementation="io.github.gd32assistant.wizard.RecentDeviceSettings"/>
     <projectService serviceImplementation="io.github.gd32assistant.state.Gd32LocalSettings"/>
     <projectService serviceImplementation="io.github.gd32assistant.state.Gd32ProjectService"/>
     <notificationGroup id="GD32 Assistant" displayType="BALLOON"/>

@@ -5,159 +5,64 @@ import com.intellij.openapi.options.ShowSettingsUtil
 import com.intellij.openapi.ui.TextFieldWithBrowseButton
 import com.intellij.openapi.ui.ValidationInfo
 import com.intellij.platform.ProjectGeneratorPeer
-import com.intellij.ui.components.JBLabel
-import com.intellij.ui.components.JBTextArea
-import com.intellij.util.ui.FormBuilder
+import com.intellij.ui.TitledSeparator
 import com.intellij.util.ui.JBUI
-import io.github.gd32assistant.domain.ClockId
-import io.github.gd32assistant.domain.DeviceDefinition
 import io.github.gd32assistant.domain.DeviceRepository
 import io.github.gd32assistant.domain.ProjectConfig
-import io.github.gd32assistant.domain.ProbeId
 import io.github.gd32assistant.ide.Gd32SettingsConfigurable
 import io.github.gd32assistant.tools.ToolchainSettings
-import java.awt.Component
-import java.awt.Dimension
-import javax.swing.DefaultListCellRenderer
-import javax.swing.JButton
-import javax.swing.JComboBox
+import java.awt.BorderLayout
 import javax.swing.JComponent
-import javax.swing.JList
 import javax.swing.JPanel
 
-/**
- * The GD32 form embedded in the native CLion "New Project" wizard. It only collects an immutable
- * [ProjectConfig]; the actual generation is done once by [CreateGd32ProjectUseCase] after the IDE
- * creates and opens the project directory.
- */
-class Gd32WizardPeer(
-    private val devices: DeviceRepository = DeviceRepository.fromResources(),
-) : ProjectGeneratorPeer<ProjectConfig> {
+/** CLion owns the location field; all other options are shared with the Tools dialog. */
+class Gd32WizardPeer(private val devices: DeviceRepository = DeviceRepository.fromResources()) : ProjectGeneratorPeer<ProjectConfig> {
+    private val options = ProjectOptionsPanel(devices, RecentDeviceSettings.getInstance().ids(),
+        { ToolchainSettings.getInstance().snapshot() },
+        { ShowSettingsUtil.getInstance().showSettingsDialog(null, Gd32SettingsConfigurable::class.java) })
+    private val locationHint = ProjectOptionsPanel.note("使用上方 CLion 的工程位置；最终目录会同步到创建摘要。")
+    private val panel = JPanel(BorderLayout(0, JBUI.scale(8))).apply {
+        border = JBUI.Borders.emptyTop(8)
+        add(JPanel(BorderLayout()).apply {
+            add(TitledSeparator("工程位置"), BorderLayout.NORTH)
+            add(locationHint, BorderLayout.CENTER)
+        }, BorderLayout.NORTH)
+        add(options, BorderLayout.CENTER)
+    }
+    private val scroll = com.intellij.ui.components.JBScrollPane(panel).apply {
+        border = JBUI.Borders.empty()
+        preferredSize = java.awt.Dimension(JBUI.scale(520), JBUI.scale(600))
+        horizontalScrollBarPolicy = javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER
+        verticalScrollBar.unitIncrement = JBUI.scale(16)
+    }
+    private var locationField: TextFieldWithBrowseButton? = null
+    private var locationListener: javax.swing.event.DocumentListener? = null
+    private var checkValid: Runnable? = null
 
-    private val device: DeviceDefinition get() = chipCombo.selectedItem as DeviceDefinition
-    private val chipCombo = JComboBox(devices.all().toTypedArray()).apply {
-        selectedItem = devices.require("gd32f303cct6")
-        renderer = labelledRenderer { (it as? DeviceDefinition)?.let { d -> "${d.displayName} · ${d.packageName}" } }
-    }
-    private val clockCombo = JComboBox(ClockId.entries.toTypedArray()).apply {
-        selectedItem = device.defaultClock
-        renderer = labelledRenderer { (it as? ClockId)?.displayName }
-        addActionListener { updateNotes() }
-        preferredSize = Dimension(JBUI.scale(240), preferredSize.height)
-    }
-    private val probeCombo = JComboBox(ProbeId.entries.toTypedArray()).apply {
-        selectedItem = device.defaultProbe
-        renderer = labelledRenderer { (it as? ProbeId)?.displayName }
-        preferredSize = Dimension(JBUI.scale(240), preferredSize.height)
-    }
-    private val chipLabel = JBLabel("${device.displayName} · ${device.summary}")
-    private val clockNote = JBLabel(" ")
-    private val toolLabel = JBLabel(" ")
-    private val swdLabel = JBLabel("SWD 时钟 ${device.openocd.adapterSpeedKHz} kHz（模板默认，暂不可改）")
-    private val settingsButton = JButton("工具设置…").apply {
-        addActionListener {
-            ShowSettingsUtil.getInstance().showSettingsDialog(null, Gd32SettingsConfigurable::class.java)
-            refreshTools()
+    init { options.onChanged = { checkValid?.run() } }
+    fun component(): JComponent = scroll
+    fun updateLocation(path: String) { options.setTarget(path.ifBlank { "请选择 CLion 工程位置" }) }
+    override fun getComponent(): JComponent = scroll
+    override fun getComponent(myLocationField: TextFieldWithBrowseButton, checkValid: Runnable): JComponent {
+        if (locationField !== myLocationField) {
+            locationListener?.let { locationField?.textField?.document?.removeDocumentListener(it) }
+            locationField = myLocationField
+            val listener = ProjectOptionsPanel.changeListener { updateLocation(myLocationField.text) }
+            locationListener = listener
+            myLocationField.textField.document.addDocumentListener(listener)
         }
+        this.checkValid = checkValid
+        updateLocation(myLocationField.text)
+        return scroll
     }
-    private val hint = JBTextArea(
-        "创建后工程以 CMake 打开；PC13 LED 为示例，请按实际板子修改。工具未配置也能创建，相关操作在配置前不可用。",
-    ).apply {
-        lineWrap = true
-        wrapStyleWord = true
-        isEditable = false
-        isOpaque = false
-        border = JBUI.Borders.emptyTop(4)
-        font = chipLabel.font
-        foreground = com.intellij.util.ui.UIUtil.getContextHelpForeground()
-    }
-
-    private val panel: JPanel = FormBuilder.createFormBuilder()
-        .addLabeledComponent(JBLabel("芯片型号："), chipCombo)
-        .addComponent(chipLabel)
-        .addComponent(JBLabel("模板 ${device.templateId} · C11 · CMake + Ninja"))
-        .addLabeledComponent(JBLabel("时钟模式："), clockCombo)
-        .addComponent(clockNote)
-        .addLabeledComponent(JBLabel("调试探针："), probeCombo)
-        .addComponent(swdLabel)
-        .addLabeledComponent(JBLabel("工具环境："), toolLabel)
-        .addComponent(settingsButton)
-        .addComponent(hint)
-        .panel.apply {
-            border = JBUI.Borders.emptyTop(8)
-            updateNotes()
-            refreshTools()
-        }
-
-    init {
-        chipCombo.addActionListener {
-            chipLabel.text = "${device.displayName} · ${device.summary}"
-            swdLabel.text = "SWD 时钟 ${device.openocd.adapterSpeedKHz} kHz（模板默认，暂不可改）"
-            clockCombo.model = javax.swing.DefaultComboBoxModel(device.supportedClocks.toTypedArray())
-            clockCombo.selectedItem = device.defaultClock
-            probeCombo.model = javax.swing.DefaultComboBoxModel(device.supportedProbes.toTypedArray())
-            probeCombo.selectedItem = device.defaultProbe
-            updateNotes()
-        }
-    }
-
-    fun component(): JComponent = panel
-
-    override fun getComponent(): JComponent = panel
-
-    override fun getComponent(myLocationField: TextFieldWithBrowseButton, checkValid: Runnable): JComponent = panel
-
-    override fun buildUI(settingsStep: SettingsStep) {
-        // The CLion project settings step asks for getComponent(), not a list of fields.
-    }
-
-    override fun getSettings(): ProjectConfig = ProjectConfig(
-        templateId = device.templateId,
-        deviceId = device.id,
-        clockId = clockCombo.selectedItem as? ClockId ?: device.defaultClock,
-        probeId = probeCombo.selectedItem as? ProbeId ?: device.defaultProbe,
-    )
-
+    override fun buildUI(settingsStep: SettingsStep) = Unit
+    override fun getSettings(): ProjectConfig = options.config()
+        ?: ProjectConfig(templateId = "", deviceId = "", clockId = io.github.gd32assistant.domain.ClockId.IRC8M,
+            probeId = io.github.gd32assistant.domain.ProbeId.STLINK) // Invalid sentinel: host may read settings before validate().
     override fun validate(): ValidationInfo? {
-        val issues = CreateGd32ProjectUseCase.validate(getSettings())
-        if (issues.isEmpty()) return null
-        return ValidationInfo(issues.joinToString("\n"), panel)
+        val config = options.config() ?: return ValidationInfo("没有匹配芯片，请修改搜索条件", options.searchField)
+        val issues = CreateGd32ProjectUseCase.validate(config, devices)
+        return if (issues.isEmpty()) null else ValidationInfo(issues.joinToString("\n"), panel)
     }
-
     override fun isBackgroundJobRunning(): Boolean = false
-
-    private fun updateNotes() {
-        val clock = clockCombo.selectedItem as? ClockId
-        clockNote.text = when {
-            clock == null -> " "
-            clock.requiresExternalCrystal -> "⚠ 须确认板上晶振为 8 MHz，否则系统时钟不正确"
-            else -> clock.note
-        }
-    }
-
-    private fun refreshTools() {
-        val snapshot = ToolchainSettings.getInstance().snapshot()
-        val missing = buildList {
-            if (!snapshot.hasCmake) add("CMake")
-            if (!snapshot.hasNinja) add("Ninja")
-            if (!snapshot.hasPython) add("Python 3")
-            if (!snapshot.hasArmGcc) add("Arm GCC")
-            if (!snapshot.hasOpenOcd) add("OpenOCD")
-        }
-        toolLabel.text = when {
-            missing.isEmpty() -> "已配置"
-            missing.size == 5 -> "未配置（仍可创建工程）"
-            else -> "缺少：${missing.joinToString("、")}（仍可创建工程）"
-        }
-    }
-
-    private fun labelledRenderer(text: (Any?) -> String?) = object : DefaultListCellRenderer() {
-        override fun getListCellRendererComponent(
-            list: JList<*>?,
-            value: Any?,
-            index: Int,
-            isSelected: Boolean,
-            cellHasFocus: Boolean,
-        ): Component = super.getListCellRendererComponent(list, text(value), index, isSelected, cellHasFocus)
-    }
 }

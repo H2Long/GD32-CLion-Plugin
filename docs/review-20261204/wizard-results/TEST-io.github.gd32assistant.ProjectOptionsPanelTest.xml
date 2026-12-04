@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.ProjectOptionsPanelTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-04T05:09:53.187Z" hostname="Hua" time="0.523">
+  <properties/>
+  <testcase name="search recent summary fold and settings action share the live selection" classname="io.github.gd32assistant.ProjectOptionsPanelTest" time="0.523"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

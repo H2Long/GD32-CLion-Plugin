@@ -64,6 +64,7 @@ class Gd32NewProjectAction : AnAction() {
                         Messages.showErrorDialog(project, detail, "创建 GD32 工程失败")
                         return
                     }
+                    io.github.gd32assistant.wizard.RecentDeviceSettings.getInstance().remember(request.config.deviceId)
                     LocalFileSystem.getInstance().refreshAndFindFileByIoFile(path.toFile())
                     Gd32Notifications.info(project, "GD32 Assistant", "工程已创建：$path")
                     ProjectUtil.openOrImport(path.toString(), project, true)

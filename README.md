@@ -1,4 +1,4 @@
-# GD32 Assistant 2.0.3 — CLion 插件
+# GD32 Assistant 2.0.4 — CLion 插件
 
 GD32 开发助手：在 CLion 原生 New Project 中创建 GD32F303 系列的 CMake 工程，以
 “任务 / 设置 / 工程配置 / 输出”四个页签完成工具检查、构建/检查、配置/清理/重建、
@@ -9,6 +9,8 @@ GD32 开发助手：在 CLion 原生 New Project 中创建 GD32F303 系列的 CM
 2.0.2 首次打开空白工具设置会自动填入检测建议；“检查当前配置”验证表单，Apply 后任务状态立即刷新。见 [截图问题修复](docs/review-20261204/SETUP-FIX.md)。
 
 2.0.3 在两个新建入口加入可用的芯片选择，显示容量/封装，目录预览实时更新；新型号的链接脚本、固件布局检查、OpenOCD Flash 容量与大小报告使用实际参数。已有工程保持原型号；更换型号请创建新工程，不能只改 `.gd32/project.json`。模板与固件文件名保留原 `gd32f303cc` 前缀以兼容现有任务路径。详见 [本轮记录](docs/review-20261204/CHIPS.md)。
+
+2.0.4 新建页面统一为“工程位置 → 芯片 → 时钟与探针 → 创建摘要”：型号搜索、最近成功创建的 5 个型号、Flash/RAM/封装分栏、高级参数折叠、晶振要求与工具配置入口实时联动。两个入口共享同一组件；最近使用保存在 IDE 本机配置，不写入工程。详见 [界面改进与验证](docs/review-20261204/WIZARD.md)。
 
 V2 的关键变化：
 
@@ -32,7 +34,7 @@ V2 范围（在 V1 基础上）：
 
 ## 安装
 
-1. 构建产物：`build/distributions/gd32-assistant-2.0.3.zip`（也可以通过
+1. 构建产物：`build/distributions/gd32-assistant-2.0.4.zip`（也可以通过
    `./gradlew buildPlugin` 重新生成）。
 2. CLion → `Settings` → `Plugins` → 齿轮 → `Install Plugin from Disk…` → 选择该 ZIP → 重启。
 3. 打开 `Settings` → `Tools` → `GD32 Assistant` 配置工具路径（可用“自动检测建议”填入空字段，
@@ -64,7 +66,7 @@ V2 范围（在 V1 基础上）：
 ```bash
 export GD32_CLION_HOME="$HOME/.local/share/JetBrains/Toolbox/apps/clion"
 export JAVA_HOME="$GD32_CLION_HOME/jbr"
-./gradlew buildPlugin          # -> build/distributions/gd32-assistant-2.0.3.zip
+./gradlew buildPlugin          # -> build/distributions/gd32-assistant-2.0.4.zip
 ./gradlew test                 # 纯 JVM + INT 测试（真实工具链集成默认跳过）
 ./gradlew test -Pgd32Integration=true   # 额外真实工具链/ELF/PTY 集成测试
 ./gradlew runIde               # 启动隔离沙箱 CLion 验证插件加载
