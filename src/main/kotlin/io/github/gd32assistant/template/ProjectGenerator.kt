@@ -102,6 +102,7 @@ class ProjectGenerator(
             }
             if (isCancelled()) throw CancelledException()
 
+            DeviceTemplateProjection.apply(staging, request.config)
             writeProjectMarker(staging, request.config)
             val presets = writePresets(staging, request)
             if (isCancelled()) throw CancelledException()

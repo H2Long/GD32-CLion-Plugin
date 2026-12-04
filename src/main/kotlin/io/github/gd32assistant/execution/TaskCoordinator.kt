@@ -227,7 +227,7 @@ class TaskCoordinator(
             )
         }
         listener.onState(TaskState.SIZE_ANALYSIS, "分析 ${elf.fileName}")
-        val result = sizeAnalyzer.analyze(elf, operation.tools, ::isCancellationRequested)
+        val result = sizeAnalyzer.analyze(elf, operation.tools, operation.device, ::isCancellationRequested)
         if (isCancellationRequested()) return cancelledReport(operation, "已取消大小分析")
         val report = result.report
             ?: return failedReport(operation, IllegalStateException(result.error ?: "大小分析失败"))

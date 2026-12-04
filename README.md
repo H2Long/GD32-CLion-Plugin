@@ -1,12 +1,14 @@
-# GD32 Assistant 2.0.2 — CLion 插件
+# GD32 Assistant 2.0.3 — CLion 插件
 
-GD32 开发助手：在 CLion 原生 New Project 中创建 GD32F303CCT6 的 CMake 工程，以
+GD32 开发助手：在 CLion 原生 New Project 中创建 GD32F303 系列的 CMake 工程，以
 “任务 / 设置 / 工程配置 / 输出”四个页签完成工具检查、构建/检查、配置/清理/重建、
 大小分析、显式烧录与主机串口监视，并生成 CLion 调试配置说明。
 
 2.0.1 修复烧录后串口监视、串口重开/HEX/短写/日志覆盖和任务取消，改善高吞吐显示；本轮完整集成 165 项全部通过。详见 [检查报告](docs/review-20261204/REVIEW.md)。
 
 2.0.2 首次打开空白工具设置会自动填入检测建议；“检查当前配置”验证表单，Apply 后任务状态立即刷新。见 [截图问题修复](docs/review-20261204/SETUP-FIX.md)。
+
+2.0.3 在两个新建入口加入可用的芯片选择，显示容量/封装，目录预览实时更新；新型号的链接脚本、固件布局检查、OpenOCD Flash 容量与大小报告使用实际参数。已有工程保持原型号；更换型号请创建新工程，不能只改 `.gd32/project.json`。模板与固件文件名保留原 `gd32f303cc` 前缀以兼容现有任务路径。详见 [本轮记录](docs/review-20261204/CHIPS.md)。
 
 V2 的关键变化：
 
@@ -22,15 +24,15 @@ V2 的关键变化：
 V2 范围（在 V1 基础上）：
 
 - 宿主：Linux x86_64 本地 CLion 2026.2（实测 CLion 2026.2.2，build `CL-262.10315.131`）。
-- 芯片：仅 GD32F303CCT6（Cortex-M4F，256 KiB Flash / 48 KiB SRAM，LQFP48）。
+- 芯片：GD32F303CBT6 / CCT6 / RCT6 / RET6 / VCT6 / VET6（Cortex-M4F，128–512 KiB Flash / 32–64 KiB SRAM）。详见 [型号与参数来源](docs/chips/README.md)。
 - 工具：Arm GNU Toolchain、CMake ≥ 3.25、Ninja、Python 3；OpenOCD 用于硬件操作；
   Arm GDB 仅用于图形调试（可选）。
 - 探针：ST-Link、CMSIS-DAP。
-- 不包含：Windows/macOS、其他 GD32/STM32 芯片、Keil/IAR 迁移、在线固件下载、PinMux/时钟树。
+- 不包含：Windows/macOS、上述型号以外的 GD32/STM32 芯片、Keil/IAR 迁移、在线固件下载、PinMux/时钟树。
 
 ## 安装
 
-1. 构建产物：`build/distributions/gd32-assistant-2.0.2.zip`（也可以通过
+1. 构建产物：`build/distributions/gd32-assistant-2.0.3.zip`（也可以通过
    `./gradlew buildPlugin` 重新生成）。
 2. CLion → `Settings` → `Plugins` → 齿轮 → `Install Plugin from Disk…` → 选择该 ZIP → 重启。
 3. 打开 `Settings` → `Tools` → `GD32 Assistant` 配置工具路径（可用“自动检测建议”填入空字段，
@@ -40,7 +42,7 @@ V2 范围（在 V1 基础上）：
 
 1. 设置工具并点击“检查环境”（只读检查，不连接开发板、不安装软件）。
 2. `Tools` → `GD32 Assistant` → `新建 GD32 工程…`，或使用工具窗口中的“新建工程…”。
-3. 选择目录、时钟和探针；点击 OK 后在后台生成工程，完成后自动在 CLion 中打开。
+3. 选择目录、完整芯片型号、时钟和探针；点击 OK 后在后台生成工程，完成后自动在 CLion 中打开。
 4. 在 CLion 中加载插件生成的 `CMakeUserPresets.json` 预设（`gd32-assistant-debug` /
    `gd32-assistant-release`），然后打开 `View → Tool Windows → GD32 Assistant`。
 5. 工具窗口：构建 / 无板检查 / 烧录… / 调试配置说明 / 打开固件目录 / 工具设置。
@@ -62,7 +64,7 @@ V2 范围（在 V1 基础上）：
 ```bash
 export GD32_CLION_HOME="$HOME/.local/share/JetBrains/Toolbox/apps/clion"
 export JAVA_HOME="$GD32_CLION_HOME/jbr"
-./gradlew buildPlugin          # -> build/distributions/gd32-assistant-2.0.2.zip
+./gradlew buildPlugin          # -> build/distributions/gd32-assistant-2.0.3.zip
 ./gradlew test                 # 纯 JVM + INT 测试（真实工具链集成默认跳过）
 ./gradlew test -Pgd32Integration=true   # 额外真实工具链/ELF/PTY 集成测试
 ./gradlew runIde               # 启动隔离沙箱 CLion 验证插件加载
@@ -96,7 +98,7 @@ clion-plugin/
     configuration/ 两文件配置事务、冲突检测、回滚
     ide/         Action、ToolWindow、四个页面、对话框、调试说明
   src/main/resources/META-INF/plugin.xml
-  src/main/resources/devices/gd32f303cct6.json
+  src/main/resources/devices/index.json + 六份型号定义
   src/main/resources/templates/gd32f303cc-v1/   （81 个文件 + manifest.json）
   src/test/kotlin/…                           单元测试与真实工具链集成测试
   tools/sync_template.py                      从参考固件重新生成模板资源
@@ -112,7 +114,7 @@ clion-plugin/
 - 厂商库（GigaDevice GD32F30x CMSIS/SPL，固定提交
   `4ead0d8a549820330ebb5e03907fb8bb2e6ac5b5`）逐字节保留，许可证见
   `third_party/LICENSE` 与 `third_party/README.md`。
-- 模板相对参考工程做了三处**已记录**的修改：presets 最低版本 3.25；toolchain 中 GDB 改为可选；
+- 基础模板相对参考工程做了三处**已记录**的修改：presets 最低版本 3.25；toolchain 中 GDB 改为可选；
   `README.md` / `debug/gd32f303cc.gdb` 改写为面向生成工程的说明。厂商源码未改动。
 
 ## 已知限制

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.CreateGd32ProjectUseCaseTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:51:55.989Z" hostname="Hua" time="0.089">
+  <properties/>
+  <testcase name="missing tools do not block generation" classname="io.github.gd32assistant.CreateGd32ProjectUseCaseTest" time="0.048"/>
+  <testcase name="result does not contain machine paths in the marker" classname="io.github.gd32assistant.CreateGd32ProjectUseCaseTest" time="0.013"/>
+  <testcase name="native wizard keeps a classic empty target strict when host prepared is off" classname="io.github.gd32assistant.CreateGd32ProjectUseCaseTest" time="0.014"/>
+  <testcase name="native wizard adds template files to a host prepared directory" classname="io.github.gd32assistant.CreateGd32ProjectUseCaseTest" time="0.013"/>
+  <testcase name="wizard settings reject an unsupported clock device combination" classname="io.github.gd32assistant.CreateGd32ProjectUseCaseTest" time="0.001"/>
+  <testcase name="native wizard refuses a directory with user files and does not touch them" classname="io.github.gd32assistant.CreateGd32ProjectUseCaseTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

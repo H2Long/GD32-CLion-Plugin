@@ -48,6 +48,33 @@ class ProjectGeneratorTest {
     }
 
     @Test
+    fun `adoption recognises CCT6 but rejects a variant memory map`() {
+        val base = generator.generate(request(name = "legacy-cct6")).projectRoot
+        assertTrue(io.github.gd32assistant.template.LegacyTemplateAdoption.recognizes(base))
+        val variant = generator.generate(request(name = "variant-cbt6").let {
+            it.copy(config = it.config.copy(deviceId = "gd32f303cbt6"))
+        }).projectRoot
+        assertFalse(io.github.gd32assistant.template.LegacyTemplateAdoption.recognizes(variant))
+        Files.writeString(base.resolve("ld/gd32f303cct6.ld"), "custom memory layout")
+        assertFalse(io.github.gd32assistant.template.LegacyTemplateAdoption.recognizes(base))
+    }
+
+    @Test
+    fun `unknown chip cannot produce a default chip project`() {
+        val parent = Fixtures.tempDir()
+        val req = request(name = "unsupported-chip", parent = parent).let {
+            it.copy(config = it.config.copy(deviceId = "gd32f103c8t6"))
+        }
+        try {
+            generator.generate(req)
+            fail("unknown chip must be rejected")
+        } catch (_: ValidationException) {
+            assertFalse(Files.exists(req.targetDirectory))
+            Files.newDirectoryStream(parent).use { assertFalse(it.iterator().hasNext()) }
+        }
+    }
+
+    @Test
     fun `project name with spaces and CJK works`() {
         val result = generator.generate(request(name = "板级 测试 1"))
         assertTrue(result.projectRoot.fileName.toString() == "板级 测试 1")

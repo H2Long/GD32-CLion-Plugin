@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.DeleteManagedBuildTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:51:57.086Z" hostname="Hua" time="0.007">
+  <properties/>
+  <testcase name="refuses a symlinked managed directory" classname="io.github.gd32assistant.DeleteManagedBuildTest" time="0.002"/>
+  <testcase name="owner marker carries the project root" classname="io.github.gd32assistant.DeleteManagedBuildTest" time="0.0"/>
+  <testcase name="deletes only the selected managed directory and keeps sentinels" classname="io.github.gd32assistant.DeleteManagedBuildTest" time="0.003"/>
+  <testcase name="other profile is untouched when cleaning debug" classname="io.github.gd32assistant.DeleteManagedBuildTest" time="0.0"/>
+  <testcase name="missing directory is skipped" classname="io.github.gd32assistant.DeleteManagedBuildTest" time="0.0"/>
+  <testcase name="v1 tree without marker is owned only when CMakeCache points at the project" classname="io.github.gd32assistant.DeleteManagedBuildTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -31,10 +31,12 @@ import javax.swing.event.DocumentListener
  */
 class Gd32NewProjectDialog(private val project: Project?) : DialogWrapper(project) {
 
-    private val device: DeviceDefinition = DeviceRepository.fromResources().all().first()
+    private val devices = DeviceRepository.fromResources()
+    private val device: DeviceDefinition get() = chipCombo.selectedItem as DeviceDefinition
     private val nameField = JTextField("gd32-blink")
     private val parentField = PathInputField(chooseDirectory = true, project = project)
-    private val chipCombo = JComboBox(arrayOf(device)).apply {
+    private val chipCombo = JComboBox(devices.all().toTypedArray()).apply {
+        selectedItem = devices.require("gd32f303cct6")
         renderer = object : DefaultListCellRenderer() {
             override fun getListCellRendererComponent(
                 list: JList<*>?, value: Any?, index: Int, isSelected: Boolean, cellHasFocus: Boolean,
@@ -42,14 +44,14 @@ class Gd32NewProjectDialog(private val project: Project?) : DialogWrapper(projec
                 val device = value as? DeviceDefinition
                 return super.getListCellRendererComponent(
                     list,
-                    device?.let { "${it.displayName}（${it.summary}，${it.packageName}）" },
+                    device?.let { "${it.displayName} · ${it.packageName}" },
                     index,
                     isSelected,
                     cellHasFocus,
                 )
             }
         }
-        isEnabled = false
+        isEnabled = true
     }
     private val clockCombo = JComboBox(ClockId.entries.toTypedArray()).apply {
         selectedItem = device.defaultClock
@@ -67,6 +69,7 @@ class Gd32NewProjectDialog(private val project: Project?) : DialogWrapper(projec
         }
     }
     private val targetLabel = JBLabel(" ")
+    private val chipInfo = JBLabel(" ")
     private val clockNote = JBLabel(" ")
     private val toolsLabel = JBLabel(" ")
     private val settingsLink = javax.swing.JButton("打开工具设置").apply {
@@ -77,11 +80,20 @@ class Gd32NewProjectDialog(private val project: Project?) : DialogWrapper(projec
         title = "新建 GD32 工程"
         parentField.text = project?.basePath ?: System.getProperty("user.home")
         init()
-        nameField.document.addDocumentListener(object : DocumentListener {
+        val previewListener = object : DocumentListener {
             override fun insertUpdate(e: DocumentEvent) = updatePreview()
             override fun removeUpdate(e: DocumentEvent) = updatePreview()
             override fun changedUpdate(e: DocumentEvent) = updatePreview()
-        })
+        }
+        nameField.document.addDocumentListener(previewListener)
+        parentField.textField.document.addDocumentListener(previewListener)
+        chipCombo.addActionListener {
+            clockCombo.model = javax.swing.DefaultComboBoxModel(device.supportedClocks.toTypedArray())
+            clockCombo.selectedItem = device.defaultClock
+            probeCombo.model = javax.swing.DefaultComboBoxModel(device.supportedProbes.toTypedArray())
+            probeCombo.selectedItem = device.defaultProbe
+            updatePreview()
+        }
         clockCombo.addActionListener { updatePreview() }
         updatePreview()
     }
@@ -91,7 +103,8 @@ class Gd32NewProjectDialog(private val project: Project?) : DialogWrapper(projec
             .addLabeledComponent(JBLabel("工程名："), nameField)
             .addLabeledComponent(JBLabel("目标父目录："), parentField)
             .addComponent(targetLabel)
-            .addLabeledComponent(JBLabel("芯片："), chipCombo)
+            .addLabeledComponent(JBLabel("芯片型号："), chipCombo)
+            .addComponent(chipInfo)
             .addLabeledComponent(JBLabel("时钟："), clockCombo)
             .addComponent(clockNote)
             .addLabeledComponent(JBLabel("调试探针："), probeCombo)
@@ -115,8 +128,12 @@ class Gd32NewProjectDialog(private val project: Project?) : DialogWrapper(projec
         if (parent.isEmpty()) {
             issues += io.github.gd32assistant.domain.ValidationIssue("目标父目录", "请选择目标父目录")
         } else {
-            val parentPath = File(parent).toPath()
-            issues += PathPolicy.validateTargetDirectory(parentPath.resolve(name))
+            try {
+                val parentPath = File(parent).toPath()
+                issues += PathPolicy.validateTargetDirectory(parentPath.resolve(name))
+            } catch (_: java.nio.file.InvalidPathException) {
+                issues += io.github.gd32assistant.domain.ValidationIssue("目标父目录", "目录包含无效字符")
+            }
         }
         return issues
     }
@@ -127,8 +144,13 @@ class Gd32NewProjectDialog(private val project: Project?) : DialogWrapper(projec
         targetLabel.text = if (parent.isEmpty()) {
             "目标目录：<未选择>"
         } else {
-            "将创建：${File(parent).toPath().resolve(name)}"
+            try {
+                "将创建：${File(parent).toPath().resolve(name)}"
+            } catch (_: java.nio.file.InvalidPathException) {
+                "目标目录包含无效字符"
+            }
         }
+        chipInfo.text = "${device.summary} · ${device.packageName}"
         val clock = clockCombo.selectedItem as? ClockId
         clockNote.text = when {
             clock == null -> " "

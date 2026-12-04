@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.PresetManagerTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:51:57.132Z" hostname="Hua" time="0.003">
+  <properties/>
+  <testcase name="writing creates a backup once and updates managed entries" classname="io.github.gd32assistant.PresetManagerTest" time="0.001"/>
+  <testcase name="openocd paths are omitted when openocd is not configured" classname="io.github.gd32assistant.PresetManagerTest" time="0.0"/>
+  <testcase name="merge is idempotent" classname="io.github.gd32assistant.PresetManagerTest" time="0.0"/>
+  <testcase name="unsupported schema version is rejected" classname="io.github.gd32assistant.PresetManagerTest" time="0.0"/>
+  <testcase name="conflicting file is not modified" classname="io.github.gd32assistant.PresetManagerTest" time="0.001"/>
+  <testcase name="probe selection is projected into the presets" classname="io.github.gd32assistant.PresetManagerTest" time="0.0"/>
+  <testcase name="existing user entries and unknown fields are preserved" classname="io.github.gd32assistant.PresetManagerTest" time="0.0"/>
+  <testcase name="empty tool paths are not written" classname="io.github.gd32assistant.PresetManagerTest" time="0.0"/>
+  <testcase name="invalid json is rejected" classname="io.github.gd32assistant.PresetManagerTest" time="0.001"/>
+  <testcase name="same name preset without owner marker is a conflict" classname="io.github.gd32assistant.PresetManagerTest" time="0.0"/>
+  <testcase name="new file contains managed presets with owner marker" classname="io.github.gd32assistant.PresetManagerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

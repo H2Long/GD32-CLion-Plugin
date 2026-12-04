@@ -1,0 +1,6 @@
+2026-12-04 12:54:03,536 [    283]   INFO - #c.i.p.i.b.AppStarter - Loaded custom plugins: GD32 Assistant (2.0.3)
+2026-12-04 12:54:43,037 [  39784] SEVERE - #c.j.r.p.ReSharperProcessBase - Rider host (PID = 671332) has unexpectedly exited with exit code 143.
+2026-12-04 12:54:43,038 [  39785] SEVERE - #c.j.r.p.ReSharperProcessBase - CLion 2026.2.2  Build #CL-262.10315.131
+2026-12-04 12:54:43,038 [  39785] SEVERE - #c.j.r.p.ReSharperProcessBase - JDK: 25.0.4; VM: OpenJDK 64-Bit Server VM; Vendor: JetBrains s.r.o.
+2026-12-04 12:54:43,038 [  39785] SEVERE - #c.j.r.p.ReSharperProcessBase - OS: Linux
+2026-12-04 12:54:43,038 [  39785] SEVERE - #c.j.r.p.ReSharperProcessBase - Last Action:

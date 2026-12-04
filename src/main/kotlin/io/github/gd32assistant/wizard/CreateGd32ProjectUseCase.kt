@@ -63,8 +63,8 @@ class CreateGd32ProjectUseCase(
 
     companion object {
         /**
-         * Validates the immutable configuration chosen in the wizard. The current first release
-         * only supports the bundled template and device, so a mismatch is rejected instead of
+         * Validates the immutable configuration against the explicit bundled device catalog.
+         * A device/template mismatch is rejected instead of
          * silently generating something else.
          */
         fun validate(config: ProjectConfig, devices: DeviceRepository = DeviceRepository.fromResources()): List<String> {

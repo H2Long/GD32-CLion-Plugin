@@ -1,3 +1,11 @@
+# 2.0.3 本轮验证（2026-12-04）
+
+支持六种 F303 型号，修复两个创建入口与容量/布局投影，整理新建页面；完整集成 169 项全部通过，Verifier Compatible，最终 ZIP 沙箱加载成功。真实 GUI 点击和硬件项 NOT_RUN。见 [本轮报告](docs/review-20261204/CHIPS.md)。
+
+交付：`/home/hhlong/code/gd32/deliverables/gd32-assistant-2.0.3.zip`；SHA-256 `b2d088b640b559d9fc11dedeaf3ab8e68151e5cf1de183bb2ecaec86d624a518`。旧版本产物已清理，以下为历史记录。
+
+---
+
 # 2.0.2 验证补充
 
 `test -Pgd32Integration=true buildPlugin verifyPlugin --offline`：PASS；165 tests，0 failures/errors，0 skipped。配置页完整 GUI 点击与真机仍 NOT_RUN；[证据与边界](docs/review-20261204/SETUP-FIX.md)。

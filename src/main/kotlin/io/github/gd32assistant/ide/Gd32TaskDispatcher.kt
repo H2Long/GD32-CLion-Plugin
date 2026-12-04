@@ -104,7 +104,12 @@ class Gd32TaskDispatcher(private val project: Project) {
             )
             return
         }
-        val device = DeviceRepository.fromResources().all().first()
+        if (!io.github.gd32assistant.template.LegacyTemplateAdoption.recognizes(base)) {
+            Gd32Notifications.warn(project, "GD32 Assistant",
+                "只有内存布局、启动文件和 OpenOCD 配置均匹配原始 CCT6 模板的工程可以采用。其他型号请新建工程并迁移源码。")
+            return
+        }
+        val device = DeviceRepository.fromResources().require("gd32f303cct6")
         val answer = Messages.showYesNoDialog(
             project,
             "将 ${base} 采用为 GD32 Assistant 工程？\n\n" +
@@ -255,7 +260,7 @@ class Gd32TaskDispatcher(private val project: Project) {
             - 工具设置：Settings → Tools → GD32 Assistant（本机路径，不写入工程）。
             - 工程配置：时钟/探针写入 .gd32/project.json 与受管 CMake 预设；应用后需要重新配置。
 
-            当前支持范围：Linux、CLion 262、GD32F303CCT6、内置 gd32f303cc-v1 模板、
+            当前支持范围：Linux、CLion 262、GD32F303 六种型号、内置 gd32f303cc-v1 模板、
             ST-Link / CMSIS-DAP、ARM GNU Toolchain + CMake + Ninja。没有开发板时
             Flash/真实串口/图形调试为 NOT_RUN；PTY 测试不等同于真实硬件验证。
         """.trimIndent()

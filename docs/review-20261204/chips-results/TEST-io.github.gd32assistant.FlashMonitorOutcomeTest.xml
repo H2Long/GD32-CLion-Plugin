@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.FlashMonitorOutcomeTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:51:57.108Z" hostname="Hua" time="0.002">
+  <properties/>
+  <testcase name="successful flash opens the monitor" classname="io.github.gd32assistant.FlashMonitorOutcomeTest" time="0.001"/>
+  <testcase name="flash success with monitor failure keeps flash result and reports warning" classname="io.github.gd32assistant.FlashMonitorOutcomeTest" time="0.0"/>
+  <testcase name="failed or cancelled flash never opens the monitor" classname="io.github.gd32assistant.FlashMonitorOutcomeTest" time="0.0"/>
+  <testcase name="backend exception cannot erase a successful flash result" classname="io.github.gd32assistant.FlashMonitorOutcomeTest" time="0.001"/>
+  <testcase name="unconfigured monitor is a warning after flash" classname="io.github.gd32assistant.FlashMonitorOutcomeTest" time="0.0"/>
+  <testcase name="monitor warnings preserve existing pipeline warnings" classname="io.github.gd32assistant.FlashMonitorOutcomeTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

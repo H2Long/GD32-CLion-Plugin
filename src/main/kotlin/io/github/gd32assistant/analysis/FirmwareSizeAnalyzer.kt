@@ -1,5 +1,6 @@
 package io.github.gd32assistant.analysis
 
+import io.github.gd32assistant.domain.DeviceDefinition
 import io.github.gd32assistant.domain.CommandSpec
 import io.github.gd32assistant.domain.Outcome
 import io.github.gd32assistant.execution.DefaultProcessRunner
@@ -46,7 +47,7 @@ class FirmwareSizeAnalyzer(
 
     data class SizeSummary(val text: Long, val data: Long, val bss: Long)
 
-    fun analyze(elf: Path, tools: ToolchainSnapshot, isCancelled: () -> Boolean = { false }): Result {
+    fun analyze(elf: Path, tools: ToolchainSnapshot, device: DeviceDefinition? = null, isCancelled: () -> Boolean = { false }): Result {
         if (isCancelled()) return Result(null, "已取消大小分析")
         if (!Files.isRegularFile(elf)) return Result(null, "ELF 不存在：$elf")
         if (!tools.hasArmGcc) return Result(null, "未配置 Arm GNU Toolchain，无法分析 ELF")
@@ -67,19 +68,19 @@ class FirmwareSizeAnalyzer(
             null
         }
         if (isCancelled()) return Result(null, "已取消大小分析")
-        return buildReport(elf, sizeText, readelf.text, nm?.text.orEmpty())
+        return buildReport(elf, sizeText, readelf.text, nm?.text.orEmpty(), device)
     }
 
-    fun buildReport(elf: Path, sizeText: String, readelfText: String, nmText: String): Result {
+    fun buildReport(elf: Path, sizeText: String, readelfText: String, nmText: String, device: DeviceDefinition? = null): Result {
         val summary = parseSize(sizeText, elf.fileName.toString())
             ?: return Result(null, "无法从 size 输出解析 text/data/bss")
         val sections = parseSections(readelfText)
         val stack = sections.firstOrNull { it.name == ".stack_reservation" }?.size ?: 2048L
-        val flashTotal = FLASH_BYTES
-        val ramTotal = RAM_BYTES
+        val flashTotal = device?.flashBytes ?: FLASH_BYTES
+        val ramTotal = device?.ramBytes ?: RAM_BYTES
         val flashUsed = summary.text + summary.data
         val ramStatic = summary.data + (summary.bss - stack).coerceAtLeast(0)
-        val symbols = parseSymbols(nmText, sections)
+        val symbols = parseSymbols(nmText, sections, device)
         val report = SizeReport(
             elfPath = elf.toString(),
             elfSha256 = sha256(elf),
@@ -150,7 +151,7 @@ class FirmwareSizeAnalyzer(
         return result
     }
 
-    fun parseSymbols(nmText: String, sections: List<SectionSize>): List<SymbolSize> {
+    fun parseSymbols(nmText: String, sections: List<SectionSize>, device: DeviceDefinition? = null): List<SymbolSize> {
         val symbols = mutableListOf<SymbolSize>()
         for (line in nmText.lines()) {
             val parts = line.trim().split(Regex("\\s+"), limit = 4)
@@ -160,18 +161,18 @@ class FirmwareSizeAnalyzer(
             if (size <= 0) continue
             val type = parts[2]
             val name = parts[3]
-            symbols += SymbolSize(name, address, size, type, regionFor(address, sections))
+            symbols += SymbolSize(name, address, size, type, regionFor(address, sections, device))
         }
         return symbols.sortedByDescending { it.size }
     }
 
-    private fun regionFor(address: Long, sections: List<SectionSize>): String {
+    private fun regionFor(address: Long, sections: List<SectionSize>, device: DeviceDefinition?): String {
         sections.firstOrNull { address >= it.address && it.size > 0 && address < it.address + it.size }?.let {
             return it.name
         }
         return when {
-            address >= FLASH_ORIGIN && address < FLASH_ORIGIN + FLASH_BYTES -> "FLASH?"
-            address >= RAM_ORIGIN && address < RAM_ORIGIN + RAM_BYTES -> "RAM?"
+            address >= FLASH_ORIGIN && address < FLASH_ORIGIN + (device?.flashBytes ?: FLASH_BYTES) -> "FLASH?"
+            address >= RAM_ORIGIN && address < RAM_ORIGIN + (device?.ramBytes ?: RAM_BYTES) -> "RAM?"
             else -> "UNKNOWN"
         }
     }

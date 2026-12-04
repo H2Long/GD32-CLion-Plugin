@@ -1,16 +1,16 @@
 <idea-plugin>
   <id>io.github.gd32assistant.clion</id>
   <name>GD32 Assistant</name>
-  <version>2.0.2</version>
+  <version>2.0.3</version>
   <vendor>GD32 Assistant (community project, not affiliated with GigaDevice or JetBrains)</vendor>
   <description><![CDATA[
-    <p>GD32 development helper for CLion: create a GD32F303CCT6 CMake project from a bundled
+    <p>GD32 development helper for CLion: create a GD32F303 CMake project from a bundled
     template, check your toolchain, build Debug/Release firmware, run board-less checks,
     flash explicitly with OpenOCD and get step-by-step CLion debug configuration help.</p>
     <p>V2 scope: native CLion New Project type (Welcome and File → New → Project), four tool-window
     tabs (Tasks/Settings/Project Configuration/Output), grouped task tree, one project-wide task
     service, board-less checks, configure/clean/rebuild, controlled full clean, real ELF size
-    analysis, and a host serial monitor. Linux CLion 2026.2, GD32F303CCT6, Arm GNU Toolchain,
+    analysis, and a host serial monitor. Linux CLion 2026.2, GD32F303, Arm GNU Toolchain,
     CMake + Ninja, ST-Link and CMSIS-DAP. Hardware operations are always explicit; the plugin never
     connects to a probe unless the user starts a flash operation.</p>
   ]]></description>
@@ -44,7 +44,7 @@
     <action id="io.github.gd32assistant.NewProject"
             class="io.github.gd32assistant.ide.Gd32NewProjectAction"
             text="新建 GD32 工程…"
-            description="使用内置模板创建 GD32F303CCT6 CMake 工程">
+            description="使用内置模板创建 GD32F303 CMake 工程">
       <add-to-group group-id="ToolsMenu" anchor="first"/>
     </action>
     <action id="io.github.gd32assistant.OpenPanel"

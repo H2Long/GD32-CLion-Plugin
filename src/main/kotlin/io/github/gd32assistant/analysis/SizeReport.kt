@@ -21,7 +21,7 @@ data class SizeReport(
     val flashPercent: Double get() = if (flashTotal == 0L) 0.0 else flashUsed * 100.0 / flashTotal
     val ramPercent: Double get() = if (ramTotal == 0L) 0.0 else (ramStatic + stackReservation) * 100.0 / ramTotal
     val unknownFlashBytes: Long
-        get() = (flashUsed - sections.filter { it.flags.contains("A") && it.address in FLASH_ORIGIN..(FLASH_ORIGIN + FLASH_BYTES) }.sumOf { it.size }).coerceAtLeast(0)
+        get() = (flashUsed - sections.filter { it.flags.contains("A") && it.address >= FLASH_ORIGIN && it.address < FLASH_ORIGIN + flashTotal }.sumOf { it.size }).coerceAtLeast(0)
 
     fun format(): String {
         val builder = StringBuilder()

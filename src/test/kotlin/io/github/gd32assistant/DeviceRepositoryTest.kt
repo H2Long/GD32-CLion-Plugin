@@ -57,6 +57,23 @@ class DeviceRepositoryTest {
     }
 
     @Test
+    fun `catalog contains six explicit F303 models and correct capacities`() {
+        val devices = DeviceRepository.fromResources()
+        assertEquals(6, devices.all().size)
+        for ((id, flash, ram) in listOf(
+            Triple("gd32f303cbt6", 128L, 32L), Triple("gd32f303cct6", 256L, 48L),
+            Triple("gd32f303rct6", 256L, 48L), Triple("gd32f303ret6", 512L, 64L),
+            Triple("gd32f303vct6", 256L, 48L), Triple("gd32f303vet6", 512L, 64L),
+        )) {
+            val device = devices.require(id)
+            assertEquals(flash * 1024, device.flashBytes)
+            assertEquals(ram * 1024, device.ramBytes)
+            assertEquals(device.flashBytes, device.openocd.flashSizeBytes)
+            assertFalse(device.openocd.hardwareVerified)
+        }
+    }
+
+    @Test
     fun `unknown chip is rejected instead of falling back`() {
         val repository = DeviceRepository.fromResources()
         try {

@@ -34,7 +34,11 @@ class Gd32WizardPeer(
     private val devices: DeviceRepository = DeviceRepository.fromResources(),
 ) : ProjectGeneratorPeer<ProjectConfig> {
 
-    private val device: DeviceDefinition = devices.all().first()
+    private val device: DeviceDefinition get() = chipCombo.selectedItem as DeviceDefinition
+    private val chipCombo = JComboBox(devices.all().toTypedArray()).apply {
+        selectedItem = devices.require("gd32f303cct6")
+        renderer = labelledRenderer { (it as? DeviceDefinition)?.let { d -> "${d.displayName} · ${d.packageName}" } }
+    }
     private val clockCombo = JComboBox(ClockId.entries.toTypedArray()).apply {
         selectedItem = device.defaultClock
         renderer = labelledRenderer { (it as? ClockId)?.displayName }
@@ -69,6 +73,7 @@ class Gd32WizardPeer(
     }
 
     private val panel: JPanel = FormBuilder.createFormBuilder()
+        .addLabeledComponent(JBLabel("芯片型号："), chipCombo)
         .addComponent(chipLabel)
         .addComponent(JBLabel("模板 ${device.templateId} · C11 · CMake + Ninja"))
         .addLabeledComponent(JBLabel("时钟模式："), clockCombo)
@@ -83,6 +88,18 @@ class Gd32WizardPeer(
             updateNotes()
             refreshTools()
         }
+
+    init {
+        chipCombo.addActionListener {
+            chipLabel.text = "${device.displayName} · ${device.summary}"
+            swdLabel.text = "SWD 时钟 ${device.openocd.adapterSpeedKHz} kHz（模板默认，暂不可改）"
+            clockCombo.model = javax.swing.DefaultComboBoxModel(device.supportedClocks.toTypedArray())
+            clockCombo.selectedItem = device.defaultClock
+            probeCombo.model = javax.swing.DefaultComboBoxModel(device.supportedProbes.toTypedArray())
+            probeCombo.selectedItem = device.defaultProbe
+            updateNotes()
+        }
+    }
 
     fun component(): JComponent = panel
 

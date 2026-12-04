@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.FirmwareSizeAnalyzerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:51:57.099Z" hostname="Hua" time="0.008">
+  <properties/>
+  <testcase name="flash includes data and ram excludes stack reservation" classname="io.github.gd32assistant.FirmwareSizeAnalyzerTest" time="0.007"/>
+  <testcase name="missing elf is reported without running a tool" classname="io.github.gd32assistant.FirmwareSizeAnalyzerTest" time="0.001"/>
+  <testcase name="default size output is accepted too" classname="io.github.gd32assistant.FirmwareSizeAnalyzerTest" time="0.0"/>
+  <testcase name="sections and symbols are parsed" classname="io.github.gd32assistant.FirmwareSizeAnalyzerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

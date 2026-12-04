@@ -36,7 +36,7 @@ class Gd32ProjectGenerator : CLionProjectGenerator<ProjectConfig>() {
     override fun getName(): String = "GD32"
 
     override fun getDescription(): String =
-        "使用内置 GD32F303CCT6 模板创建 CMake 交叉编译工程（Arm GNU Toolchain + Ninja）。"
+        "使用内置 GD32F303 系列模板创建 CMake 交叉编译工程（Arm GNU Toolchain + Ninja）。"
 
     override fun getLogo(): Icon = Gd32Icons.ProjectType
 

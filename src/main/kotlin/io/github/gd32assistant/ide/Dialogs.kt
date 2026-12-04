@@ -65,7 +65,7 @@ class FlashConfirmDialog(
     private val text = summaryLines.joinToString("\n")
 
     init {
-        title = "确认烧录 GD32F303CCT6"
+        title = "确认烧录 GD32 固件"
         setOKButtonText("烧录并校验")
         setCancelButtonText("取消")
         init()

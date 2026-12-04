@@ -22,11 +22,16 @@ class DeviceRepository(private val devices: Map<String, DeviceDefinition>) {
         const val RESOURCE_PATH = "/devices/gd32f303cct6.json"
 
         fun fromResources(): DeviceRepository {
-            val stream = DeviceRepository::class.java.getResourceAsStream(RESOURCE_PATH)
-                ?: throw IllegalStateException("插件资源缺失：$RESOURCE_PATH")
-            val text = stream.use { it.readBytes().toString(Charsets.UTF_8) }
-            val device = parseDevice(text)
-            return DeviceRepository(listOf(device).associateBy { it.id })
+            fun resource(path: String): String = DeviceRepository::class.java.getResourceAsStream(path)
+                ?.use { it.readBytes().toString(Charsets.UTF_8) }
+                ?: throw IllegalStateException("插件资源缺失：$path")
+            val ids = JsonParser.parseString(resource("/devices/index.json")).asJsonArray.map { it.asString }
+            require(ids.isNotEmpty() && ids.distinct().size == ids.size) { "设备索引为空或重复" }
+            val definitions = ids.map { id ->
+                require(id.matches(Regex("[a-z0-9]+"))) { "设备 id 不合法：$id" }
+                parseDevice(resource("/devices/$id.json")).also { require(it.id == id) }
+            }
+            return DeviceRepository(definitions.associateBy { it.id })
         }
 
         /**

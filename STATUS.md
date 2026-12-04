@@ -1,3 +1,11 @@
+# 2.0.3 芯片选择（2026-12-04）
+
+支持六种 F303 型号，修复两个创建入口与容量/布局投影，整理新建页面；完整集成 169 项全部通过，Verifier Compatible，最终 ZIP 沙箱加载成功。真实 GUI 点击和硬件项 NOT_RUN。见 [本轮报告](docs/review-20261204/CHIPS.md)。
+
+交付：`/home/hhlong/code/gd32/deliverables/gd32-assistant-2.0.3.zip`；SHA-256 `b2d088b640b559d9fc11dedeaf3ab8e68151e5cf1de183bb2ecaec86d624a518`。旧版本产物已清理，以下为历史记录。
+
+---
+
 # 2.0.2 工具配置修复（2026-12-04）
 
 根据用户截图修复首次工具配置体验、检查当前草稿与 Apply 后任务状态刷新；本机工具路径已补齐，需 IDE 重新加载。完整集成 165 项全部通过，Verifier Compatible。交付 `build/distributions/gd32-assistant-2.0.2.zip`；SHA-256 `3ea50507bd01c0711503bffb116aad46fda0b437c78d293ae2bbd251fe5d71aa`。详见 [截图问题说明](docs/review-20261204/SETUP-FIX.md)。

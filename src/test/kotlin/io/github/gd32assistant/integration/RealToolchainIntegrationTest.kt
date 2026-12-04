@@ -96,6 +96,30 @@ class RealToolchainIntegrationTest {
     }
 
     @Test
+    fun `every bundled chip builds with its own memory layout and both probes parse`() {
+        for (device in io.github.gd32assistant.domain.DeviceRepository.fromResources().all()) {
+            for (probe in ProbeId.entries) {
+                val config = Fixtures.config(probe = probe).copy(deviceId = device.id)
+                val projectRoot = generator.generate(ProjectGenerator.Request(
+                    "${device.id} ${probe.id}", workRoot, config, tools,
+                )).projectRoot
+                val check = coordinatorFor(projectRoot).runCheck(projectRoot, Profile.DEBUG, tools)
+                assertEquals("${device.id}/${probe.id}: ${check.message}", Outcome.SUCCESS, check.finalOutcome)
+                val elf = Path.of(planner.artifacts(projectRoot, Profile.DEBUG).elf)
+                val size = FirmwareSizeAnalyzer().analyze(elf, tools, device).report ?: error("no size report")
+                assertEquals(device.flashBytes, size.flashTotal)
+                assertEquals(device.ramBytes, size.ramTotal)
+                val bin = Files.readAllBytes(Path.of(planner.artifacts(projectRoot, Profile.DEBUG).bin))
+                val sp = java.nio.ByteBuffer.wrap(bin).order(java.nio.ByteOrder.LITTLE_ENDIAN).int.toLong() and 0xffffffffL
+                assertEquals("initial SP for ${device.id}", device.ramEndExclusive, sp)
+                val cfg = Files.readString(projectRoot.resolve("openocd/gd32f303cc.cfg"))
+                assertTrue(cfg.contains("set FLASH_SIZE 0x${device.flashBytes.toString(16)}"))
+                assertEquals(device.id, (ProjectConfigStore().load(projectRoot) as ProjectConfigStore.LoadResult.Success).config.deviceId)
+            }
+        }
+    }
+
+    @Test
     fun `debug build then board-less check with both CTest entries`() {
         val projectRoot = generate("调试 构建")
         val coordinator = coordinatorFor(projectRoot)
