@@ -58,7 +58,7 @@ io.github.gd32assistant.clion:2.0.1 against CL-262.12573.54
 2026-12-04T12:22:08 [main] INFO  verification - Finished 1 of 1 verifications (in 3.4 s): CL-262.12573.54 against io.github.gd32assistant.clion:2.0.1: Compatible. 5 usages of deprecated API. 8 usages of experimental API
 2026-12-04T12:22:08 [main] INFO  c.j.p.PluginVerifierMain - Started printing results (CheckPluginResultPrinter)
 Plugin io.github.gd32assistant.clion:2.0.1 against CL-262.12573.54: Compatible. 5 usages of deprecated API. 8 usages of experimental API
-Deprecated API usages (5): 
+Deprecated API usages (5):
     #Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isDoNotActivateOnStart() is overridden
         Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isDoNotActivateOnStart() : boolean is overridden in class io.github.gd32assistant.ide.Gd32ToolWindowFactory
     #Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isDoNotActivateOnStart() invocation
@@ -69,7 +69,7 @@ Deprecated API usages (5):
         Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isApplicable(com.intellij.openapi.project.Project arg0) : boolean is invoked in io.github.gd32assistant.ide.Gd32ToolWindowFactory.isApplicable(Project) : boolean
     #Deprecated method com.intellij.platform.ProjectGeneratorPeer.getComponent() is overridden
         Deprecated method com.intellij.platform.ProjectGeneratorPeer.getComponent() : javax.swing.JComponent is overridden in class io.github.gd32assistant.wizard.Gd32WizardPeer
-Experimental API usages (8): 
+Experimental API usages (8):
     #Experimental API method com.intellij.openapi.wm.ToolWindowFactory.manage(ToolWindow, ToolWindowManager, Continuation) is overridden
         Experimental API method com.intellij.openapi.wm.ToolWindowFactory.manage(com.intellij.openapi.wm.ToolWindow arg0, com.intellij.openapi.wm.ToolWindowManager arg1, kotlin.coroutines.Continuation arg2) : java.lang.Object is overridden in class io.github.gd32assistant.ide.Gd32ToolWindowFactory. This method can be changed in a future release leading to incompatibilities
     #Experimental API method com.intellij.openapi.wm.ToolWindowFactory.manage(ToolWindow, ToolWindowManager, Continuation) invocation
