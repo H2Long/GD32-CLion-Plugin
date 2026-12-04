@@ -1,0 +1,6 @@
+Installation home directory: file:////home/hhlong/.local/share/JetBrains/Toolbox/apps/clion
+System directory: file:////home/hhlong/code/gd32/clion-plugin/.intellijPlatform/review-2.0.2/system
+Config directory: file:////home/hhlong/code/gd32/clion-plugin/.intellijPlatform/review-2.0.2/config
+Log directory: file:////home/hhlong/code/gd32/clion-plugin/.intellijPlatform/review-2.0.2/log
+Debug | ByteBufferAsyncProcessor  | 28:DefaultDispatcher-worker-9 | PAUSE ('Socket not connected') :: {id = FrontendToBackend/Sender, state = 'Initialized'}
+Debug | Server                    | 86:FrontendToBackend | FrontendToBackend: listening /127.0.0.1:43437

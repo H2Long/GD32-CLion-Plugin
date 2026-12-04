@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.ProjectConfigStoreTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:32:31.680Z" hostname="Hua" time="0.003">
+  <properties/>
+  <testcase name="round trip keeps only portable values" classname="io.github.gd32assistant.ProjectConfigStoreTest" time="0.0"/>
+  <testcase name="unknown schema is reported" classname="io.github.gd32assistant.ProjectConfigStoreTest" time="0.001"/>
+  <testcase name="missing marker is reported as missing" classname="io.github.gd32assistant.ProjectConfigStoreTest" time="0.0"/>
+  <testcase name="detector recognises a generated project marker" classname="io.github.gd32assistant.ProjectConfigStoreTest" time="0.001"/>
+  <testcase name="plain cmake directory is not claimed" classname="io.github.gd32assistant.ProjectConfigStoreTest" time="0.0"/>
+  <testcase name="missing template files corrupts detection" classname="io.github.gd32assistant.ProjectConfigStoreTest" time="0.001"/>
+  <testcase name="invalid clock is reported" classname="io.github.gd32assistant.ProjectConfigStoreTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

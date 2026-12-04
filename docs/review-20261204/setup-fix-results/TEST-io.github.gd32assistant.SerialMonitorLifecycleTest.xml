@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.SerialMonitorLifecycleTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:32:31.722Z" hostname="Hua" time="1.654">
+  <properties/>
+  <testcase name="rapid reopen preserves distinct logs and earlier contents" classname="io.github.gd32assistant.SerialMonitorLifecycleTest" time="0.087"/>
+  <testcase name="drain bounds each display batch and retains the rest in order" classname="io.github.gd32assistant.SerialMonitorLifecycleTest" time="0.023"/>
+  <testcase name="hex data retains every byte when utf8 characters span reads" classname="io.github.gd32assistant.SerialMonitorLifecycleTest" time="0.021"/>
+  <testcase name="disposed monitor cannot acquire another port" classname="io.github.gd32assistant.SerialMonitorLifecycleTest" time="0.0"/>
+  <testcase name="old reader cannot close a newly opened session" classname="io.github.gd32assistant.SerialMonitorLifecycleTest" time="1.523"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

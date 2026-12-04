@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.DeviceRepositoryTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:32:31.640Z" hostname="Hua" time="0.003">
+  <properties/>
+  <testcase name="unaligned stack budget is rejected" classname="io.github.gd32assistant.DeviceRepositoryTest" time="0.0"/>
+  <testcase name="broken json is rejected" classname="io.github.gd32assistant.DeviceRepositoryTest" time="0.0"/>
+  <testcase name="invalid capacities are rejected with the exact field" classname="io.github.gd32assistant.DeviceRepositoryTest" time="0.001"/>
+  <testcase name="openocd flash size must match the declared flash size" classname="io.github.gd32assistant.DeviceRepositoryTest" time="0.0"/>
+  <testcase name="unknown chip is rejected instead of falling back" classname="io.github.gd32assistant.DeviceRepositoryTest" time="0.0"/>
+  <testcase name="missing provenance is rejected" classname="io.github.gd32assistant.DeviceRepositoryTest" time="0.0"/>
+  <testcase name="bundled device matches the contract facts" classname="io.github.gd32assistant.DeviceRepositoryTest" time="0.001"/>
+  <testcase name="unknown default clock is rejected" classname="io.github.gd32assistant.DeviceRepositoryTest" time="0.0"/>
+  <testcase name="unknown schema version is rejected with the field name" classname="io.github.gd32assistant.DeviceRepositoryTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

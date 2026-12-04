@@ -4,6 +4,7 @@ import com.intellij.openapi.Disposable
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.options.Configurable
 import com.intellij.openapi.options.ConfigurationException
+import com.intellij.openapi.project.ProjectManager
 import com.intellij.ui.components.JBLabel
 import com.intellij.ui.components.JBScrollPane
 import com.intellij.ui.components.JBTextArea
@@ -18,6 +19,7 @@ import io.github.gd32assistant.tools.EnvironmentReportRenderer
 import io.github.gd32assistant.tools.ToolDetector
 import io.github.gd32assistant.tools.ToolchainSettings
 import io.github.gd32assistant.tools.ToolchainSnapshot
+import io.github.gd32assistant.state.Gd32ProjectService
 import java.awt.BorderLayout
 import java.awt.Font
 import java.util.concurrent.atomic.AtomicBoolean
@@ -49,6 +51,10 @@ class Gd32SettingsConfigurable : Configurable {
             throw ConfigurationException(issues.joinToString("\n") { it.toString() }, "工具设置无效")
         }
         ToolchainSettings.getInstance().update(current.snapshot())
+        // Apply takes effect in already-open project task trees, without requiring a restart.
+        ProjectManager.getInstance().openProjects.filterNot { it.isDisposed }.forEach {
+            Gd32ProjectService.getInstance(it).refresh()
+        }
     }
 
     override fun reset() {
@@ -86,7 +92,8 @@ class ToolchainSettingsPanel : Disposable {
     private val summaryLabel = JBLabel(" ")
     private val checking = AtomicBoolean(false)
     private val cancelCheck = AtomicBoolean(false)
-    private val checkButton = JButton("检查环境")
+    private val disposed = AtomicBoolean(false)
+    private val checkButton = JButton("检查当前配置")
     private val cancelButton = JButton("取消检查").apply { isEnabled = false }
     private val detectButton = JButton("自动检测建议")
     private val root = JPanel(BorderLayout())
@@ -119,6 +126,8 @@ class ToolchainSettingsPanel : Disposable {
         center.add(JBScrollPane(resultArea), BorderLayout.CENTER)
         root.add(center, BorderLayout.CENTER)
         reset()
+        val saved = ToolchainSettings.getInstance().snapshot()
+        if (saved == ToolchainSnapshot()) autoDetect()
     }
 
     fun component(): JComponent = root
@@ -165,6 +174,7 @@ class ToolchainSettingsPanel : Disposable {
         ApplicationManager.getApplication().executeOnPooledThread {
             val suggestion = runCatching { AutoDetect.suggest() }.getOrNull()
             SwingUtilities.invokeLater {
+                if (disposed.get()) return@invokeLater
                 detectButton.isEnabled = true
                 if (suggestion == null) {
                     summaryLabel.text = "自动检测失败"
@@ -186,7 +196,7 @@ class ToolchainSettingsPanel : Disposable {
                 fill(gdb, suggestion.armGdbExecutable)
                 fill(openocd, suggestion.openocdExecutable)
                 fill(openocdScripts, suggestion.openocdScripts)
-                summaryLabel.text = "已填入 $filled 个空字段（不覆盖已有值）"
+                summaryLabel.text = "已填入 $filled 个空字段；检查后点击 Apply 保存"
             }
         }
     }
@@ -197,8 +207,8 @@ class ToolchainSettingsPanel : Disposable {
         checkButton.isEnabled = false
         cancelButton.isEnabled = true
         summaryLabel.text = "检查中…"
-        resultArea.text = "正在检查已保存的工具设置（不是未 Apply 的修改）…\n"
-        val tools = ToolchainSettings.getInstance().snapshot()
+        resultArea.text = "正在检查当前表单配置（不保存；点击 Apply 才生效）…\n"
+        val tools = snapshot()
         ApplicationManager.getApplication().executeOnPooledThread {
             val report: EnvironmentReport = runCatching {
                 ToolDetector(DefaultProcessRunner()).detect(tools) { cancelCheck.get() }
@@ -218,6 +228,7 @@ class ToolchainSettingsPanel : Disposable {
                 )
             }
             SwingUtilities.invokeLater {
+                if (disposed.get()) return@invokeLater
                 checking.set(false)
                 checkButton.isEnabled = true
                 cancelButton.isEnabled = false
@@ -228,6 +239,7 @@ class ToolchainSettingsPanel : Disposable {
     }
 
     override fun dispose() {
+        disposed.set(true)
         cancelCheck.set(true)
     }
 }

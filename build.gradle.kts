@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "io.github.gd32assistant"
-version = "2.0.1"
+version = "2.0.2"
 
 // Build against a locally installed CLion when GD32_CLION_HOME is set, otherwise resolve
 // CLion 2026.2.2 from the IntelliJ repositories. No personal absolute paths are stored here.

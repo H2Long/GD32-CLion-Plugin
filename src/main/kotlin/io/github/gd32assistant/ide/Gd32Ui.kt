@@ -3,6 +3,8 @@ package io.github.gd32assistant.ide
 import com.intellij.icons.AllIcons
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.Messages
+import com.intellij.openapi.options.ShowSettingsUtil
+import io.github.gd32assistant.state.Gd32ProjectService
 import com.intellij.ui.JBColor
 import com.intellij.ui.components.JBLabel
 import com.intellij.util.ui.JBUI
@@ -81,6 +83,15 @@ object Gd32Ui {
     fun statusColor(): java.awt.Color = JBColor.namedColor("Label.infoForeground", JBColor.GRAY)
 
     fun showDisabled(project: Project, reason: String) {
+        if (reason.contains("全局工具设置") || reason.startsWith("未配置") || reason.startsWith("未找到 CTest")) {
+            if (Messages.showYesNoDialog(project,
+                    "$reason\n\n打开工具设置后可自动检测本机工具，检查当前配置并点击 Apply。",
+                    "配置 GD32 开发工具", "打开工具设置…", "取消", Messages.getInformationIcon()) == Messages.YES) {
+                ShowSettingsUtil.getInstance().showSettingsDialog(project, Gd32SettingsConfigurable::class.java)
+                Gd32ProjectService.getInstance(project).refresh()
+            }
+            return
+        }
         Messages.showInfoMessage(project, reason, "任务暂不可用")
     }
 

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.TaskCoordinatorTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:32:35.529Z" hostname="Hua" time="0.021">
+  <properties/>
+  <testcase name="cancelled task does not leak busy state" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.003"/>
+  <testcase name="flash aborts when the elf changed after confirmation" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.001"/>
+  <testcase name="unknown task id is rejected by the registry" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.0"/>
+  <testcase name="confirmation holds the task gate and a second mutation is rejected" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.003"/>
+  <testcase name="cancelled flash confirmation is cancelled and never writes" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.004"/>
+  <testcase name="sub-step success never produces an early terminal event" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.001"/>
+  <testcase name="stale elf is not presented as a new build result" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.001"/>
+  <testcase name="external cancellation reaches an executing process" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.001"/>
+  <testcase name="external cancellation before execution starts no commands" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.0"/>
+  <testcase name="configure failure stops the build step" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.0"/>
+  <testcase name="log directory is created for a task" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.001"/>
+  <testcase name="external cancellation between steps does not start a build" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.0"/>
+  <testcase name="configure succeeds without requiring an elf" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.001"/>
+  <testcase name="build succeeds and reports the freshly built elf" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.0"/>
+  <testcase name="cancelled process ends the pipeline with cancelled" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.001"/>
+  <testcase name="clean without a managed cache is skipped not failed" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.0"/>
+  <testcase name="flash runs only after confirmation and finishes once" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.001"/>
+  <testcase name="state transitions are reported to the listener" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.001"/>
+  <testcase name="repeated tasks are allowed after completion" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.0"/>
+  <testcase name="success without an elf is a failure for firmware tasks" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.001"/>
+  <testcase name="clean with a cache runs cmake clean and does not build" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.0"/>
+  <testcase name="check without openocd skips only the openocd step" classname="io.github.gd32assistant.TaskCoordinatorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

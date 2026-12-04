@@ -1,3 +1,9 @@
+# 2.0.2 验证补充
+
+`test -Pgd32Integration=true buildPlugin verifyPlugin --offline`：PASS；165 tests，0 failures/errors，0 skipped。配置页完整 GUI 点击与真机仍 NOT_RUN；[证据与边界](docs/review-20261204/SETUP-FIX.md)。
+
+---
+
 # 2.0.1 本轮验证（2026-12-04）
 
 - 默认模式：165 tests，0 failures/errors，10 skipped。

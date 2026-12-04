@@ -1,0 +1,453 @@
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :initializeIntellijPlatformPlugin
+> Task :patchPluginXml
+> Task :processResources
+> Task :generateManifest
+> Task :processTestResources
+
+> Task :compileKotlin
+w: file:///home/hhlong/code/gd32/clion-plugin/src/main/kotlin/io/github/gd32assistant/ide/Gd32Ui.kt:114:9 'when' is exhaustive so 'else' is redundant here.
+
+> Task :compileJava NO-SOURCE
+> Task :classes
+> Task :jar
+> Task :composedJar
+> Task :prepareTestSandbox
+> Task :prepareTest
+> Task :prepareSandbox
+> Task :buildSearchableOptions SKIPPED
+> Task :prepareJarSearchableOptions SKIPPED
+> Task :jarSearchableOptions SKIPPED
+> Task :buildPlugin
+
+> Task :compileTestKotlin
+w: file:///home/hhlong/code/gd32/clion-plugin/src/test/kotlin/io/github/gd32assistant/SerialMonitorTest.kt:163:13 Unused return value of 'runCatching'.
+w: file:///home/hhlong/code/gd32/clion-plugin/src/test/kotlin/io/github/gd32assistant/SerialMonitorTest.kt:164:13 Unused return value of 'runCatching'.
+w: file:///home/hhlong/code/gd32/clion-plugin/src/test/kotlin/io/github/gd32assistant/SerialMonitorTest.kt:258:13 Unused return value of 'runCatching'.
+w: file:///home/hhlong/code/gd32/clion-plugin/src/test/kotlin/io/github/gd32assistant/SerialMonitorTest.kt:259:13 Unused return value of 'runCatching'.
+w: file:///home/hhlong/code/gd32/clion-plugin/src/test/kotlin/io/github/gd32assistant/SerialMonitorTest.kt:260:13 Unused return value of 'runCatching'.
+w: file:///home/hhlong/code/gd32/clion-plugin/src/test/kotlin/io/github/gd32assistant/SerialMonitorTest.kt:264:13 Unused return value of 'runCatching'.
+
+> Task :verifyPlugin
+Starting the IntelliJ Plugin Verifier 1.411
+2026-12-04T12:32:24 [main] INFO  c.j.p.options.OptionsParser - The verification directory /home/hhlong/code/gd32/clion-plugin/build/reports/pluginVerifier is being deleted because it is not empty.
+Verification reports directory: /home/hhlong/code/gd32/clion-plugin/build/reports/pluginVerifier
+2026-12-04T12:32:25 [main] INFO  verification - Reading IDE /home/hhlong/.gradle/caches/9.8.1/transforms/89f8af5a7c54398e8a100cdf93df9def/transformed/extracted
+2026-12-04T12:32:25 [main] INFO  c.j.p.options.OptionsParser - Reading IDE from /home/hhlong/.gradle/caches/9.8.1/transforms/89f8af5a7c54398e8a100cdf93df9def/transformed/extracted
+2026-12-04T12:32:25 [main] WARN  c.j.p.s.i.r.ValidatingLayoutComponentsProvider - Layout component 'com.intellij' has some nonexistent 'classPath' elements: 'lib/intellij.clion.main.jar'
+Layout component 'intellij.clouds.docker.agent' has some nonexistent 'classPath' elements: 'plugins/clouds-docker-impl/lib/modules/intellij.clouds.docker.agent.jar'
+Layout component 'intellij.clouds.docker.dependencies' has some nonexistent 'classPath' elements: 'plugins/clouds-docker-impl/lib/modules/intellij.clouds.docker.dependencies.jar'
+Layout component 'intellij.clouds.docker.devcontainers.cli' has some nonexistent 'classPath' elements: 'plugins/clouds-docker-gateway/lib/modules/intellij.clouds.docker.devcontainers.cli.jar'
+Layout component 'intellij.cmake.psi' has some nonexistent 'classPath' elements: 'plugins/cmake/lib/modules/intellij.cmake.psi.jar'
+Layout component 'intellij.driver.client' has some nonexistent 'classPath' elements: 'plugins/performanceTesting/lib/modules/intellij.driver.client.jar'
+Layout component 'intellij.driver.impl' has some nonexistent 'classPath' elements: 'plugins/performanceTesting/lib/modules/intellij.driver.impl.jar'
+Layout component 'intellij.driver.model' has some nonexistent 'classPath' elements: 'plugins/performanceTesting/lib/modules/intellij.driver.model.jar'
+Layout component 'intellij.grazie.core' has some nonexistent 'classPath' elements: 'plugins/grazie/lib/modules/intellij.grazie.core.jar'
+Layout component 'intellij.json' has some nonexistent 'classPath' elements: 'plugins/json/lib/modules/intellij.json.jar'
+Layout component 'intellij.json.syntax' has some nonexistent 'classPath' elements: 'plugins/json/lib/modules/intellij.json.syntax.jar'
+Layout component 'intellij.libraries.ai.grazie.spell.gec.engine.local' has some nonexistent 'classPath' elements: 'plugins/grazie/lib/modules/intellij.libraries.ai.grazie.spell.gec.engine.local.jar'
+Layout component 'intellij.libraries.assertj.core' has some nonexistent 'classPath' elements: 'plugins/featuresTrainer/lib/modules/intellij.libraries.assertj.core.jar'
+Layout component 'intellij.libraries.assertj.core' has some nonexistent 'classPath' elements: 'plugins/performanceTesting/lib/modules/intellij.libraries.assertj.core.jar'
+Layout component 'intellij.libraries.groovy' has some nonexistent 'classPath' elements: 'plugins/groovy-scripting/lib/modules/intellij.libraries.groovy.jar'
+Layout component 'intellij.libraries.groovy.jsr223' has some nonexistent 'classPath' elements: 'plugins/groovy-scripting/lib/modules/intellij.libraries.groovy.jsr223.jar'
+Layout component 'intellij.libraries.ivy' has some nonexistent 'classPath' elements: 'plugins/groovy-scripting/lib/modules/intellij.libraries.ivy.jar'
+Layout component 'intellij.libraries.maven.resolver.provider' has some nonexistent 'classPath' elements: 'plugins/java-aetherDependencyResolver-plugin/lib/modules/intellij.libraries.maven.resolver.provider.jar'
+Layout component 'intellij.libraries.plexus.utils' has some nonexistent 'classPath' elements: 'plugins/java-aetherDependencyResolver-plugin/lib/modules/intellij.libraries.plexus.utils.jar'
+Layout component 'intellij.markdown' has some nonexistent 'classPath' elements: 'plugins/markdown/lib/modules/intellij.markdown.jar'
+Layout component 'intellij.platform.commercial.license' has some nonexistent 'classPath' elements: 'lib/intellij.platform.commercial.license.jar'
+Layout component 'intellij.platform.commercial.verifier' has some nonexistent 'classPath' elements: 'plugins/webDeployment/lib/modules/intellij.platform.commercial.verifier.jar'
+Layout component 'intellij.platform.commercial.verifier' has some nonexistent 'classPath' elements: 'plugins/DatabaseTools/lib/modules/intellij.platform.commercial.verifier.jar'
+Layout component 'intellij.platform.commercial.verifier' has some nonexistent 'classPath' elements: 'plugins/uml/lib/modules/intellij.platform.commercial.verifier.jar'
+Layout component 'intellij.rustrover.common' has some nonexistent 'classPath' elements: 'plugins/intellij-rust/lib/modules/intellij.rustrover.common.jar'
+Layout component 'intellij.sh.core' has some nonexistent 'classPath' elements: 'plugins/sh-plugin/lib/modules/intellij.sh.core.jar'
+Layout component 'intellij.toml.core' has some nonexistent 'classPath' elements: 'plugins/toml/lib/modules/intellij.toml.core.jar'
+Layout component 'intellij.vcs.github' has some nonexistent 'classPath' elements: 'plugins/vcs-github/lib/modules/intellij.vcs.github.jar'
+Layout component 'intellij.vcs.gitlab' has some nonexistent 'classPath' elements: 'plugins/vcs-gitlab/lib/modules/intellij.vcs.gitlab.jar'
+Layout component 'intellij.yaml' has some nonexistent 'classPath' elements: 'plugins/yaml/lib/modules/intellij.yaml.jar'
+2026-12-04T12:32:25 [main] INFO  verification - Reading plugin to check from /home/hhlong/code/gd32/clion-plugin/build/distributions/gd32-assistant-2.0.2.zip
+2026-12-04T12:32:25 [main] INFO  verification - Task check-plugin parameters:
+Scheduled verifications (1):
+io.github.gd32assistant.clion:2.0.2 against CL-262.12573.54
+
+2026-12-04T12:32:29 [main] INFO  verification - Finished 1 of 1 verifications (in 3.3 s): CL-262.12573.54 against io.github.gd32assistant.clion:2.0.2: Compatible. 5 usages of deprecated API. 8 usages of experimental API
+2026-12-04T12:32:29 [main] INFO  c.j.p.PluginVerifierMain - Started printing results (CheckPluginResultPrinter)
+Plugin io.github.gd32assistant.clion:2.0.2 against CL-262.12573.54: Compatible. 5 usages of deprecated API. 8 usages of experimental API
+Deprecated API usages (5):
+    #Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isDoNotActivateOnStart() is overridden
+        Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isDoNotActivateOnStart() : boolean is overridden in class io.github.gd32assistant.ide.Gd32ToolWindowFactory
+    #Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isDoNotActivateOnStart() invocation
+        Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isDoNotActivateOnStart() : boolean is invoked in io.github.gd32assistant.ide.Gd32ToolWindowFactory.isDoNotActivateOnStart() : boolean
+    #Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isApplicable(Project) is overridden
+        Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isApplicable(com.intellij.openapi.project.Project arg0) : boolean is overridden in class io.github.gd32assistant.ide.Gd32ToolWindowFactory
+    #Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isApplicable(Project) invocation
+        Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isApplicable(com.intellij.openapi.project.Project arg0) : boolean is invoked in io.github.gd32assistant.ide.Gd32ToolWindowFactory.isApplicable(Project) : boolean
+    #Deprecated method com.intellij.platform.ProjectGeneratorPeer.getComponent() is overridden
+        Deprecated method com.intellij.platform.ProjectGeneratorPeer.getComponent() : javax.swing.JComponent is overridden in class io.github.gd32assistant.wizard.Gd32WizardPeer
+Experimental API usages (8):
+    #Experimental API method com.intellij.openapi.wm.ToolWindowFactory.manage(ToolWindow, ToolWindowManager, Continuation) is overridden
+        Experimental API method com.intellij.openapi.wm.ToolWindowFactory.manage(com.intellij.openapi.wm.ToolWindow arg0, com.intellij.openapi.wm.ToolWindowManager arg1, kotlin.coroutines.Continuation arg2) : java.lang.Object is overridden in class io.github.gd32assistant.ide.Gd32ToolWindowFactory. This method can be changed in a future release leading to incompatibilities
+    #Experimental API method com.intellij.openapi.wm.ToolWindowFactory.manage(ToolWindow, ToolWindowManager, Continuation) invocation
+        Experimental API method com.intellij.openapi.wm.ToolWindowFactory.manage(com.intellij.openapi.wm.ToolWindow arg0, com.intellij.openapi.wm.ToolWindowManager arg1, kotlin.coroutines.Continuation arg2) : java.lang.Object is invoked in io.github.gd32assistant.ide.Gd32ToolWindowFactory.manage(ToolWindow, ToolWindowManager, Continuation) : Object. This method can be changed in a future release leading to incompatibilities
+    #Experimental API class com.intellij.openapi.application.WriteIntentReadAction reference
+        Experimental API class com.intellij.openapi.application.WriteIntentReadAction is referenced in io.github.gd32assistant.state.Gd32ProjectService.coordinator$lambda$0$0() : void. This class can be changed in a future release leading to incompatibilities
+    #Experimental API method com.intellij.openapi.wm.ToolWindowFactory.getIcon() is overridden
+        Experimental API method com.intellij.openapi.wm.ToolWindowFactory.getIcon() : javax.swing.Icon is overridden in class io.github.gd32assistant.ide.Gd32ToolWindowFactory. This method can be changed in a future release leading to incompatibilities
+    #Experimental API method com.intellij.openapi.wm.ToolWindowFactory.getAnchor() invocation
+        Experimental API method com.intellij.openapi.wm.ToolWindowFactory.getAnchor() : com.intellij.openapi.wm.ToolWindowAnchor is invoked in io.github.gd32assistant.ide.Gd32ToolWindowFactory.getAnchor() : ToolWindowAnchor. This method can be changed in a future release leading to incompatibilities
+    #Experimental API method com.intellij.openapi.wm.ToolWindowFactory.getIcon() invocation
+        Experimental API method com.intellij.openapi.wm.ToolWindowFactory.getIcon() : javax.swing.Icon is invoked in io.github.gd32assistant.ide.Gd32ToolWindowFactory.getIcon() : Icon. This method can be changed in a future release leading to incompatibilities
+    #Experimental API method com.intellij.openapi.application.WriteIntentReadAction.run(Runnable) invocation
+        Experimental API method com.intellij.openapi.application.WriteIntentReadAction.run(java.lang.Runnable arg0) : void is invoked in io.github.gd32assistant.state.Gd32ProjectService.coordinator$lambda$0$0() : void. This method can be changed in a future release leading to incompatibilities
+    #Experimental API method com.intellij.openapi.wm.ToolWindowFactory.getAnchor() is overridden
+        Experimental API method com.intellij.openapi.wm.ToolWindowFactory.getAnchor() : com.intellij.openapi.wm.ToolWindowAnchor is overridden in class io.github.gd32assistant.ide.Gd32ToolWindowFactory. This method can be changed in a future release leading to incompatibilities
+Dynamic Plugin Eligibility:
+    Plugin can probably be enabled or disabled without IDE restart
+
+2026-12-04T12:32:29 [main] INFO  c.j.p.PluginVerifierMain - Finished printing results in 43ms
+2026-12-04T12:32:29 [main] INFO  verification - Total time spent downloading plugins and their dependencies: 0 ms
+2026-12-04T12:32:29 [main] INFO  verification - Total amount of plugins and dependencies downloaded: 0 B
+2026-12-04T12:32:29 [main] INFO  verification - Total amount of space used for plugins and dependencies: 0 B
+2026-12-04T12:32:29 [main] INFO  verification - PluginDetailsCache statistics: hits=12, misses=7, failures=0, evictions=0, total=19, hit-rate=63.2%
+2026-12-04T12:32:29 [main] INFO  verification - Verification reports for io.github.gd32assistant.clion:2.0.2 saved to /home/hhlong/code/gd32/clion-plugin/build/reports/pluginVerifier/CL-262.12573.54
+2026-12-04T12:32:29 [main] INFO  verification - Total time spent in plugin verification: 3 s 554 ms
+
+> Task :compileTestJava NO-SOURCE
+> Task :testClasses
+> Task :instrumentTestCode SKIPPED
+
+> Task :test
+
+CommandPlannerTest > flash without openocd is rejected before any process runs PASSED
+
+CommandPlannerTest > missing openocd produces a skipped step but keeps the firmware check PASSED
+
+CommandPlannerTest > missing build tools are reported with all fields PASSED
+
+CommandPlannerTest > check plan runs configure build ctest and noinit openocd check PASSED
+
+CommandPlannerTest > release plan uses an independent binary directory PASSED
+
+CommandPlannerTest > build plan uses the managed presets and no hardware effect PASSED
+
+CommandPlannerTest > flash plan reconfigures rebuilds and marks the write PASSED
+
+CommandPlannerTest > clock and probe are not embedded in the argv PASSED
+
+CommandPlannerTest > ctest is derived from the CMake installation PASSED
+
+ConfigurationTransactionTest > applies both files and keeps user preset entries PASSED
+
+ConfigurationTransactionTest > external config change is a conflict and writes nothing PASSED
+
+ConfigurationTransactionTest > user preset with the managed name is a conflict PASSED
+
+ConfigurationTransactionTest > failed second write rolls the first file back PASSED
+
+ConfigurationTransactionTest > recovery restores an interrupted transaction PASSED
+
+CreateGd32ProjectUseCaseTest > missing tools do not block generation PASSED
+
+CreateGd32ProjectUseCaseTest > result does not contain machine paths in the marker PASSED
+
+CreateGd32ProjectUseCaseTest > native wizard keeps a classic empty target strict when host prepared is off PASSED
+
+CreateGd32ProjectUseCaseTest > native wizard adds template files to a host prepared directory PASSED
+
+CreateGd32ProjectUseCaseTest > wizard settings reject an unsupported clock device combination PASSED
+
+CreateGd32ProjectUseCaseTest > native wizard refuses a directory with user files and does not touch them PASSED
+
+DebugGuideServiceTest > guide follows the current profile PASSED
+
+DebugGuideServiceTest > missing gdb and openocd are stated explicitly PASSED
+
+DebugGuideServiceTest > guide never claims to start a server or write flash PASSED
+
+DebugGuideServiceTest > guide uses the probe configuration from project settings PASSED
+
+DefaultProcessRunnerTest > missing executable is reported without throwing PASSED
+
+DefaultProcessRunnerTest > timeout is reported as timed out PASSED
+
+DefaultProcessRunnerTest > cancellation terminates only the owned process PASSED
+
+DefaultProcessRunnerTest > captures stdout stderr and exit code PASSED
+
+DefaultProcessRunnerTest > success returns success outcome PASSED
+
+DefaultProcessRunnerTest > argv is passed verbatim without shell interpretation PASSED
+
+DefaultProcessRunnerTest > working directory and environment are honoured PASSED
+
+DefaultProcessRunnerTest > large output is drained without deadlock and the tail is bounded PASSED
+
+DeleteManagedBuildTest > refuses a symlinked managed directory PASSED
+
+DeleteManagedBuildTest > owner marker carries the project root PASSED
+
+DeleteManagedBuildTest > deletes only the selected managed directory and keeps sentinels PASSED
+
+DeleteManagedBuildTest > other profile is untouched when cleaning debug PASSED
+
+DeleteManagedBuildTest > missing directory is skipped PASSED
+
+DeleteManagedBuildTest > v1 tree without marker is owned only when CMakeCache points at the project PASSED
+
+DeviceRepositoryTest > unaligned stack budget is rejected PASSED
+
+DeviceRepositoryTest > broken json is rejected PASSED
+
+DeviceRepositoryTest > invalid capacities are rejected with the exact field PASSED
+
+DeviceRepositoryTest > openocd flash size must match the declared flash size PASSED
+
+DeviceRepositoryTest > unknown chip is rejected instead of falling back PASSED
+
+DeviceRepositoryTest > missing provenance is rejected PASSED
+
+DeviceRepositoryTest > bundled device matches the contract facts PASSED
+
+DeviceRepositoryTest > unknown default clock is rejected PASSED
+
+DeviceRepositoryTest > unknown schema version is rejected with the field name PASSED
+
+FirmwareSizeAnalyzerTest > flash includes data and ram excludes stack reservation PASSED
+
+FirmwareSizeAnalyzerTest > missing elf is reported without running a tool PASSED
+
+FirmwareSizeAnalyzerTest > default size output is accepted too PASSED
+
+FirmwareSizeAnalyzerTest > sections and symbols are parsed PASSED
+
+FlashMonitorOutcomeTest > successful flash opens the monitor PASSED
+
+FlashMonitorOutcomeTest > flash success with monitor failure keeps flash result and reports warning PASSED
+
+FlashMonitorOutcomeTest > failed or cancelled flash never opens the monitor PASSED
+
+FlashMonitorOutcomeTest > backend exception cannot erase a successful flash result PASSED
+
+FlashMonitorOutcomeTest > unconfigured monitor is a warning after flash PASSED
+
+FlashMonitorOutcomeTest > monitor warnings preserve existing pipeline warnings PASSED
+
+JSerialCommTransportTest > opening a missing device fails with a user facing message PASSED
+
+JSerialCommTransportTest > native library loads and enumeration does not throw PASSED
+
+OutputStoreTest > drain returns chunks once and keeps full text bounded PASSED
+
+OutputStoreTest > ring buffer keeps the tail PASSED
+
+OutputStoreTest > scheduling flag coalesces UI flushes PASSED
+
+PathPolicyTest > project names reject separators and template-unsafe characters PASSED
+
+PathPolicyTest > target directory rejects a missing parent PASSED
+
+PathPolicyTest > target directory rejects non-empty directories PASSED
+
+PathPolicyTest > target directory rejects relative paths PASSED
+
+PathPolicyTest > target directory accepts a new directory with spaces and CJK PASSED
+
+PathPolicyTest > tool paths require absolute paths and reject Tcl-breaking characters PASSED
+
+PathPolicyTest > template relative paths reject absolute and traversal forms PASSED
+
+PathPolicyTest > target directory rejects symbolic links PASSED
+
+PathPolicyTest > project names support spaces and CJK PASSED
+
+PresetManagerTest > writing creates a backup once and updates managed entries PASSED
+
+PresetManagerTest > openocd paths are omitted when openocd is not configured PASSED
+
+PresetManagerTest > merge is idempotent PASSED
+
+PresetManagerTest > unsupported schema version is rejected PASSED
+
+PresetManagerTest > conflicting file is not modified PASSED
+
+PresetManagerTest > probe selection is projected into the presets PASSED
+
+PresetManagerTest > existing user entries and unknown fields are preserved PASSED
+
+PresetManagerTest > empty tool paths are not written PASSED
+
+PresetManagerTest > invalid json is rejected PASSED
+
+PresetManagerTest > same name preset without owner marker is a conflict PASSED
+
+PresetManagerTest > new file contains managed presets with owner marker PASSED
+
+ProjectConfigStoreTest > round trip keeps only portable values PASSED
+
+ProjectConfigStoreTest > unknown schema is reported PASSED
+
+ProjectConfigStoreTest > missing marker is reported as missing PASSED
+
+ProjectConfigStoreTest > detector recognises a generated project marker PASSED
+
+ProjectConfigStoreTest > plain cmake directory is not claimed PASSED
+
+ProjectConfigStoreTest > missing template files corrupts detection PASSED
+
+ProjectConfigStoreTest > invalid clock is reported PASSED
+
+ProjectGeneratorTest > project name with spaces and CJK works PASSED
+
+ProjectGeneratorTest > generates a complete project from packaged resources PASSED
+
+ProjectGeneratorTest > non empty target is never touched PASSED
+
+ProjectGeneratorTest > template hardware config is preserved PASSED
+
+ProjectGeneratorTest > generation is refused for an unsupported template id PASSED
+
+ProjectGeneratorTest > existing empty target is replaced atomically PASSED
+
+ProjectGeneratorTest > cancellation leaves no staging or partial project PASSED
+
+SerialCodecTest > utf8 character split across chunks is decoded once PASSED
+
+SerialCodecTest > hex format is uppercase byte pairs PASSED
+
+SerialCodecTest > invalid bytes are replaced not dropped PASSED
+
+SerialMonitorLifecycleTest > rapid reopen preserves distinct logs and earlier contents PASSED
+
+SerialMonitorLifecycleTest > drain bounds each display batch and retains the rest in order PASSED
+
+SerialMonitorLifecycleTest > hex data retains every byte when utf8 characters span reads PASSED
+
+SerialMonitorLifecycleTest > disposed monitor cannot acquire another port PASSED
+
+SerialMonitorLifecycleTest > old reader cannot close a newly opened session PASSED
+
+SerialMonitorTest > opens pty, receives bytes, sends line endings and closes cleanly PASSED
+
+SerialMonitorTest > line endings are exact bytes on the transport PASSED
+
+SerialMonitorTest > device disappearance closes the session PASSED
+
+SerialMonitorTest > same port cannot be opened twice PASSED
+
+SerialWritesTest > empty frame never calls native write PASSED
+
+SerialWritesTest > short writes preserve the complete frame without duplicated bytes PASSED
+
+SerialWritesTest > zero or negative native result is a send failure PASSED
+
+SerialWritesTest > partial failure reports progress instead of pretending success PASSED
+
+TaskAvailabilityTest > size needs a current elf PASSED
+
+TaskAvailabilityTest > effects cover all mutating and hardware tasks PASSED
+
+TaskAvailabilityTest > no gd32 project disables mcu tasks but keeps project entry points PASSED
+
+TaskAvailabilityTest > check requires ctest PASSED
+
+TaskAvailabilityTest > registry has unique ids and sorted groups PASSED
+
+TaskAvailabilityTest > missing build tools produce a specific reason PASSED
+
+TaskAvailabilityTest > monitor is gated behind the feature flag and flash activity PASSED
+
+TaskAvailabilityTest > unknown task id is rejected PASSED
+
+TaskAvailabilityTest > corrupt config disables tasks without guessing a device PASSED
+
+TaskAvailabilityTest > busy project blocks mutations but read-only help stays available PASSED
+
+TaskAvailabilityTest > flash without openocd is disabled PASSED
+
+TaskCoordinatorTest > cancelled task does not leak busy state PASSED
+
+TaskCoordinatorTest > flash aborts when the elf changed after confirmation PASSED
+
+TaskCoordinatorTest > unknown task id is rejected by the registry PASSED
+
+TaskCoordinatorTest > confirmation holds the task gate and a second mutation is rejected PASSED
+
+TaskCoordinatorTest > cancelled flash confirmation is cancelled and never writes PASSED
+
+TaskCoordinatorTest > sub-step success never produces an early terminal event PASSED
+
+TaskCoordinatorTest > stale elf is not presented as a new build result PASSED
+
+TaskCoordinatorTest > external cancellation reaches an executing process PASSED
+
+TaskCoordinatorTest > external cancellation before execution starts no commands PASSED
+
+TaskCoordinatorTest > configure failure stops the build step PASSED
+
+TaskCoordinatorTest > log directory is created for a task PASSED
+
+TaskCoordinatorTest > external cancellation between steps does not start a build PASSED
+
+TaskCoordinatorTest > configure succeeds without requiring an elf PASSED
+
+TaskCoordinatorTest > build succeeds and reports the freshly built elf PASSED
+
+TaskCoordinatorTest > cancelled process ends the pipeline with cancelled PASSED
+
+TaskCoordinatorTest > clean without a managed cache is skipped not failed PASSED
+
+TaskCoordinatorTest > flash runs only after confirmation and finishes once PASSED
+
+TaskCoordinatorTest > state transitions are reported to the listener PASSED
+
+TaskCoordinatorTest > repeated tasks are allowed after completion PASSED
+
+TaskCoordinatorTest > success without an elf is a failure for firmware tasks PASSED
+
+TaskCoordinatorTest > clean with a cache runs cmake clean and does not build PASSED
+
+TaskCoordinatorTest > check without openocd skips only the openocd step PASSED
+
+ToolDetectorTest > missing gdb keeps build but reports debug limitation PASSED
+
+ToolDetectorTest > old cmake is rejected because presets v6 needs 3_25 PASSED
+
+ToolDetectorTest > missing openocd does not block building PASSED
+
+ToolDetectorTest > version comparison handles patch levels PASSED
+
+ToolDetectorTest > missing openocd scripts are reported PASSED
+
+ToolDetectorTest > all tools configured and valid PASSED
+
+ToolDetectorTest > esp32 openocd is a warning with an explanation PASSED
+
+ToolDetectorTest > missing newlib runtime is reported PASSED
+
+ToolDetectorTest > missing executable path never triggers a probe process PASSED
+
+ToolDetectorTest > host gcc is rejected even when the executable name looks right PASSED
+
+RealToolchainIntegrationTest > debug build then board-less check with both CTest entries PASSED
+
+RealToolchainIntegrationTest > configure only succeeds without an elf and clean keeps the other profile PASSED
+
+RealToolchainIntegrationTest > both probes parse their OpenOCD configuration without hardware PASSED
+
+RealToolchainIntegrationTest > all three clock selections build and pass firmware layout PASSED
+
+RealToolchainIntegrationTest > generated project has no reference-checkout paths and vendor bytes are intact PASSED
+
+RealToolchainIntegrationTest > missing openocd still passes firmware checks and is reported as skipped PASSED
+
+RealToolchainIntegrationTest > a syntax error fails the build and a fix succeeds PASSED
+
+RealToolchainIntegrationTest > size analysis matches real elf sections PASSED
+
+RealToolchainIntegrationTest > full clean removes only the selected managed directory and reconfigures PASSED
+
+RealToolchainIntegrationTest > release build uses its own directory PASSED
+
+[Incubating] Problems report is available at: file:///home/hhlong/code/gd32/clion-plugin/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 24s
+14 actionable tasks: 14 executed
