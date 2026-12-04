@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.ProjectGeneratorTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:25:18.785Z" hostname="Hua" time="0.045">
+  <properties/>
+  <testcase name="project name with spaces and CJK works" classname="io.github.gd32assistant.ProjectGeneratorTest" time="0.01"/>
+  <testcase name="generates a complete project from packaged resources" classname="io.github.gd32assistant.ProjectGeneratorTest" time="0.012"/>
+  <testcase name="non empty target is never touched" classname="io.github.gd32assistant.ProjectGeneratorTest" time="0.0"/>
+  <testcase name="template hardware config is preserved" classname="io.github.gd32assistant.ProjectGeneratorTest" time="0.011"/>
+  <testcase name="generation is refused for an unsupported template id" classname="io.github.gd32assistant.ProjectGeneratorTest" time="0.001"/>
+  <testcase name="existing empty target is replaced atomically" classname="io.github.gd32assistant.ProjectGeneratorTest" time="0.01"/>
+  <testcase name="cancellation leaves no staging or partial project" classname="io.github.gd32assistant.ProjectGeneratorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

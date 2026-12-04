@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.ConfigurationTransactionTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:23:52.618Z" hostname="Hua" time="0.031">
+  <properties/>
+  <testcase name="applies both files and keeps user preset entries" classname="io.github.gd32assistant.ConfigurationTransactionTest" time="0.026"/>
+  <testcase name="external config change is a conflict and writes nothing" classname="io.github.gd32assistant.ConfigurationTransactionTest" time="0.001"/>
+  <testcase name="user preset with the managed name is a conflict" classname="io.github.gd32assistant.ConfigurationTransactionTest" time="0.001"/>
+  <testcase name="failed second write rolls the first file back" classname="io.github.gd32assistant.ConfigurationTransactionTest" time="0.001"/>
+  <testcase name="recovery restores an interrupted transaction" classname="io.github.gd32assistant.ConfigurationTransactionTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

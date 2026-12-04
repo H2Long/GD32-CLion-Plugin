@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.CommandPlannerTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:25:17.566Z" hostname="Hua" time="0.019">
+  <properties/>
+  <testcase name="flash without openocd is rejected before any process runs" classname="io.github.gd32assistant.CommandPlannerTest" time="0.006"/>
+  <testcase name="missing openocd produces a skipped step but keeps the firmware check" classname="io.github.gd32assistant.CommandPlannerTest" time="0.004"/>
+  <testcase name="missing build tools are reported with all fields" classname="io.github.gd32assistant.CommandPlannerTest" time="0.003"/>
+  <testcase name="check plan runs configure build ctest and noinit openocd check" classname="io.github.gd32assistant.CommandPlannerTest" time="0.0"/>
+  <testcase name="release plan uses an independent binary directory" classname="io.github.gd32assistant.CommandPlannerTest" time="0.001"/>
+  <testcase name="build plan uses the managed presets and no hardware effect" classname="io.github.gd32assistant.CommandPlannerTest" time="0.0"/>
+  <testcase name="flash plan reconfigures rebuilds and marks the write" classname="io.github.gd32assistant.CommandPlannerTest" time="0.0"/>
+  <testcase name="clock and probe are not embedded in the argv" classname="io.github.gd32assistant.CommandPlannerTest" time="0.0"/>
+  <testcase name="ctest is derived from the CMake installation" classname="io.github.gd32assistant.CommandPlannerTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

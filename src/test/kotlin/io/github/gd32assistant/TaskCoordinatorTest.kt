@@ -294,4 +294,39 @@ class TaskCoordinatorTest {
             assertTrue(e.message!!.contains("unknown task id"))
         }
     }
+
+    @Test
+    fun `external cancellation before execution starts no commands`() {
+        val report = coordinator.run(operation("build"), isCancelled = { true })
+        assertEquals(Outcome.CANCELLED, report.finalOutcome)
+        assertTrue(runner.calls.isEmpty())
+        assertFalse(coordinator.isBusy())
+    }
+
+    @Test
+    fun `external cancellation between steps does not start a build`() {
+        val cancelled = java.util.concurrent.atomic.AtomicBoolean(false)
+        runner.handler = { spec -> cancelled.set(true); runner.success(spec) }
+        val report = coordinator.run(operation("build"), isCancelled = cancelled::get)
+        assertEquals(Outcome.CANCELLED, report.finalOutcome)
+        assertEquals(1, runner.calls.size)
+        assertFalse(coordinator.isBusy())
+    }
+
+    @Test
+    fun `external cancellation reaches an executing process`() {
+        val cancelled = java.util.concurrent.atomic.AtomicBoolean(false)
+        val processRunner = object : io.github.gd32assistant.execution.ProcessRunner {
+            override fun run(spec: io.github.gd32assistant.domain.CommandSpec, logFile: java.nio.file.Path?,
+                             onOutput: ((String) -> Unit)?, isCancelled: () -> Boolean): io.github.gd32assistant.domain.CommandResult {
+                cancelled.set(true)
+                assertTrue("progress indicator cancellation must reach the process watchdog", isCancelled())
+                return runner.cancelled(spec)
+            }
+        }
+        val task = TaskCoordinator(runner = processRunner, logDirectory = project.resolve("logs"))
+        val report = task.run(operation("build"), isCancelled = cancelled::get)
+        assertEquals(Outcome.CANCELLED, report.finalOutcome)
+        assertFalse(task.isBusy())
+    }
 }

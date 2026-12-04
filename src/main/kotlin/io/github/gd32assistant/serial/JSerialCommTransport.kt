@@ -47,11 +47,26 @@ class JSerialCommTransport : SerialTransport {
         }
 
         override fun write(bytes: ByteArray) {
-            port.writeBytes(bytes, bytes.size)
+            SerialWrites.writeFully(bytes) { offset, length -> port.writeBytes(bytes, length, offset) }
         }
 
         override fun close() {
             if (port.isOpen) runCatching { port.closePort() }
+        }
+    }
+}
+
+/** Native drivers may accept only a prefix of a frame, or return -1/0 on failure. */
+internal object SerialWrites {
+    fun writeFully(bytes: ByteArray, write: (offset: Int, length: Int) -> Int) {
+        var offset = 0
+        while (offset < bytes.size) {
+            val remaining = bytes.size - offset
+            val count = write(offset, remaining)
+            if (count <= 0 || count > remaining) {
+                throw IOException("串口写入失败：已发送 $offset/${bytes.size} 字节（驱动返回 $count）")
+            }
+            offset += count
         }
     }
 }

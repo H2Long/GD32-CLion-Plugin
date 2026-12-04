@@ -43,7 +43,7 @@ class SerialMonitor(
     @Volatile
     private var log: BufferedWriter? = null
 
-    private val stopRequested = AtomicBoolean(false)
+    private val disposed = AtomicBoolean(false)
     private val readBytes = AtomicLong(0)
     private val writtenBytes = AtomicLong(0)
     private val dropped = AtomicLong(0)
@@ -63,6 +63,7 @@ class SerialMonitor(
     /** Opens the port. Returns null on success, or a user-facing error message. */
     fun open(settings: SerialSettings): String? {
         synchronized(stateLock) {
+            if (disposed.get()) return "串口监视器已释放，请重新打开工程"
             if (session != null) return "串口监视已经在运行"
             if (!settings.valid) return "串口参数无效：请选择设备并填写正整数波特率"
             if (!SerialPortRegistry.claim(settings.port)) {
@@ -83,16 +84,14 @@ class SerialMonitor(
                 return e.message ?: "无法打开串口"
             }
             session = opened
-            stopRequested.set(false)
             decoder.reset()
             readBytes.set(0)
             writtenBytes.set(0)
             dropped.set(0)
-            val logPath = createLogFile(settings)
-            log = runCatching {
-                Files.createDirectories(logPath.parent)
-                Files.newBufferedWriter(logPath, StandardCharsets.UTF_8)
-            }.getOrNull()
+            val logPath = runCatching { createLogFile(settings) }.getOrNull()
+            log = logPath?.let { path -> runCatching {
+                Files.newBufferedWriter(path, StandardCharsets.UTF_8)
+            }.getOrNull() }
             update(
                 snapshot.copy(
                     state = SerialState.OPEN,
@@ -101,7 +100,7 @@ class SerialMonitor(
                     bytesRead = 0,
                     bytesWritten = 0,
                     droppedChunks = 0,
-                    sessionLogPath = logPath.toString(),
+                    sessionLogPath = logPath?.toString().takeIf { log != null },
                 ),
             )
             reader = Thread({ readLoop(opened) }, "gd32-serial-reader").apply {
@@ -113,16 +112,12 @@ class SerialMonitor(
     }
 
     fun close() {
-        synchronized(stateLock) {
-            stopRequested.set(true)
+        val thread = synchronized(stateLock) {
             val current = session
             session = null
             runCatching { current?.close() }
             val thread = reader
             reader = null
-            if (thread != null && thread !== Thread.currentThread()) {
-                runCatching { thread.join(1500) }
-            }
             runCatching { log?.flush() }
             runCatching { log?.close() }
             log = null
@@ -137,12 +132,17 @@ class SerialMonitor(
                     droppedChunks = dropped.get(),
                 ),
             )
+            thread
+        }
+        // A terminating reader also needs stateLock. Never join it while holding that lock.
+        if (thread != null && thread !== Thread.currentThread()) {
+            runCatching { thread.join(1500) }
         }
     }
 
-    fun send(text: String, lineEnding: LineEnding): String? {
+    fun send(text: String, lineEnding: LineEnding): String? = synchronized(stateLock) {
         val current = session ?: return "串口没有打开"
-        return try {
+        try {
             val bytes = text.toByteArray(StandardCharsets.UTF_8) + lineEnding.bytes
             current.write(bytes)
             writtenBytes.addAndGet(bytes.size.toLong())
@@ -151,14 +151,15 @@ class SerialMonitor(
         } catch (e: Throwable) {
             val message = "发送失败：${e.message}"
             update(snapshot.copy(state = SerialState.ERROR, error = message))
-            closeQuietly()
+            closeQuietly(current)
             message
         }
     }
 
-    fun drain(): List<SerialChunk> {
+    fun drain(maxChunks: Int = 64): List<SerialChunk> {
+        require(maxChunks > 0)
         val result = mutableListOf<SerialChunk>()
-        chunks.drainTo(result)
+        chunks.drainTo(result, maxChunks)
         return result
     }
 
@@ -182,29 +183,33 @@ class SerialMonitor(
     private fun readLoop(active: SerialSession) {
         val buffer = ByteArray(4096)
         try {
-            while (!stopRequested.get() && active.isOpen) {
+            while (session === active && active.isOpen) {
                 val count = active.read(buffer)
                 if (count < 0) break
                 if (count == 0) {
                     Thread.sleep(10)
                     continue
                 }
-                readBytes.addAndGet(count.toLong())
-                val decoded = decoder.decode(buffer, count)
-                val chunk = SerialChunk(decoded, System.currentTimeMillis(), false, buffer.copyOf(count))
-                if (decoded.isNotEmpty()) emit(chunk)
-                runCatching { log?.write(decoded); log?.flush() }
-                update(snapshot.copy(bytesRead = readBytes.get(), droppedChunks = dropped.get()))
+                synchronized(stateLock) {
+                    // A native read may finish after close/reopen. It cannot mutate the new session.
+                    if (session !== active) return
+                    readBytes.addAndGet(count.toLong())
+                    val decoded = decoder.decode(buffer, count)
+                    val chunk = SerialChunk(decoded, System.currentTimeMillis(), false, buffer.copyOf(count))
+                    // Keep raw bytes even while the UTF-8 decoder is waiting for a continuation.
+                    emit(chunk)
+                    runCatching { log?.write(decoded); log?.flush() }
+                    update(snapshot.copy(bytesRead = readBytes.get(), droppedChunks = dropped.get()))
+                }
             }
         } catch (e: Throwable) {
-            if (!stopRequested.get()) {
-                update(snapshot.copy(state = SerialState.ERROR, error = "串口读取失败：${e.message}"))
+            synchronized(stateLock) {
+                if (session === active) {
+                    update(snapshot.copy(state = SerialState.ERROR, error = "串口读取失败：${e.message}"))
+                }
             }
         } finally {
-            if (!stopRequested.get()) {
-                // Device disappeared or peer closed the PTY.
-                closeQuietly()
-            }
+            closeQuietly(active)
         }
     }
 
@@ -221,8 +226,9 @@ class SerialMonitor(
         listeners.forEach { runCatching { it(chunk) } }
     }
 
-    private fun closeQuietly() {
+    private fun closeQuietly(active: SerialSession) {
         synchronized(stateLock) {
+            if (session !== active) return
             val current = session ?: return
             session = null
             runCatching { current.close() }
@@ -236,7 +242,8 @@ class SerialMonitor(
     private fun createLogFile(settings: SerialSettings): Path {
         val stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
         val port = settings.port.replace(Regex("[^A-Za-z0-9_.-]+"), "_")
-        return logDirectory.resolve("serial-$stamp-$port.log")
+        Files.createDirectories(logDirectory)
+        return Files.createTempFile(logDirectory, "serial-$stamp-$port-", ".log")
     }
 
     private fun update(next: SerialSnapshot) {
@@ -247,6 +254,7 @@ class SerialMonitor(
     fun activePath(): String? = snapshot.settings.port.takeIf { snapshot.open }
 
     override fun dispose() {
+        disposed.set(true)
         close()
         listeners.clear()
         snapshotListeners.clear()

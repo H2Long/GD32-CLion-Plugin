@@ -1,3 +1,15 @@
+# 2.0.1 本轮验证（2026-12-04）
+
+- 默认模式：165 tests，0 failures/errors，10 skipped。
+- 完整集成：165 tests，0 failures/errors，0 skipped；包含真实工具链、PTY 与新增 14 项回归。
+- `buildPlugin`：PASS；`verifyPlugin`：Compatible（CL-262.12573.54，5 deprecated / 8 experimental）。
+- 最终 ZIP 隔离加载：PASS，CLion 262.10315.131 日志确认 2.0.1，启动阶段无 ERROR/SEVERE；timeout 结束时出现 Rider host 143 退出的 SEVERE，详见报告。
+- 全部 GUI 点击、真实开发板/USB-UART/Flash：NOT_RUN。
+
+命令、修复前失败证据、JUnit XML、验证器和加载日志见 [本轮检查报告](docs/review-20261204/REVIEW.md)。以下测试结果为历史记录。
+
+---
+
 # 测试报告
 
 日期：2026-12-04（Asia/Shanghai）。状态取值：PASS / FAIL / NOT_RUN / SKIPPED。

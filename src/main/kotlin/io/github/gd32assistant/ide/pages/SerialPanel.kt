@@ -27,7 +27,6 @@ import javax.swing.JComboBox
 import javax.swing.JCheckBox
 import javax.swing.JPanel
 import javax.swing.ScrollPaneConstants
-import javax.swing.SwingUtilities
 
 /**
  * Dedicated serial monitor area inside the Output tab. Build output and serial data use separate
@@ -74,7 +73,8 @@ class SerialPanel(
     private var paused = false
 
     @Volatile
-    private var lastSnapshot: SerialSnapshot = service.serialSnapshot()
+    private var disposed = false
+    private var savedDisplayOptions: Pair<Boolean, Boolean>? = null
 
     init {
         border = JBUI.Borders.emptyTop(4)
@@ -91,10 +91,8 @@ class SerialPanel(
         }
         sendButton.addActionListener { send() }
         sendField.addActionListener { send() }
+        syncDisplayOptions()
         render(service.serialSnapshot())
-        service.serialMonitor.addSnapshotListener(this) { snapshot ->
-            SwingUtilities.invokeLater { if (!project.isDisposed) render(snapshot) }
-        }
     }
 
     private fun createHeader(): JPanel = JPanel(BorderLayout()).apply {
@@ -147,6 +145,11 @@ class SerialPanel(
 
     /** Called from the output page timer; drains serial chunks on the EDT. */
     fun drainChunks() {
+        if (disposed || project.isDisposed) return
+        // The 60 ms output-page timer coalesces status updates as well as data. Posting an EDT
+        // runnable for every serial read could otherwise grow an unbounded Swing event queue.
+        render(service.serialSnapshot())
+        syncDisplayOptions()
         if (paused) return
         val chunks = service.serialMonitor.drain()
         if (chunks.isEmpty()) return
@@ -157,7 +160,7 @@ class SerialPanel(
             } else {
                 chunk.text
             }
-            if (timestampToggle.isSelected) {
+            if (body.isNotEmpty() && timestampToggle.isSelected) {
                 builder.append("[").append(TIME.format(Instant.ofEpochMilli(chunk.timestampMillis))).append("] ")
             }
             builder.append(body)
@@ -170,19 +173,18 @@ class SerialPanel(
     }
 
     private fun appendLocal(text: String) {
-        if (project.isDisposed) return
+        if (disposed || project.isDisposed) return
         val doc = display.document
-        if (doc.length + text.length > MAX_DISPLAY_CHARS) {
-            doc.remove(0, doc.length - MAX_DISPLAY_CHARS / 2)
-        }
-        doc.insertString(doc.length, text, null)
+        val tail = text.takeLast(MAX_DISPLAY_CHARS)
+        val trim = (doc.length + tail.length - MAX_DISPLAY_CHARS).coerceAtLeast(0)
+        if (trim > 0) doc.remove(0, trim)
+        doc.insertString(doc.length, tail, null)
         if (scroll.verticalScrollBar != null) {
             display.caretPosition = doc.length
         }
     }
 
     private fun render(snapshot: SerialSnapshot) {
-        lastSnapshot = snapshot
         status.text = buildString {
             append(
                 when (snapshot.state) {
@@ -203,12 +205,21 @@ class SerialPanel(
         status.toolTipText = status.text
         openButton.isEnabled = snapshot.state != SerialState.OPEN && snapshot.state != SerialState.OPENING
         stopButton.isEnabled = snapshot.state == SerialState.OPEN || snapshot.state == SerialState.OPENING
+        sendButton.isEnabled = snapshot.open
+    }
+
+    private fun syncDisplayOptions() {
+        val saved = service.getLocalHexDisplay() to service.getLocalTimestamps()
+        if (savedDisplayOptions == saved) return
+        savedDisplayOptions = saved
+        hexToggle.isSelected = saved.first
+        timestampToggle.isSelected = saved.second
     }
 
     override fun dispose() {
-        // The project service owns the serial session; closing a tab must not silently keep a
-        // reader thread alive, so close only if this page actually opened it.
-        if (lastSnapshot.state == SerialState.OPEN) service.stopSerial()
+        // The project service owns the session and closes it on project disposal. Recreating a
+        // view must not disconnect the user's monitor.
+        disposed = true
     }
 
     companion object {

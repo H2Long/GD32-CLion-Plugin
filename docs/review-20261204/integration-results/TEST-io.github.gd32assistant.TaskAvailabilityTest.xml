@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.TaskAvailabilityTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:23:57.636Z" hostname="Hua" time="0.007">
+  <properties/>
+  <testcase name="size needs a current elf" classname="io.github.gd32assistant.TaskAvailabilityTest" time="0.003"/>
+  <testcase name="effects cover all mutating and hardware tasks" classname="io.github.gd32assistant.TaskAvailabilityTest" time="0.0"/>
+  <testcase name="no gd32 project disables mcu tasks but keeps project entry points" classname="io.github.gd32assistant.TaskAvailabilityTest" time="0.001"/>
+  <testcase name="check requires ctest" classname="io.github.gd32assistant.TaskAvailabilityTest" time="0.0"/>
+  <testcase name="registry has unique ids and sorted groups" classname="io.github.gd32assistant.TaskAvailabilityTest" time="0.001"/>
+  <testcase name="missing build tools produce a specific reason" classname="io.github.gd32assistant.TaskAvailabilityTest" time="0.0"/>
+  <testcase name="monitor is gated behind the feature flag and flash activity" classname="io.github.gd32assistant.TaskAvailabilityTest" time="0.0"/>
+  <testcase name="unknown task id is rejected" classname="io.github.gd32assistant.TaskAvailabilityTest" time="0.001"/>
+  <testcase name="corrupt config disables tasks without guessing a device" classname="io.github.gd32assistant.TaskAvailabilityTest" time="0.0"/>
+  <testcase name="busy project blocks mutations but read-only help stays available" classname="io.github.gd32assistant.TaskAvailabilityTest" time="0.0"/>
+  <testcase name="flash without openocd is disabled" classname="io.github.gd32assistant.TaskAvailabilityTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

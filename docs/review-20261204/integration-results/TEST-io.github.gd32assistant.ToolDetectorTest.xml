@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.ToolDetectorTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:23:57.665Z" hostname="Hua" time="0.008">
+  <properties/>
+  <testcase name="missing gdb keeps build but reports debug limitation" classname="io.github.gd32assistant.ToolDetectorTest" time="0.003"/>
+  <testcase name="old cmake is rejected because presets v6 needs 3_25" classname="io.github.gd32assistant.ToolDetectorTest" time="0.001"/>
+  <testcase name="missing openocd does not block building" classname="io.github.gd32assistant.ToolDetectorTest" time="0.0"/>
+  <testcase name="version comparison handles patch levels" classname="io.github.gd32assistant.ToolDetectorTest" time="0.001"/>
+  <testcase name="missing openocd scripts are reported" classname="io.github.gd32assistant.ToolDetectorTest" time="0.0"/>
+  <testcase name="all tools configured and valid" classname="io.github.gd32assistant.ToolDetectorTest" time="0.001"/>
+  <testcase name="esp32 openocd is a warning with an explanation" classname="io.github.gd32assistant.ToolDetectorTest" time="0.0"/>
+  <testcase name="missing newlib runtime is reported" classname="io.github.gd32assistant.ToolDetectorTest" time="0.001"/>
+  <testcase name="missing executable path never triggers a probe process" classname="io.github.gd32assistant.ToolDetectorTest" time="0.001"/>
+  <testcase name="host gcc is rejected even when the executable name looks right" classname="io.github.gd32assistant.ToolDetectorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

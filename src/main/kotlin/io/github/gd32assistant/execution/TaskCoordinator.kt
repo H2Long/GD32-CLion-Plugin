@@ -47,6 +47,9 @@ class TaskCoordinator(
     @Volatile
     private var currentTaskId: String? = null
 
+    @Volatile
+    private var cancellationSource: () -> Boolean = { false }
+
     fun isBusy(): Boolean = busy.get()
 
     fun currentTaskId(): String? = currentTaskId
@@ -60,16 +63,19 @@ class TaskCoordinator(
         listener: TaskListener = TaskListener.NOOP,
         confirmFlash: (FlashSummary) -> Boolean = { false },
         confirmDelete: (DeleteSummary) -> Boolean = { false },
+        isCancelled: () -> Boolean = { false },
     ): TaskReport {
         if (!busy.compareAndSet(false, true)) {
             throw TaskBusyException("${operation.definition.label}：该工程已有任务正在运行，请等待完成或先取消")
         }
         currentTaskId = operation.taskId
         cancelRequested.set(false)
+        cancellationSource = isCancelled
         var report: TaskReport? = null
         try {
             report = try {
-                execute(operation, listener, confirmFlash, confirmDelete)
+                if (isCancellationRequested()) cancelledReport(operation, "已取消")
+                else execute(operation, listener, confirmFlash, confirmDelete)
             } catch (e: CancelledException) {
                 cancelledReport(operation, e.message ?: "已取消")
             } catch (e: Throwable) {
@@ -77,6 +83,7 @@ class TaskCoordinator(
             }
         } finally {
             val terminal = report ?: failedReport(operation, IllegalStateException("任务异常结束"))
+            cancellationSource = { false }
             busy.set(false)
             currentTaskId = null
             runCatching { listener.onState(terminalState(terminal.finalOutcome), terminal.message) }
@@ -220,7 +227,8 @@ class TaskCoordinator(
             )
         }
         listener.onState(TaskState.SIZE_ANALYSIS, "分析 ${elf.fileName}")
-        val result = sizeAnalyzer.analyze(elf, operation.tools)
+        val result = sizeAnalyzer.analyze(elf, operation.tools, ::isCancellationRequested)
+        if (isCancellationRequested()) return cancelledReport(operation, "已取消大小分析")
         val report = result.report
             ?: return failedReport(operation, IllegalStateException(result.error ?: "大小分析失败"))
         listener.onSizeReport(report)
@@ -250,10 +258,10 @@ class TaskCoordinator(
             ownerKnown = inspection.ownerKnown,
         )
         listener.onState(TaskState.CLEANING, "等待确认删除受管构建目录")
-        if (!confirmDelete(summary) || cancelRequested.get()) {
+        if (!confirmDelete(summary) || isCancellationRequested()) {
             return cancelledReport(operation, "已取消清除构建目录，未删除任何文件")
         }
-        if (cancelRequested.get()) return cancelledReport(operation, "已取消")
+        if (isCancellationRequested()) return cancelledReport(operation, "已取消")
         listener.onState(TaskState.CLEANING, "删除 ${summary.buildDirectory}")
         return when (val outcome = deleteManagedBuild.delete(operation.projectRoot, operation.profile)) {
             DeleteOutcome.Deleted -> {
@@ -340,13 +348,13 @@ class TaskCoordinator(
         listener.onFlashSummary(summary)
         listener.onState(TaskState.WAITING_FOR_FLASH_CONFIRM, "等待烧录确认（任务门禁保持占用）")
         val approved = runCatching { confirmFlash(summary) }.getOrDefault(false)
-        if (!approved || cancelRequested.get()) {
+        if (!approved || isCancellationRequested()) {
             return buildReport.copy(
                 finalOutcome = Outcome.CANCELLED,
                 message = "已取消烧录确认；未连接调试探针，Flash 未写入",
             )
         }
-        if (cancelRequested.get()) {
+        if (isCancellationRequested()) {
             return buildReport.copy(finalOutcome = Outcome.CANCELLED, message = "已取消烧录；Flash 未写入")
         }
         if (sha256(elf) != hash) {
@@ -425,7 +433,7 @@ class TaskCoordinator(
         var outcome = Outcome.SUCCESS
 
         for (step in steps) {
-            if (cancelRequested.get()) {
+            if (isCancellationRequested()) {
                 outcome = Outcome.CANCELLED
                 break
             }
@@ -535,9 +543,11 @@ class TaskCoordinator(
             spec = spec,
             logFile = logFile,
             onOutput = listener::onOutput,
-            isCancelled = { cancelRequested.get() },
+            isCancelled = ::isCancellationRequested,
         )
     }
+
+    private fun isCancellationRequested(): Boolean = cancelRequested.get() || cancellationSource()
 
     private fun stateFor(step: PlannedStep): TaskState {
         val name = step.name

@@ -1,0 +1,352 @@
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :compileKotlin UP-TO-DATE
+> Task :compileJava NO-SOURCE
+> Task :initializeIntellijPlatformPlugin
+> Task :patchPluginXml UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :generateManifest UP-TO-DATE
+> Task :jar UP-TO-DATE
+> Task :compileTestKotlin UP-TO-DATE
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources UP-TO-DATE
+> Task :testClasses UP-TO-DATE
+> Task :instrumentTestCode SKIPPED
+> Task :composedJar UP-TO-DATE
+> Task :prepareTestSandbox UP-TO-DATE
+> Task :prepareTest
+
+> Task :test
+
+CommandPlannerTest > flash without openocd is rejected before any process runs PASSED
+
+CommandPlannerTest > missing openocd produces a skipped step but keeps the firmware check PASSED
+
+CommandPlannerTest > missing build tools are reported with all fields PASSED
+
+CommandPlannerTest > check plan runs configure build ctest and noinit openocd check PASSED
+
+CommandPlannerTest > release plan uses an independent binary directory PASSED
+
+CommandPlannerTest > build plan uses the managed presets and no hardware effect PASSED
+
+CommandPlannerTest > flash plan reconfigures rebuilds and marks the write PASSED
+
+CommandPlannerTest > clock and probe are not embedded in the argv PASSED
+
+CommandPlannerTest > ctest is derived from the CMake installation PASSED
+
+ConfigurationTransactionTest > applies both files and keeps user preset entries PASSED
+
+ConfigurationTransactionTest > external config change is a conflict and writes nothing PASSED
+
+ConfigurationTransactionTest > user preset with the managed name is a conflict PASSED
+
+ConfigurationTransactionTest > failed second write rolls the first file back PASSED
+
+ConfigurationTransactionTest > recovery restores an interrupted transaction PASSED
+
+CreateGd32ProjectUseCaseTest > missing tools do not block generation PASSED
+
+CreateGd32ProjectUseCaseTest > result does not contain machine paths in the marker PASSED
+
+CreateGd32ProjectUseCaseTest > native wizard keeps a classic empty target strict when host prepared is off PASSED
+
+CreateGd32ProjectUseCaseTest > native wizard adds template files to a host prepared directory PASSED
+
+CreateGd32ProjectUseCaseTest > wizard settings reject an unsupported clock device combination PASSED
+
+CreateGd32ProjectUseCaseTest > native wizard refuses a directory with user files and does not touch them PASSED
+
+DebugGuideServiceTest > guide follows the current profile PASSED
+
+DebugGuideServiceTest > missing gdb and openocd are stated explicitly PASSED
+
+DebugGuideServiceTest > guide never claims to start a server or write flash PASSED
+
+DebugGuideServiceTest > guide uses the probe configuration from project settings PASSED
+
+DefaultProcessRunnerTest > missing executable is reported without throwing PASSED
+
+DefaultProcessRunnerTest > timeout is reported as timed out PASSED
+
+DefaultProcessRunnerTest > cancellation terminates only the owned process PASSED
+
+DefaultProcessRunnerTest > captures stdout stderr and exit code PASSED
+
+DefaultProcessRunnerTest > success returns success outcome PASSED
+
+DefaultProcessRunnerTest > argv is passed verbatim without shell interpretation PASSED
+
+DefaultProcessRunnerTest > working directory and environment are honoured PASSED
+
+DefaultProcessRunnerTest > large output is drained without deadlock and the tail is bounded PASSED
+
+DeleteManagedBuildTest > refuses a symlinked managed directory PASSED
+
+DeleteManagedBuildTest > owner marker carries the project root PASSED
+
+DeleteManagedBuildTest > deletes only the selected managed directory and keeps sentinels PASSED
+
+DeleteManagedBuildTest > other profile is untouched when cleaning debug PASSED
+
+DeleteManagedBuildTest > missing directory is skipped PASSED
+
+DeleteManagedBuildTest > v1 tree without marker is owned only when CMakeCache points at the project PASSED
+
+DeviceRepositoryTest > unaligned stack budget is rejected PASSED
+
+DeviceRepositoryTest > broken json is rejected PASSED
+
+DeviceRepositoryTest > invalid capacities are rejected with the exact field PASSED
+
+DeviceRepositoryTest > openocd flash size must match the declared flash size PASSED
+
+DeviceRepositoryTest > unknown chip is rejected instead of falling back PASSED
+
+DeviceRepositoryTest > missing provenance is rejected PASSED
+
+DeviceRepositoryTest > bundled device matches the contract facts PASSED
+
+DeviceRepositoryTest > unknown default clock is rejected PASSED
+
+DeviceRepositoryTest > unknown schema version is rejected with the field name PASSED
+
+FirmwareSizeAnalyzerTest > flash includes data and ram excludes stack reservation PASSED
+
+FirmwareSizeAnalyzerTest > missing elf is reported without running a tool PASSED
+
+FirmwareSizeAnalyzerTest > default size output is accepted too PASSED
+
+FirmwareSizeAnalyzerTest > sections and symbols are parsed PASSED
+
+FlashMonitorOutcomeTest > successful flash opens the monitor PASSED
+
+FlashMonitorOutcomeTest > flash success with monitor failure keeps flash result and reports warning PASSED
+
+FlashMonitorOutcomeTest > failed or cancelled flash never opens the monitor PASSED
+
+FlashMonitorOutcomeTest > backend exception cannot erase a successful flash result PASSED
+
+FlashMonitorOutcomeTest > unconfigured monitor is a warning after flash PASSED
+
+FlashMonitorOutcomeTest > monitor warnings preserve existing pipeline warnings PASSED
+
+JSerialCommTransportTest > opening a missing device fails with a user facing message PASSED
+
+JSerialCommTransportTest > native library loads and enumeration does not throw PASSED
+
+OutputStoreTest > drain returns chunks once and keeps full text bounded PASSED
+
+OutputStoreTest > ring buffer keeps the tail PASSED
+
+OutputStoreTest > scheduling flag coalesces UI flushes PASSED
+
+PathPolicyTest > project names reject separators and template-unsafe characters PASSED
+
+PathPolicyTest > target directory rejects a missing parent PASSED
+
+PathPolicyTest > target directory rejects non-empty directories PASSED
+
+PathPolicyTest > target directory rejects relative paths PASSED
+
+PathPolicyTest > target directory accepts a new directory with spaces and CJK PASSED
+
+PathPolicyTest > tool paths require absolute paths and reject Tcl-breaking characters PASSED
+
+PathPolicyTest > template relative paths reject absolute and traversal forms PASSED
+
+PathPolicyTest > target directory rejects symbolic links PASSED
+
+PathPolicyTest > project names support spaces and CJK PASSED
+
+PresetManagerTest > writing creates a backup once and updates managed entries PASSED
+
+PresetManagerTest > openocd paths are omitted when openocd is not configured PASSED
+
+PresetManagerTest > merge is idempotent PASSED
+
+PresetManagerTest > unsupported schema version is rejected PASSED
+
+PresetManagerTest > conflicting file is not modified PASSED
+
+PresetManagerTest > probe selection is projected into the presets PASSED
+
+PresetManagerTest > existing user entries and unknown fields are preserved PASSED
+
+PresetManagerTest > empty tool paths are not written PASSED
+
+PresetManagerTest > invalid json is rejected PASSED
+
+PresetManagerTest > same name preset without owner marker is a conflict PASSED
+
+PresetManagerTest > new file contains managed presets with owner marker PASSED
+
+ProjectConfigStoreTest > round trip keeps only portable values PASSED
+
+ProjectConfigStoreTest > unknown schema is reported PASSED
+
+ProjectConfigStoreTest > missing marker is reported as missing PASSED
+
+ProjectConfigStoreTest > detector recognises a generated project marker PASSED
+
+ProjectConfigStoreTest > plain cmake directory is not claimed PASSED
+
+ProjectConfigStoreTest > missing template files corrupts detection PASSED
+
+ProjectConfigStoreTest > invalid clock is reported PASSED
+
+ProjectGeneratorTest > project name with spaces and CJK works PASSED
+
+ProjectGeneratorTest > generates a complete project from packaged resources PASSED
+
+ProjectGeneratorTest > non empty target is never touched PASSED
+
+ProjectGeneratorTest > template hardware config is preserved PASSED
+
+ProjectGeneratorTest > generation is refused for an unsupported template id PASSED
+
+ProjectGeneratorTest > existing empty target is replaced atomically PASSED
+
+ProjectGeneratorTest > cancellation leaves no staging or partial project PASSED
+
+SerialCodecTest > utf8 character split across chunks is decoded once PASSED
+
+SerialCodecTest > hex format is uppercase byte pairs PASSED
+
+SerialCodecTest > invalid bytes are replaced not dropped PASSED
+
+SerialMonitorLifecycleTest > rapid reopen preserves distinct logs and earlier contents PASSED
+
+SerialMonitorLifecycleTest > drain bounds each display batch and retains the rest in order PASSED
+
+SerialMonitorLifecycleTest > hex data retains every byte when utf8 characters span reads PASSED
+
+SerialMonitorLifecycleTest > disposed monitor cannot acquire another port PASSED
+
+SerialMonitorLifecycleTest > old reader cannot close a newly opened session PASSED
+
+SerialMonitorTest > opens pty, receives bytes, sends line endings and closes cleanly PASSED
+
+SerialMonitorTest > line endings are exact bytes on the transport PASSED
+
+SerialMonitorTest > device disappearance closes the session PASSED
+
+SerialMonitorTest > same port cannot be opened twice PASSED
+
+SerialWritesTest > empty frame never calls native write PASSED
+
+SerialWritesTest > short writes preserve the complete frame without duplicated bytes PASSED
+
+SerialWritesTest > zero or negative native result is a send failure PASSED
+
+SerialWritesTest > partial failure reports progress instead of pretending success PASSED
+
+TaskAvailabilityTest > size needs a current elf PASSED
+
+TaskAvailabilityTest > effects cover all mutating and hardware tasks PASSED
+
+TaskAvailabilityTest > no gd32 project disables mcu tasks but keeps project entry points PASSED
+
+TaskAvailabilityTest > check requires ctest PASSED
+
+TaskAvailabilityTest > registry has unique ids and sorted groups PASSED
+
+TaskAvailabilityTest > missing build tools produce a specific reason PASSED
+
+TaskAvailabilityTest > monitor is gated behind the feature flag and flash activity PASSED
+
+TaskAvailabilityTest > unknown task id is rejected PASSED
+
+TaskAvailabilityTest > corrupt config disables tasks without guessing a device PASSED
+
+TaskAvailabilityTest > busy project blocks mutations but read-only help stays available PASSED
+
+TaskAvailabilityTest > flash without openocd is disabled PASSED
+
+TaskCoordinatorTest > cancelled task does not leak busy state PASSED
+
+TaskCoordinatorTest > flash aborts when the elf changed after confirmation PASSED
+
+TaskCoordinatorTest > unknown task id is rejected by the registry PASSED
+
+TaskCoordinatorTest > confirmation holds the task gate and a second mutation is rejected PASSED
+
+TaskCoordinatorTest > cancelled flash confirmation is cancelled and never writes PASSED
+
+TaskCoordinatorTest > sub-step success never produces an early terminal event PASSED
+
+TaskCoordinatorTest > stale elf is not presented as a new build result PASSED
+
+TaskCoordinatorTest > external cancellation reaches an executing process PASSED
+
+TaskCoordinatorTest > external cancellation before execution starts no commands PASSED
+
+TaskCoordinatorTest > configure failure stops the build step PASSED
+
+TaskCoordinatorTest > log directory is created for a task PASSED
+
+TaskCoordinatorTest > external cancellation between steps does not start a build PASSED
+
+TaskCoordinatorTest > configure succeeds without requiring an elf PASSED
+
+TaskCoordinatorTest > build succeeds and reports the freshly built elf PASSED
+
+TaskCoordinatorTest > cancelled process ends the pipeline with cancelled PASSED
+
+TaskCoordinatorTest > clean without a managed cache is skipped not failed PASSED
+
+TaskCoordinatorTest > flash runs only after confirmation and finishes once PASSED
+
+TaskCoordinatorTest > state transitions are reported to the listener PASSED
+
+TaskCoordinatorTest > repeated tasks are allowed after completion PASSED
+
+TaskCoordinatorTest > success without an elf is a failure for firmware tasks PASSED
+
+TaskCoordinatorTest > clean with a cache runs cmake clean and does not build PASSED
+
+TaskCoordinatorTest > check without openocd skips only the openocd step PASSED
+
+ToolDetectorTest > missing gdb keeps build but reports debug limitation PASSED
+
+ToolDetectorTest > old cmake is rejected because presets v6 needs 3_25 PASSED
+
+ToolDetectorTest > missing openocd does not block building PASSED
+
+ToolDetectorTest > version comparison handles patch levels PASSED
+
+ToolDetectorTest > missing openocd scripts are reported PASSED
+
+ToolDetectorTest > all tools configured and valid PASSED
+
+ToolDetectorTest > esp32 openocd is a warning with an explanation PASSED
+
+ToolDetectorTest > missing newlib runtime is reported PASSED
+
+ToolDetectorTest > missing executable path never triggers a probe process PASSED
+
+ToolDetectorTest > host gcc is rejected even when the executable name looks right PASSED
+
+RealToolchainIntegrationTest > debug build then board-less check with both CTest entries SKIPPED
+
+RealToolchainIntegrationTest > configure only succeeds without an elf and clean keeps the other profile SKIPPED
+
+RealToolchainIntegrationTest > both probes parse their OpenOCD configuration without hardware SKIPPED
+
+RealToolchainIntegrationTest > all three clock selections build and pass firmware layout SKIPPED
+
+RealToolchainIntegrationTest > generated project has no reference-checkout paths and vendor bytes are intact SKIPPED
+
+RealToolchainIntegrationTest > missing openocd still passes firmware checks and is reported as skipped SKIPPED
+
+RealToolchainIntegrationTest > a syntax error fails the build and a fix succeeds SKIPPED
+
+RealToolchainIntegrationTest > size analysis matches real elf sections SKIPPED
+
+RealToolchainIntegrationTest > full clean removes only the selected managed directory and reconfigures SKIPPED
+
+RealToolchainIntegrationTest > release build uses its own directory SKIPPED
+
+BUILD SUCCESSFUL in 6s
+11 actionable tasks: 2 executed, 9 up-to-date

@@ -1,8 +1,10 @@
-# GD32 Assistant 2.0 — CLion 插件
+# GD32 Assistant 2.0.1 — CLion 插件
 
 GD32 开发助手：在 CLion 原生 New Project 中创建 GD32F303CCT6 的 CMake 工程，以
 “任务 / 设置 / 工程配置 / 输出”四个页签完成工具检查、构建/检查、配置/清理/重建、
 大小分析、显式烧录与主机串口监视，并生成 CLion 调试配置说明。
+
+2.0.1 修复烧录后串口监视、串口重开/HEX/短写/日志覆盖和任务取消，改善高吞吐显示；本轮完整集成 165 项全部通过。详见 [检查报告](docs/review-20261204/REVIEW.md)。
 
 V2 的关键变化：
 
@@ -26,7 +28,7 @@ V2 范围（在 V1 基础上）：
 
 ## 安装
 
-1. 构建产物：`build/distributions/gd32-assistant-2.0.0.zip`（也可以通过
+1. 构建产物：`build/distributions/gd32-assistant-2.0.1.zip`（也可以通过
    `./gradlew buildPlugin` 重新生成）。
 2. CLion → `Settings` → `Plugins` → 齿轮 → `Install Plugin from Disk…` → 选择该 ZIP → 重启。
 3. 打开 `Settings` → `Tools` → `GD32 Assistant` 配置工具路径（可用“自动检测建议”填入空字段，
@@ -58,7 +60,7 @@ V2 范围（在 V1 基础上）：
 ```bash
 export GD32_CLION_HOME="$HOME/.local/share/JetBrains/Toolbox/apps/clion"
 export JAVA_HOME="$GD32_CLION_HOME/jbr"
-./gradlew buildPlugin          # -> build/distributions/gd32-assistant-2.0.0.zip
+./gradlew buildPlugin          # -> build/distributions/gd32-assistant-2.0.1.zip
 ./gradlew test                 # 纯 JVM + INT 测试（真实工具链集成默认跳过）
 ./gradlew test -Pgd32Integration=true   # 额外真实工具链/ELF/PTY 集成测试
 ./gradlew runIde               # 启动隔离沙箱 CLion 验证插件加载

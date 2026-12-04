@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.PathPolicyTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:25:18.774Z" hostname="Hua" time="0.002">
+  <properties/>
+  <testcase name="project names reject separators and template-unsafe characters" classname="io.github.gd32assistant.PathPolicyTest" time="0.001"/>
+  <testcase name="target directory rejects a missing parent" classname="io.github.gd32assistant.PathPolicyTest" time="0.0"/>
+  <testcase name="target directory rejects non-empty directories" classname="io.github.gd32assistant.PathPolicyTest" time="0.0"/>
+  <testcase name="target directory rejects relative paths" classname="io.github.gd32assistant.PathPolicyTest" time="0.0"/>
+  <testcase name="target directory accepts a new directory with spaces and CJK" classname="io.github.gd32assistant.PathPolicyTest" time="0.0"/>
+  <testcase name="tool paths require absolute paths and reject Tcl-breaking characters" classname="io.github.gd32assistant.PathPolicyTest" time="0.0"/>
+  <testcase name="template relative paths reject absolute and traversal forms" classname="io.github.gd32assistant.PathPolicyTest" time="0.001"/>
+  <testcase name="target directory rejects symbolic links" classname="io.github.gd32assistant.PathPolicyTest" time="0.0"/>
+  <testcase name="project names support spaces and CJK" classname="io.github.gd32assistant.PathPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

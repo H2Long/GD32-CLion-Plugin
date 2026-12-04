@@ -110,6 +110,9 @@ class Gd32ProjectService(private val project: Project) : Disposable {
     private val publishScheduled = AtomicBoolean(false)
 
     @Volatile
+    private var taskCancellation: AtomicBoolean? = null
+
+    @Volatile
     private var detection: ProjectDetector.Detection =
         ProjectDetector.Detection.Unsupported("尚未检测项目")
 
@@ -307,30 +310,44 @@ class Gd32ProjectService(private val project: Project) : Disposable {
         )
         publish()
         val listener = ServiceTaskListener(definition, operation)
+        val cancellation = AtomicBoolean(false)
+        val started = AtomicBoolean(false)
+        taskCancellation = cancellation
         ProgressManager.getInstance().run(object : Task.Backgroundable(project, definition.label, true) {
             override fun run(indicator: ProgressIndicator) {
+                started.set(true)
                 coordinator.run(
                     operation = operation,
                     listener = listener,
                     confirmFlash = { summary -> confirmFlash(summary) },
                     confirmDelete = { summary -> confirmDelete(summary) },
+                    isCancelled = { cancellation.get() || indicator.isCanceled || project.isDisposed },
                 )
             }
 
             override fun onCancel() {
-                coordinator.cancel()
-                runtime = runtime.copy(detail = "正在取消…", canCancel = false)
-                publish()
+                // onCancel runs after run() returns, or instead of run() for a queued task.
+                // Never let a late callback cancel the next operation or overwrite its result.
+                if (taskCancellation !== cancellation) return
+                cancellation.set(true)
+                if (!started.get()) {
+                    listener.onFinished(TaskReport(definition.label, emptyList(), Outcome.CANCELLED, message = "已取消"))
+                }
             }
 
             override fun onThrowable(error: Throwable) {
-                Gd32Notifications.error(project, "GD32 Assistant", error.message ?: error.javaClass.simpleName)
+                if (taskCancellation === cancellation) {
+                    listener.onFinished(TaskReport(definition.label, emptyList(), Outcome.FAILED,
+                        message = error.message ?: error.javaClass.simpleName))
+                }
             }
         })
         return true
     }
 
     fun cancelTask() {
+        if (!runtime.busy) return
+        taskCancellation?.set(true)
         coordinator.cancel()
         runtime = runtime.copy(detail = "正在取消…", canCancel = false)
         publish()
@@ -370,13 +387,7 @@ class Gd32ProjectService(private val project: Project) : Disposable {
         }
 
         override fun onFinished(report: TaskReport) {
-            var finalReport = report
-            if (definition.executorKey == ExecutorKey.FLASH_MONITOR) {
-                finalReport = FlashMonitorOutcome.combine(report, localSerialSettings()) { settings ->
-                    startSerial(settings)
-                }
-            }
-            lastReport = finalReport
+            taskCancellation = null
             lastLogPath = report.steps.firstOrNull()?.result?.logPath?.takeIf { it.isNotBlank() }
             runtime = TaskRuntime(
                 busy = false,
@@ -396,6 +407,15 @@ class Gd32ProjectService(private val project: Project) : Disposable {
                 startedAtMillis = operation.startedAtMillis,
                 effects = emptySet(),
             )
+            // The flash phase has finished and the coordinator gate is released. Clear the
+            // runtime flash effect before opening the monitor, using the confirmed parameters.
+            val finalReport = if (definition.executorKey == ExecutorKey.FLASH_MONITOR) {
+                FlashMonitorOutcome.combine(report, SerialSettings(
+                    port = operation.serialPort.orEmpty(),
+                    baud = operation.serialBaud ?: 115200,
+                )) { settings -> startSerial(settings) }
+            } else report
+            lastReport = finalReport
             when (definition.executorKey) {
                 ExecutorKey.BUILD,
                 ExecutorKey.CHECK,
@@ -509,6 +529,9 @@ class Gd32ProjectService(private val project: Project) : Disposable {
                 appendLine("  ELF：${summary.elfPath}")
                 appendLine("  SHA-256：${summary.elfSha256}")
                 appendLine("  命令：${summary.commandPreview}")
+                summary.monitorPort?.let { port ->
+                    appendLine("  成功后监视：${port.ifBlank { "未配置串口" }} @ ${summary.monitorBaud ?: 115200}")
+                }
                 appendLine()
                 append("烧录会连接探针并写入 Flash。确认继续？")
             }

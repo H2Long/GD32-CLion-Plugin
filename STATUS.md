@@ -1,3 +1,13 @@
+# 2.0.1 检查与修复（2026-12-04）
+
+已修复烧录后监视门禁、串口会话竞态/HEX 丢字节/短写/日志覆盖、IDE 取消传递与显示批量刷新问题。新增 14 项测试；完整集成模式 **165 tests，0 failures，0 skipped**。最终 ZIP 在隔离 CLion 沙箱加载；Verifier **Compatible**。完整 GUI 点击与真实硬件仍 **NOT_RUN**。
+
+交付：`build/distributions/gd32-assistant-2.0.1.zip` 与 `../deliverables/gd32-assistant-2.0.1.zip`。
+SHA-256：`fc712fee2325e09a44b0b3a89c1deed739b164e7d4e636cc16321e9ce3d8f3f2`。
+详见 [本轮检查报告](docs/review-20261204/REVIEW.md)。以下为 2.0.0/V1 历史记录。
+
+---
+
 # 实施状态（V2：N0–N7）
 
 更新时间：2026-12-04（Asia/Shanghai）。插件版本 **2.0.0**。

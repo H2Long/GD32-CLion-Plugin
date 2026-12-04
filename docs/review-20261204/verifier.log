@@ -1,0 +1,103 @@
+> Task :initializeIntellijPlatformPlugin
+> Task :patchPluginXml UP-TO-DATE
+> Task :generateManifest UP-TO-DATE
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :compileKotlin UP-TO-DATE
+> Task :compileJava NO-SOURCE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :jar UP-TO-DATE
+> Task :composedJar UP-TO-DATE
+> Task :prepareSandbox UP-TO-DATE
+> Task :buildSearchableOptions SKIPPED
+> Task :prepareJarSearchableOptions SKIPPED
+> Task :jarSearchableOptions SKIPPED
+> Task :buildPlugin UP-TO-DATE
+
+> Task :verifyPlugin
+Starting the IntelliJ Plugin Verifier 1.411
+2026-12-04T12:22:03 [main] INFO  c.j.p.options.OptionsParser - The verification directory /home/hhlong/code/gd32/clion-plugin/build/reports/pluginVerifier is being deleted because it is not empty.
+Verification reports directory: /home/hhlong/code/gd32/clion-plugin/build/reports/pluginVerifier
+2026-12-04T12:22:04 [main] INFO  verification - Reading IDE /home/hhlong/.gradle/caches/9.8.1/transforms/89f8af5a7c54398e8a100cdf93df9def/transformed/extracted
+2026-12-04T12:22:04 [main] INFO  c.j.p.options.OptionsParser - Reading IDE from /home/hhlong/.gradle/caches/9.8.1/transforms/89f8af5a7c54398e8a100cdf93df9def/transformed/extracted
+2026-12-04T12:22:05 [main] WARN  c.j.p.s.i.r.ValidatingLayoutComponentsProvider - Layout component 'com.intellij' has some nonexistent 'classPath' elements: 'lib/intellij.clion.main.jar'
+Layout component 'intellij.clouds.docker.agent' has some nonexistent 'classPath' elements: 'plugins/clouds-docker-impl/lib/modules/intellij.clouds.docker.agent.jar'
+Layout component 'intellij.clouds.docker.dependencies' has some nonexistent 'classPath' elements: 'plugins/clouds-docker-impl/lib/modules/intellij.clouds.docker.dependencies.jar'
+Layout component 'intellij.clouds.docker.devcontainers.cli' has some nonexistent 'classPath' elements: 'plugins/clouds-docker-gateway/lib/modules/intellij.clouds.docker.devcontainers.cli.jar'
+Layout component 'intellij.cmake.psi' has some nonexistent 'classPath' elements: 'plugins/cmake/lib/modules/intellij.cmake.psi.jar'
+Layout component 'intellij.driver.client' has some nonexistent 'classPath' elements: 'plugins/performanceTesting/lib/modules/intellij.driver.client.jar'
+Layout component 'intellij.driver.impl' has some nonexistent 'classPath' elements: 'plugins/performanceTesting/lib/modules/intellij.driver.impl.jar'
+Layout component 'intellij.driver.model' has some nonexistent 'classPath' elements: 'plugins/performanceTesting/lib/modules/intellij.driver.model.jar'
+Layout component 'intellij.grazie.core' has some nonexistent 'classPath' elements: 'plugins/grazie/lib/modules/intellij.grazie.core.jar'
+Layout component 'intellij.json' has some nonexistent 'classPath' elements: 'plugins/json/lib/modules/intellij.json.jar'
+Layout component 'intellij.json.syntax' has some nonexistent 'classPath' elements: 'plugins/json/lib/modules/intellij.json.syntax.jar'
+Layout component 'intellij.libraries.ai.grazie.spell.gec.engine.local' has some nonexistent 'classPath' elements: 'plugins/grazie/lib/modules/intellij.libraries.ai.grazie.spell.gec.engine.local.jar'
+Layout component 'intellij.libraries.assertj.core' has some nonexistent 'classPath' elements: 'plugins/featuresTrainer/lib/modules/intellij.libraries.assertj.core.jar'
+Layout component 'intellij.libraries.assertj.core' has some nonexistent 'classPath' elements: 'plugins/performanceTesting/lib/modules/intellij.libraries.assertj.core.jar'
+Layout component 'intellij.libraries.groovy' has some nonexistent 'classPath' elements: 'plugins/groovy-scripting/lib/modules/intellij.libraries.groovy.jar'
+Layout component 'intellij.libraries.groovy.jsr223' has some nonexistent 'classPath' elements: 'plugins/groovy-scripting/lib/modules/intellij.libraries.groovy.jsr223.jar'
+Layout component 'intellij.libraries.ivy' has some nonexistent 'classPath' elements: 'plugins/groovy-scripting/lib/modules/intellij.libraries.ivy.jar'
+Layout component 'intellij.libraries.maven.resolver.provider' has some nonexistent 'classPath' elements: 'plugins/java-aetherDependencyResolver-plugin/lib/modules/intellij.libraries.maven.resolver.provider.jar'
+Layout component 'intellij.libraries.plexus.utils' has some nonexistent 'classPath' elements: 'plugins/java-aetherDependencyResolver-plugin/lib/modules/intellij.libraries.plexus.utils.jar'
+Layout component 'intellij.markdown' has some nonexistent 'classPath' elements: 'plugins/markdown/lib/modules/intellij.markdown.jar'
+Layout component 'intellij.platform.commercial.license' has some nonexistent 'classPath' elements: 'lib/intellij.platform.commercial.license.jar'
+Layout component 'intellij.platform.commercial.verifier' has some nonexistent 'classPath' elements: 'plugins/webDeployment/lib/modules/intellij.platform.commercial.verifier.jar'
+Layout component 'intellij.platform.commercial.verifier' has some nonexistent 'classPath' elements: 'plugins/DatabaseTools/lib/modules/intellij.platform.commercial.verifier.jar'
+Layout component 'intellij.platform.commercial.verifier' has some nonexistent 'classPath' elements: 'plugins/uml/lib/modules/intellij.platform.commercial.verifier.jar'
+Layout component 'intellij.rustrover.common' has some nonexistent 'classPath' elements: 'plugins/intellij-rust/lib/modules/intellij.rustrover.common.jar'
+Layout component 'intellij.sh.core' has some nonexistent 'classPath' elements: 'plugins/sh-plugin/lib/modules/intellij.sh.core.jar'
+Layout component 'intellij.toml.core' has some nonexistent 'classPath' elements: 'plugins/toml/lib/modules/intellij.toml.core.jar'
+Layout component 'intellij.vcs.github' has some nonexistent 'classPath' elements: 'plugins/vcs-github/lib/modules/intellij.vcs.github.jar'
+Layout component 'intellij.vcs.gitlab' has some nonexistent 'classPath' elements: 'plugins/vcs-gitlab/lib/modules/intellij.vcs.gitlab.jar'
+Layout component 'intellij.yaml' has some nonexistent 'classPath' elements: 'plugins/yaml/lib/modules/intellij.yaml.jar'
+2026-12-04T12:22:05 [main] INFO  verification - Reading plugin to check from /home/hhlong/code/gd32/clion-plugin/build/distributions/gd32-assistant-2.0.1.zip
+2026-12-04T12:22:05 [main] INFO  verification - Task check-plugin parameters:
+Scheduled verifications (1):
+io.github.gd32assistant.clion:2.0.1 against CL-262.12573.54
+
+2026-12-04T12:22:08 [main] INFO  verification - Finished 1 of 1 verifications (in 3.4 s): CL-262.12573.54 against io.github.gd32assistant.clion:2.0.1: Compatible. 5 usages of deprecated API. 8 usages of experimental API
+2026-12-04T12:22:08 [main] INFO  c.j.p.PluginVerifierMain - Started printing results (CheckPluginResultPrinter)
+Plugin io.github.gd32assistant.clion:2.0.1 against CL-262.12573.54: Compatible. 5 usages of deprecated API. 8 usages of experimental API
+Deprecated API usages (5): 
+    #Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isDoNotActivateOnStart() is overridden
+        Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isDoNotActivateOnStart() : boolean is overridden in class io.github.gd32assistant.ide.Gd32ToolWindowFactory
+    #Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isDoNotActivateOnStart() invocation
+        Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isDoNotActivateOnStart() : boolean is invoked in io.github.gd32assistant.ide.Gd32ToolWindowFactory.isDoNotActivateOnStart() : boolean
+    #Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isApplicable(Project) is overridden
+        Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isApplicable(com.intellij.openapi.project.Project arg0) : boolean is overridden in class io.github.gd32assistant.ide.Gd32ToolWindowFactory
+    #Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isApplicable(Project) invocation
+        Deprecated method com.intellij.openapi.wm.ToolWindowFactory.isApplicable(com.intellij.openapi.project.Project arg0) : boolean is invoked in io.github.gd32assistant.ide.Gd32ToolWindowFactory.isApplicable(Project) : boolean
+    #Deprecated method com.intellij.platform.ProjectGeneratorPeer.getComponent() is overridden
+        Deprecated method com.intellij.platform.ProjectGeneratorPeer.getComponent() : javax.swing.JComponent is overridden in class io.github.gd32assistant.wizard.Gd32WizardPeer
+Experimental API usages (8): 
+    #Experimental API method com.intellij.openapi.wm.ToolWindowFactory.manage(ToolWindow, ToolWindowManager, Continuation) is overridden
+        Experimental API method com.intellij.openapi.wm.ToolWindowFactory.manage(com.intellij.openapi.wm.ToolWindow arg0, com.intellij.openapi.wm.ToolWindowManager arg1, kotlin.coroutines.Continuation arg2) : java.lang.Object is overridden in class io.github.gd32assistant.ide.Gd32ToolWindowFactory. This method can be changed in a future release leading to incompatibilities
+    #Experimental API method com.intellij.openapi.wm.ToolWindowFactory.manage(ToolWindow, ToolWindowManager, Continuation) invocation
+        Experimental API method com.intellij.openapi.wm.ToolWindowFactory.manage(com.intellij.openapi.wm.ToolWindow arg0, com.intellij.openapi.wm.ToolWindowManager arg1, kotlin.coroutines.Continuation arg2) : java.lang.Object is invoked in io.github.gd32assistant.ide.Gd32ToolWindowFactory.manage(ToolWindow, ToolWindowManager, Continuation) : Object. This method can be changed in a future release leading to incompatibilities
+    #Experimental API class com.intellij.openapi.application.WriteIntentReadAction reference
+        Experimental API class com.intellij.openapi.application.WriteIntentReadAction is referenced in io.github.gd32assistant.state.Gd32ProjectService.coordinator$lambda$0$0() : void. This class can be changed in a future release leading to incompatibilities
+    #Experimental API method com.intellij.openapi.wm.ToolWindowFactory.getIcon() is overridden
+        Experimental API method com.intellij.openapi.wm.ToolWindowFactory.getIcon() : javax.swing.Icon is overridden in class io.github.gd32assistant.ide.Gd32ToolWindowFactory. This method can be changed in a future release leading to incompatibilities
+    #Experimental API method com.intellij.openapi.wm.ToolWindowFactory.getAnchor() invocation
+        Experimental API method com.intellij.openapi.wm.ToolWindowFactory.getAnchor() : com.intellij.openapi.wm.ToolWindowAnchor is invoked in io.github.gd32assistant.ide.Gd32ToolWindowFactory.getAnchor() : ToolWindowAnchor. This method can be changed in a future release leading to incompatibilities
+    #Experimental API method com.intellij.openapi.wm.ToolWindowFactory.getIcon() invocation
+        Experimental API method com.intellij.openapi.wm.ToolWindowFactory.getIcon() : javax.swing.Icon is invoked in io.github.gd32assistant.ide.Gd32ToolWindowFactory.getIcon() : Icon. This method can be changed in a future release leading to incompatibilities
+    #Experimental API method com.intellij.openapi.application.WriteIntentReadAction.run(Runnable) invocation
+        Experimental API method com.intellij.openapi.application.WriteIntentReadAction.run(java.lang.Runnable arg0) : void is invoked in io.github.gd32assistant.state.Gd32ProjectService.coordinator$lambda$0$0() : void. This method can be changed in a future release leading to incompatibilities
+    #Experimental API method com.intellij.openapi.wm.ToolWindowFactory.getAnchor() is overridden
+        Experimental API method com.intellij.openapi.wm.ToolWindowFactory.getAnchor() : com.intellij.openapi.wm.ToolWindowAnchor is overridden in class io.github.gd32assistant.ide.Gd32ToolWindowFactory. This method can be changed in a future release leading to incompatibilities
+Dynamic Plugin Eligibility:
+    Plugin can probably be enabled or disabled without IDE restart
+
+2026-12-04T12:22:08 [main] INFO  c.j.p.PluginVerifierMain - Finished printing results in 50ms
+2026-12-04T12:22:08 [main] INFO  verification - Total time spent downloading plugins and their dependencies: 0 ms
+2026-12-04T12:22:08 [main] INFO  verification - Total amount of plugins and dependencies downloaded: 0 B
+2026-12-04T12:22:08 [main] INFO  verification - Total amount of space used for plugins and dependencies: 0 B
+2026-12-04T12:22:08 [main] INFO  verification - PluginDetailsCache statistics: hits=12, misses=7, failures=0, evictions=0, total=19, hit-rate=63.2%
+2026-12-04T12:22:08 [main] INFO  verification - Verification reports for io.github.gd32assistant.clion:2.0.1 saved to /home/hhlong/code/gd32/clion-plugin/build/reports/pluginVerifier/CL-262.12573.54
+2026-12-04T12:22:08 [main] INFO  verification - Total time spent in plugin verification: 3 s 707 ms
+
+[Incubating] Problems report is available at: file:///home/hhlong/code/gd32/clion-plugin/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 7s
+10 actionable tasks: 2 executed, 8 up-to-date

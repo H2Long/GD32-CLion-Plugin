@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.SerialWritesTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:23:57.633Z" hostname="Hua" time="0.002">
+  <properties/>
+  <testcase name="empty frame never calls native write" classname="io.github.gd32assistant.SerialWritesTest" time="0.0"/>
+  <testcase name="short writes preserve the complete frame without duplicated bytes" classname="io.github.gd32assistant.SerialWritesTest" time="0.001"/>
+  <testcase name="zero or negative native result is a send failure" classname="io.github.gd32assistant.SerialWritesTest" time="0.001"/>
+  <testcase name="partial failure reports progress instead of pretending success" classname="io.github.gd32assistant.SerialWritesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

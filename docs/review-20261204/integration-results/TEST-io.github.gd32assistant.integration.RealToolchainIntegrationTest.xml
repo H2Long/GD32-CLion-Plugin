@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.integration.RealToolchainIntegrationTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:23:57.675Z" hostname="Hua" time="10.523">
+  <properties/>
+  <testcase name="debug build then board-less check with both CTest entries" classname="io.github.gd32assistant.integration.RealToolchainIntegrationTest" time="1.123"/>
+  <testcase name="configure only succeeds without an elf and clean keeps the other profile" classname="io.github.gd32assistant.integration.RealToolchainIntegrationTest" time="1.382"/>
+  <testcase name="both probes parse their OpenOCD configuration without hardware" classname="io.github.gd32assistant.integration.RealToolchainIntegrationTest" time="1.411"/>
+  <testcase name="all three clock selections build and pass firmware layout" classname="io.github.gd32assistant.integration.RealToolchainIntegrationTest" time="2.163"/>
+  <testcase name="generated project has no reference-checkout paths and vendor bytes are intact" classname="io.github.gd32assistant.integration.RealToolchainIntegrationTest" time="0.101"/>
+  <testcase name="missing openocd still passes firmware checks and is reported as skipped" classname="io.github.gd32assistant.integration.RealToolchainIntegrationTest" time="0.716"/>
+  <testcase name="a syntax error fails the build and a fix succeeds" classname="io.github.gd32assistant.integration.RealToolchainIntegrationTest" time="0.943"/>
+  <testcase name="size analysis matches real elf sections" classname="io.github.gd32assistant.integration.RealToolchainIntegrationTest" time="0.546"/>
+  <testcase name="full clean removes only the selected managed directory and reconfigures" classname="io.github.gd32assistant.integration.RealToolchainIntegrationTest" time="1.577"/>
+  <testcase name="release build uses its own directory" classname="io.github.gd32assistant.integration.RealToolchainIntegrationTest" time="0.561"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+Exception in thread "gd32-process-watchdog" java.lang.InterruptedException: sleep interrupted
+	at java.base/java.lang.Thread.sleepNanos0(Native Method)
+	at java.base/java.lang.Thread.sleepNanos(Thread.java:509)
+	at java.base/java.lang.Thread.sleep(Thread.java:540)
+	at io.github.gd32assistant.execution.DefaultProcessRunner.run$lambda$3(ProcessRunner.kt:113)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+]]></system-err>
+</testsuite>

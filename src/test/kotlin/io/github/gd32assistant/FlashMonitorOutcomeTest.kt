@@ -58,4 +58,19 @@ class FlashMonitorOutcomeTest {
         assertEquals(Outcome.SUCCESS, combined.finalOutcome)
         assertTrue(combined.warnings.single().contains("未配置监视串口"))
     }
+
+    @Test
+    fun `backend exception cannot erase a successful flash result`() {
+        val report = TaskReport("烧录", emptyList(), Outcome.SUCCESS, message = "烧录完成")
+        val combined = FlashMonitorOutcome.combine(report, settings) { throw java.io.IOException("native failure") }
+        assertEquals(Outcome.SUCCESS, combined.finalOutcome)
+        assertTrue(combined.warnings.single().contains("native failure"))
+    }
+
+    @Test
+    fun `monitor warnings preserve existing pipeline warnings`() {
+        val report = TaskReport("烧录", emptyList(), Outcome.SUCCESS, warnings = listOf("existing warning"))
+        val combined = FlashMonitorOutcome.combine(report, settings) { "port busy" }
+        assertEquals(listOf("existing warning", "烧录成功；监视启动失败：port busy"), combined.warnings)
+    }
 }

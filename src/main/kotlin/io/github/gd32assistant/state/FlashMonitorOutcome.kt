@@ -18,13 +18,17 @@ object FlashMonitorOutcome {
     ): TaskReport {
         if (report.finalOutcome != Outcome.SUCCESS) return report
         if (!settings.valid) {
-            return report.copy(warnings = listOf("烧录成功；未配置监视串口，因此没有打开监视器。请在设置页选择串口。"))
+            return report.copy(warnings = report.warnings + "烧录成功；未配置监视串口，因此没有打开监视器。请在设置页选择串口。")
         }
-        val error = open(settings)
+        val error = try {
+            open(settings)
+        } catch (e: Exception) {
+            e.message ?: e.javaClass.simpleName
+        }
         return if (error == null) {
             report
         } else {
-            report.copy(warnings = listOf("烧录成功；监视启动失败：$error"))
+            report.copy(warnings = report.warnings + "烧录成功；监视启动失败：$error")
         }
     }
 }

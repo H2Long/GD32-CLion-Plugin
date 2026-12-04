@@ -1,6 +1,7 @@
 package io.github.gd32assistant.analysis
 
 import io.github.gd32assistant.domain.CommandSpec
+import io.github.gd32assistant.domain.Outcome
 import io.github.gd32assistant.execution.DefaultProcessRunner
 import io.github.gd32assistant.execution.ProcessRunner
 import io.github.gd32assistant.tools.ToolchainSnapshot
@@ -45,7 +46,8 @@ class FirmwareSizeAnalyzer(
 
     data class SizeSummary(val text: Long, val data: Long, val bss: Long)
 
-    fun analyze(elf: Path, tools: ToolchainSnapshot): Result {
+    fun analyze(elf: Path, tools: ToolchainSnapshot, isCancelled: () -> Boolean = { false }): Result {
+        if (isCancelled()) return Result(null, "已取消大小分析")
         if (!Files.isRegularFile(elf)) return Result(null, "ELF 不存在：$elf")
         if (!tools.hasArmGcc) return Result(null, "未配置 Arm GNU Toolchain，无法分析 ELF")
         val bin = Path.of(tools.armGccRoot, "bin")
@@ -55,15 +57,16 @@ class FirmwareSizeAnalyzer(
         if (!Files.isExecutable(sizeExe)) return Result(null, "找不到 $sizeExe")
         if (!Files.isExecutable(readelfExe)) return Result(null, "找不到 $readelfExe")
 
-        val sizeText = runCapture(sizeExe.toString(), listOf("-A", elf.toString()), elf.parent)?.text
+        val sizeText = runCapture(sizeExe.toString(), listOf("-A", elf.toString()), elf.parent, isCancelled)?.text
             ?: return Result(null, "运行 size 失败")
-        val readelf = runCapture(readelfExe.toString(), listOf("-S", "-W", elf.toString()), elf.parent)
+        val readelf = runCapture(readelfExe.toString(), listOf("-S", "-W", elf.toString()), elf.parent, isCancelled)
             ?: return Result(null, "运行 readelf 失败")
         val nm = if (Files.isExecutable(nmExe)) {
-            runCapture(nmExe.toString(), listOf("-S", "--defined-only", "--print-size", elf.toString()), elf.parent)
+            runCapture(nmExe.toString(), listOf("-S", "--defined-only", "--print-size", elf.toString()), elf.parent, isCancelled)
         } else {
             null
         }
+        if (isCancelled()) return Result(null, "已取消大小分析")
         return buildReport(elf, sizeText, readelf.text, nm?.text.orEmpty())
     }
 
@@ -173,7 +176,8 @@ class FirmwareSizeAnalyzer(
         }
     }
 
-    private fun runCapture(exe: String, args: List<String>, cwd: Path): CommandResultText? {
+    private fun runCapture(exe: String, args: List<String>, cwd: Path, isCancelled: () -> Boolean): CommandResultText? {
+        if (isCancelled()) return null
         val log = Files.createTempFile("gd32-size-", ".log")
         return try {
             val result = runner.run(
@@ -185,8 +189,9 @@ class FirmwareSizeAnalyzer(
                     timeoutMillis = 2 * 60 * 1000,
                 ),
                 logFile = log,
+                isCancelled = isCancelled,
             )
-            if (result.exitCode != 0) {
+            if (result.outcome != Outcome.SUCCESS || isCancelled()) {
                 null
             } else {
                 CommandResultText(result.boundedTail, Files.readString(log, StandardCharsets.UTF_8))

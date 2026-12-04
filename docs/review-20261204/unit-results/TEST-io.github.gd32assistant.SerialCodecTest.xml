@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gd32assistant.SerialCodecTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T04:25:18.831Z" hostname="Hua" time="0.001">
+  <properties/>
+  <testcase name="utf8 character split across chunks is decoded once" classname="io.github.gd32assistant.SerialCodecTest" time="0.0"/>
+  <testcase name="hex format is uppercase byte pairs" classname="io.github.gd32assistant.SerialCodecTest" time="0.0"/>
+  <testcase name="invalid bytes are replaced not dropped" classname="io.github.gd32assistant.SerialCodecTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
